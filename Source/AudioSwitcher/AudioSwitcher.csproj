@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>tka-AudioSwitcher</AssemblyName>
+    <RootNamespace>Tka.AudioSwitcher</RootNamespace>
+    <Version>0.1.0.0</Version>
+    <AssemblyVersion>0.1.0.0</AssemblyVersion>
+    <!-- EXE default icon = A (classic, user decision 2026-12-07); B (quiet) is added as a second icon group below. -->
+    <ApplicationIcon>Assets/App-classic.ico</ApplicationIcon>
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Native runtime DLLs stay next to the EXE: nothing is extracted to %TEMP%\.net
+         (which grew with every version and is blocked by some company policies). -->
+    <IncludeNativeLibrariesForSelfExtract>false</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <DebugType>none</DebugType>
+    <BuildTimestamp Condition="'$(BuildTimestamp)'==''">Entwicklungsbuild</BuildTimestamp>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="BuildTime" Value="$(BuildTimestamp)" />
+    <EmbeddedResource Include="../Design/tka/tokens/tka.tokens.json" LogicalName="Tokens.json" />
+    <!-- Spec 1.6.21: one shared set, outline at rest, filled when switched on / chosen / set. -->
+    <EmbeddedResource Include="../Design/tka/icons/*.svg" LogicalName="Icons/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Design/tka/icons/filled/*.svg" LogicalName="Icons/filled/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Strings.json" LogicalName="Strings.json" />
+    <EmbeddedResource Include="Assets/*" LogicalName="Assets/%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../Manual/Published/**/*" LogicalName="Manual/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <!-- Second, selectable EXE icon (variant B): patched into each intermediate host after .NET copied the
+       ApplicationIcon there and before the single-file bundle is appended. Index 0 stays A.
+       Build uses apphost.exe; a self-contained single-file publish bundles singlefilehost.exe instead. -->
+  <PropertyGroup>
+    <_AddQuietIcon>powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\Release\Add-IconGroup.ps1&quot; -Icon &quot;$(MSBuildProjectDirectory)\Assets\App-quiet.ico&quot; -Exe</_AddQuietIcon>
+  </PropertyGroup>
+  <Target Name="AddQuietIconToAppHost" AfterTargets="_CreateAppHost" Condition="'$(AppHostIntermediatePath)' != '' And Exists('$(AppHostIntermediatePath)')">
+    <Exec Command="$(_AddQuietIcon) &quot;$(AppHostIntermediatePath)&quot;" />
+  </Target>
+  <Target Name="AddQuietIconToSingleFileHost" AfterTargets="_CreateSingleFileHost" Condition="'$(SingleFileHostIntermediatePath)' != '' And Exists('$(SingleFileHostIntermediatePath)')">
+    <Exec Command="$(_AddQuietIcon) &quot;$(SingleFileHostIntermediatePath)&quot;" />
+  </Target>
+  <Target Name="AddQuietIconToPublishAppHost" AfterTargets="_CreateAppHostForPublish" Condition="'$(AppHostForPublishIntermediatePath)' != '' And Exists('$(AppHostForPublishIntermediatePath)')">
+    <Exec Command="$(_AddQuietIcon) &quot;$(AppHostForPublishIntermediatePath)&quot;" />
+  </Target>
+</Project>

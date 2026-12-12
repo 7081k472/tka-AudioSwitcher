@@ -1,0 +1,254 @@
+v0.3.15.0 2026-12-12 17:09 CET
+
+- Updates: "Check for updates" beside the version number asks GitHub for a newer version
+- Updates: one-click install, verified with SHA-256; settings, log and startup are kept
+- Updates: automatic check at most once a day, can be switched off in the settings
+- Source code: published on GitHub
+
+
+v0.3.14.0 2026-12-12 08:45 CET
+
+- Languages: interface, manual and changelog in German, English, Spanish, French, Portuguese, Chinese and Japanese
+- Header: logo highlighted in grey on hover like the other icons, without a black frame
+- Icons: uniform outline set; filled only for switched-on toggles, chosen rows and set favorites
+- Font: one typeface in sizes 20, 14 and 12, section titles without capitals, build identity without monospace
+- Build identity: grey highlight on hover
+- Settings: "Spacing" (Normal or Compact) right after color scheme and appearance
+- Design: specification 1.6.21 adopted and continued as 1.6.22
+
+
+v0.3.13.0 2026-12-08 19:26 CET
+
+- Manual: pictures in double resolution at original size, no longer enlarged and blurry
+- Manual: pictures in the built-in manual also appear without the external file
+- Device rows: disconnected devices in a lighter grey with a pale star
+- Favorite star: in the orange of the app logo
+- Settings and manual: open right beside the popup without jumping around
+- Header: logo with equal gaps at the top, bottom and left
+
+
+v0.3.12.0 2026-12-08 16:42 CET
+
+- Header: clicking the logo reliably opens the manual again
+- Manual: all pictures consistently in the default scheme A (blue/orange)
+- Design: specification continued as 1.6.11
+
+
+v0.3.11.0 2026-12-08 16:28 CET
+
+- App icon: new speaker logo with two sound bars (blue/orange by default, teal/amber as a second icon in the EXE)
+- Header: smaller logo (36 instead of 48), tools aligned to the bottom
+- Settings: open in a separate window beside the popup, changes apply immediately, close with X or "Apply"
+- Device list: automatically chosen device in the accent color (A light blue), manually chosen in orange instead of green
+- Design: specification continued as 1.6.10
+
+
+v0.3.10.0 2026-12-07 18:25 CET
+
+- App icon: the EXE shows color scheme A (blue/orange) by default; scheme B is selectable as a second icon in the EXE
+- Favorites: star one pixel larger, rank number exactly centered in the star
+- Design: specification continued as 1.6.6
+
+
+v0.3.9.0 2026-12-07 18:08 CET
+
+- Settings: "Recent automatic actions" as a collapsible group, collapsed by default
+- Settings: no separate changelog button anymore; the version number at the bottom right opens it
+- Settings: "Open manual" sits next to "Reset device order …"
+- Favorites: larger star, rank number inside easier to read
+- Design: specification continued as 1.6.4
+
+
+v0.3.8.0 2026-12-07 17:59 CET
+
+- Design: adopted tka app design specification 1.6.2 and continued it as 1.6.3 with the decisions made
+- Color scheme: A · Orange / Blue is now the default; a saved choice is kept
+- Header: neutral in both schemes (white or anthracite) with a dividing line, tools in one lightly tinted bar
+- Logo: new speaker logo without tile, built from rectangles with the sound wave as accent; program icon regenerated
+- Title bars: program name only, without a small logo
+- Colors: fixed grey steps for tool surfaces, hover and pressed instead of transparency steps
+- Controls: all 30 high, header tools 28 × 26 inside the bar
+- Drop-downs: tinted surface without border, accent border when open
+- Icons: filled icons for device kinds, volume, microphone and back
+- Level: segment line in the scheme's base color
+- Changelog: version header in the accent color
+- Tests: palette role count, neutral header, heights 30/26, borderless drop-downs, logo geometry, logo colors and ICO
+
+
+v0.3.7.0 2026-12-06 18:57 CET
+
+- Design: tka app design specification 1.4.0 applied
+- Buttons: no outlines, tint on hover and press, focus ring only for keyboard use
+- Header: tools as a tinted group, logo 48; in A · Orange / Blue white icons on darker bars
+- Windows: title bars of manual, changelog and dialogs use the colors of scheme and mode
+- Drop-downs: own fields with chevron, open list with check mark on the chosen entry
+- Settings: sections with capital titles, choice on the right, explanation below every option, defaults marked "(default)"
+- Settings: switches instead of check boxes for options that apply immediately; "Layout" is now "Density"
+- Devices: rows without frames, active device as tinted row, disconnected devices in muted text
+- Tooltips: short name · action plus explanation on star, grip, pin and exit
+- Build identity: monospace bottom right, click opens the changelog
+- Changelog: bullets only per version, complete previous history kept
+- Manual: restructured with start page, how it works, quick start, window overview, FAQ, terms and limits
+- Tests: measured contrast of all color pairs in all four palettes, borderless buttons, changelog format
+
+
+v0.3.6.3 2026-11-25 15:11 CET
+
+- Improved: If an already connected microphone only becomes usable because the output moved to its headset, the reason now reads "now matches the output headset" instead of "higher-ranked favorite connected".
+
+
+v0.3.6.2 2026-11-25 14:56 CET
+
+- Fixed: With Poly connected and the AirPods added, sound stayed on the Poly: a check interrupted while the connection was being set up lost the AirPods' arrival. State is now taken over only after a complete check, and a newly available higher-ranked favorite is retried on every check for 20 seconds. Choosing a device by hand ends these attempts immediately.
+- Fixed: Short-lived errors while a Bluetooth connection is set up no longer appear as a red error message; they are logged and retried automatically.
+- Fixed: When the AirPods connected, only the speaker switched; the AirPods microphone (rank 1) appeared a few seconds later and was no longer picked up. After every device change the automation now keeps checking for 20 seconds.
+- Fixed: A favorite counts as newly available as soon as it becomes usable – also when it only fits once the output has moved to its headset.
+- Fixed: All paired Bluetooth devices are watched, also if they were not connected when the app started.
+- Improved: The log additionally records Windows device events and Bluetooth connection changes for troubleshooting (not in the Settings history).
+
+
+v0.3.6.1 2026-11-25 13:23 CET
+
+- Fixed: When the AirPods connected, only the speaker switched; the AirPods microphone (rank 1) appeared a few seconds later and was no longer picked up. After every device change the automation now keeps checking for 20 seconds.
+- Fixed: A favorite counts as newly available as soon as it becomes usable – also when it only fits once the output has moved to its headset.
+- Fixed: All paired Bluetooth devices are watched, also if they were not connected when the app started.
+- Improved: The log additionally records Windows device events and Bluetooth connection changes for troubleshooting (not in the Settings history).
+
+
+v0.3.6.0 2026-11-25 12:39 CET
+
+- Improved: The automation reacts to device notifications from Windows instead of querying all devices every 1.5 seconds. Bluetooth headsets are still detected immediately when they connect or disconnect.
+- Improved: The app no longer extracts runtime files to the TEMP folder. The required DLL files are now beside the EXE; previously each version created a new folder there. Old folders under %TEMP%\.net\tka-AudioSwitcher can be deleted.
+- New: Log file tka-AudioSwitcher.log beside the EXE: startup, manual and automatic switches with reason, mute protection and errors, each with version. It is rotated at 1 MB.
+- New: Settings show the last 20 automatic actions with time and reason.
+
+
+v0.3.5.6 2026-11-25 11:42 CET
+
+- New: If you manually choose sound and microphone from two different Bluetooth headsets, a notice appears in the status line right away.
+- New: While this combination is active, both active devices show "⚠ Sound and microphone on two Bluetooth headsets". The choice itself remains allowed.
+
+
+v0.3.5.5 2026-11-25 11:32 CET
+
+- New: Green background with "by priority": the active device is the top connected, suitable favorite.
+- New: Orange background with "manual choice": the order was overridden by hand. The choice stays until the next connection, disconnection or change of the order.
+- New: Without the automation or without a connected favorite, the previous blue highlight remains.
+
+
+v0.3.5.4 2026-11-25 10:17 CET
+
+- Fixed: With Poly as output and AirPods as microphone, apps such as Handy reported "no microphone" (Windows error 0x8889000F): most Bluetooth adapters hold only one hands-free link at a time. The automation now skips such microphones and uses the next suitable favorite.
+- Fixed: If the output automatically moves to another Bluetooth headset, the microphone follows to a suitable device. Manually chosen microphones are left alone.
+
+
+v0.3.5.3 2026-11-25 10:11 CET
+
+- Improved: With "Use favorites automatically by order" enabled, the AudioSwitcher switches to the top connected favorite immediately after every change of the order – when moving, adding or removing a star, reassigning a favorite and enabling the option.
+
+
+v0.3.5.2 2026-11-25 10:02 CET
+
+- Fixed: When connecting AirPods, sometimes only the microphone switched while output stayed on the previous device. Rejected automatic switches are now retried for up to 10 seconds; speakers and microphone are handled independently.
+- Fixed: If the automatic switch finally fails, the status line reports it.
+
+
+v0.3.5.1 2026-11-25 09:47 CET
+
+- Improved: Favorites are numbered inside the star (1 = top favorite), separately for speakers and microphones. Tooltip and screen readers announce the rank.
+
+
+v0.3.5.0 2026-11-25 09:40 CET
+
+- New: Setting "Use favorites automatically by order" (off by default). The order of favorites is their priority, separately for speakers and microphones.
+- New: When a higher-ranked favorite connects, the switch happens automatically; lower-ranked favorites and other devices change nothing.
+- New: If the active device disconnects, the top connected favorite is used.
+
+
+v0.3.4.0 2026-11-24 13:06 CET
+
+- New: Setting "Undo microphone mute by other apps" (off by default): immediately undoes mutes made by other apps in Windows and restores a volume that dropped to 0 %, even while the popup is closed.
+- New: Muting in the AudioSwitcher and a microphone already muted at startup are kept; if the microphone is muted again repeatedly, the protection pauses for 60 seconds.
+
+
+v0.3.3.2 2026-11-24 11:51 CET
+
+- Improved: The "AudioSwitcher" caption in the header is removed; the logo remains.
+- Improved: Sound on/muted is shown as a speaker or microphone icon; muted is crossed out and highlighted.
+- Improved: The level meter is wider and dims while there is no signal; the "Signal/No signal" text is removed.
+- Improved: New, clearer back arrow in settings.
+
+
+v0.3.3.1 2026-11-24 11:44 CET
+
+- Fixed: After putting them away, Bluetooth headphones stayed selectable for a while because Windows removes their audio devices with a delay. The Bluetooth connection state now decides; speaker and microphone are greyed out together.
+
+
+v0.3.3.0 2026-11-24 11:33 CET
+
+- Fixed: When switching during playback, audio stayed on the previous device although the new one was shown as default. Running apps are now actively moved to the new device and keep following the Windows default afterwards.
+- Improved: Per-app devices deliberately chosen in Windows are left untouched.
+- Improved: Two seconds after a switch the status line names apps still playing on another device.
+- Improved: New setting "Move running apps too" (on by default).
+- Improved: Development History is continued with the visible Claude Code chat on every build.
+
+
+v0.3.2.1 2026-11-23 22:29 CET
+
+- Fixed: Update archives no longer contain a personal settings file. Real extraction tests preserve existing, malformed and newer configurations.
+- Fixed: Invalid favorite names are rejected while preserving the original file.
+- Fixed: Configuration warnings remain visible after a successful audio switch.
+- Fixed: Stale application instances cannot silently overwrite newer settings files.
+- Improved: Explicitly reassign disconnected favorites from the connected device after review, preserving alias and order.
+- Improved: Never automatically transfer favorites based only on matching device names.
+- Improved: Updated manual and README with safe update instructions and examples.
+
+
+v0.3.2.0 2026-11-23 22:00 CET
+
+- New: Standard (default) and Compact layouts; tighter spacing with unchanged text size.
+- Fixed: Recover unambiguous favorites after Windows endpoint ID changes, preserving aliases and order.
+- Fixed: Avoid resetting matching default audio roles and unnecessary device-change notifications.
+- Improved: Detect and report subsequent external changes to audio defaults shortly after switching without overwriting them.
+- Improved: Teams device-selection and communications-default guidance in Settings and manual.
+
+
+v0.3.1.0 2026-11-23 07:23 CET
+
+- Improved: Speaker icon with a large silhouette and strong sound wave for tray, app and header.
+- Improved: Short peak meters beside Speakers and Microphone; signal states remain distinguishable.
+- Improved: Removed redundant footer hint; favorites and grip controls remain explained in the manual.
+- Improved: Manual and changelog follow the Windows mouse-wheel setting, normally three lines per notch.
+- Improved: Exactly two ZIPs: main package with Portable, Source and Description und Manual plus separate Development History.
+
+
+v0.3.0.0 2026-11-22 21:58 CET
+
+- New: System-output and microphone peak bars with a short peak-hold marker.
+- New: Distinct signal, no signal, muted and unavailable states.
+- New: Development History as HTML, Markdown and JSON from visible conversation records.
+- Improved: Bullet-point changelog grouped into New, Improved and Fixed, including older releases.
+- Improved: Manual and changelog open near the app and remember position and size.
+- Improved: Stronger back arrow and no redundant exit buttons in Settings.
+- Improved: Main archive without Portable suffix plus separate Source and Development History ZIPs.
+- Improved: Meter polling only for the visible device popup; no audio recording.
+- Fixed: Stable popup position and frame after companion windows close.
+- Fixed: Restored companion windows remain on visible work areas.
+
+
+v0.2.0.0 2026-11-22 21:24 CET
+
+- Reorder devices within favorites and other devices by dragging the grip, using its menu or Alt+Up/Down.
+- Separate persisted input/output order including disconnected devices.
+- Custom short names, original-name tooltips and restore-original-name action.
+- Device icons based on Windows form factor and supplementary name recognition.
+- More compact left-aligned rows and vertically centered selections.
+- Optional Windows startup in the notification area with moved-shortcut detection.
+- Exit completely from the top-right button.
+- Click the version to open the complete embedded changelog.
+- Reset order while keeping favorites and custom names.
+
+
+v0.1.0.0 2026-11-22 20:53 CET
+
+- Initial portable release with endpoint switching, favorites, volume/mute, themes and offline manual.

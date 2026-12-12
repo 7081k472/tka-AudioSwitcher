@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.15.0|2026-12-12 17:09 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>简介与手册 · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+:root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
+@media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-base);color:var(--text);font:14px/1.5 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:960px;margin:16px auto;padding:28px 32px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px}
+h1{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:32px 0 8px;font-weight:600}
+h3{font-size:14px;margin:16px 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.lead{font-size:14px;color:var(--secondary)}
+.eyebrow{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.toc{line-height:1.8}
+a{color:var(--accent-text);text-decoration:none}a:hover{text-decoration:underline}
+a.button{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0 14px}
+.cards>div{border:1px solid var(--border);border-radius:6px;padding:12px 14px;background:var(--bg-base)}
+.cards h3{margin-top:0}
+.note{background:var(--accent-muted);border-radius:6px;padding:10px 14px;margin:4px 0 14px}
+.note.warn{background:var(--attention-muted)}
+.note p:last-child{margin-bottom:0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:28px;margin:4px 0 16px}
+.flow>span{position:relative;flex:1 1 120px;background:var(--accent-muted);color:var(--accent-text);border-radius:6px;padding:8px 10px;text-align:center;font-size:14px}
+.flow>span:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--secondary);font-weight:600}
+code,kbd,.mono{font-family:inherit;font-size:12px}
+img{display:block;max-width:min(100%,420px);height:auto;border:1px solid var(--border);border-radius:6px;margin:4px 0 6px}
+img.wide{max-width:min(100%,900px)}
+figcaption,small{display:block;color:var(--muted);font-size:12px;margin-bottom:12px}
+ul,ol{margin:0 0 12px;padding-left:22px}li{margin:3px 0}
+footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border-top:1px solid var(--border)}
+@media(max-width:640px){.page{margin:0;border:0;border-radius:0;padding:18px}}
+@media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}
+</style></head><body><div class="page">
+<header id="start">
+<p class="eyebrow">简介与手册 · v0.3.15.0 2026-12-12 17:09 CET</p>
+<h1>tka-AudioSwitcher</h1>
+<p class="lead">在 Windows 通知区域一键切换扬声器和麦克风——支持收藏、排序和可选的自动化，便携且离线。</p>
+<div class="cards">
+<div><h3>切换设备</h3><p>单击设备行即可将其设为 Windows 默认设备；正在运行的应用随之切换。</p><p><a class="button" href="#switching">转到章节 →</a></p></div>
+<div><h3>收藏与自动化</h3><p>星标和顺序决定优先级；连接的耳机会被自动使用。</p><p><a class="button" href="#automation">转到章节 →</a></p></div>
+<div><h3>电平与静音保护</h3><p>音量、静音和实时电平；可撤销其他应用对麦克风的静音。</p><p><a class="button" href="#levels">转到章节 →</a></p></div>
+</div>
+<p class="toc"><a href="#how">工作原理</a> · <a href="#quickstart">5 分钟上手</a> · <a href="#window">窗口概览</a> · <a href="#switching">切换设备</a> · <a href="#favorites">收藏、顺序和名称</a> · <a href="#automation">按优先级自动切换</a> · <a href="#levels">音量、静音和电平</a> · <a href="#guard">静音保护</a> · <a href="#settings">设置概览</a> · <a href="#files">我的文件在哪里？</a> · <a href="#faq">常见问题</a> · <a href="#technical">高级</a> · <a href="#terms">术语</a> · <a href="#limits">限制与隐私</a> · <a href="#changes">更改</a></p>
+</header>
+<main>
+<section id="how"><h2>工作原理</h2>
+<p>对于每个方向（扬声器、麦克风），Windows 都有一个默认设备，并分别对应“控制台”“多媒体”和“通信”三个角色。AudioSwitcher 会同时设置这些角色，回读确认，并可按需将正在运行的应用一并移动。</p>
+<div class="flow"><span>单击通知区域图标</span><span>单击设备行</span><span>设置并核对 Windows 角色</span><span>移动正在运行的应用</span></div>
+<p><strong>示例：</strong>您正在使用 USB 耳机（收藏，第 2 位）。现在连接了排在其上方的 AirPods（第 1 位）。开启自动化后，声音会在几秒内切换到 AirPods；一旦其麦克风就绪，麦克风也随之切换。把 AirPods 放回充电盒后，AudioSwitcher 会切回 USB 耳机。</p>
+<div class="flow"><span>收藏设备连接</span><span>是否排在当前设备之上？</span><span>自动切换</span><span>麦克风跟随耳机</span></div>
+</section>
+<section id="quickstart"><h2>5 分钟上手</h2>
+<ol>
+<li>将 <code>Portable</code> 文件夹完整解压到可写入的文件夹，然后启动 <code>tka-AudioSwitcher.exe</code>。已包含 .NET 运行时；随附的 DLL 文件属于应用本身，应与 EXE 放在一起。</li>
+<li>首次启动时会打开弹出窗口。之后可通过通知区域中的扬声器图标使用本应用（可能位于隐藏图标的箭头后面）。</li>
+<li>在<strong>扬声器</strong>和<strong>麦克风</strong>下单击所需设备。</li>
+<li>用星标将常用设备设为收藏，并用拖动手柄 ⋮⋮ 拖到所需顺序。</li>
+<li>可在设置（齿轮）中开启<strong>按顺序自动使用收藏</strong>和<strong>随 Windows 启动</strong>。</li>
+</ol>
+</section>
+<section id="window"><h2>窗口概览</h2>
+<img width="380" height="477" src="images/devices-zh.png" alt="中文界面的 AudioSwitcher 弹出窗口，含扬声器、麦克风和收藏"/>
+<figcaption>本版本的真实 WPF 截图，使用明确的合成示例设备。</figcaption>
+<table>
+<tr><th>区域</th><th>功能</th></tr>
+<tr><td>标题栏</td><td>徽标打开本手册 (F1)。右侧为工具组：图钉（保持弹出窗口打开）、设置、完全退出应用。</td></tr>
+<tr><td>“扬声器”和“麦克风”部分</td><td>标题右侧显示当前设备的实时电平。</td></tr>
+<tr><td>设备行</td><td>单击即设为默认设备。当前设备带有底色并标有“✓ 默认”；未连接的收藏以较浅的灰色显示，星标变淡并标有“未连接”。</td></tr>
+<tr><td>星标和拖动手柄 ⋮⋮</td><td>星标：收藏开/关，星标中的数字为排名。拖动手柄：拖动可排序，单击打开菜单（移动、重命名、重置）。</td></tr>
+<tr><td>更多设备</td><td>同时显示非收藏设备；“更少设备”会再次隐藏它们。</td></tr>
+<tr><td>音量</td><td>当前设备的静音按钮和带百分比的滑块。</td></tr>
+<tr><td>状态行</td><td>状态 · 下一步、切换后的提示和错误消息。</td></tr>
+<tr><td>右下角的构建标识</td><td>版本和构建日期；单击打开版本历史。</td></tr>
+<tr><td>检查更新</td><td>位于构建标识左侧：向 GitHub 查询是否有更新的版本。如有，按钮显示“更新到 v…”；单击即可下载、校验 SHA-256、安装并重新启动 AudioSwitcher。</td></tr>
+<tr><td>通知区域（托盘）</td><td>左键单击打开或关闭弹出窗口；右键单击提供打开、设置、手册和退出。</td></tr>
+<tr><td>窗口位置与退出</td><td>弹出窗口显示在鼠标指针所在显示器的右下角。单击窗口外部或按 Escape 会隐藏它（已固定时除外）；应用继续在通知区域运行。只有“完全退出应用”才会结束它。</td></tr>
+</table>
+</section>
+<section id="switching"><h2>切换设备</h2>
+<p><strong>用途：</strong>为 Windows 和所有应用更换扬声器或麦克风。</p>
+<ol><li>单击通知区域中的 AudioSwitcher 图标。</li><li>在“扬声器”或“麦克风”下单击设备名称。</li><li>对勾和“默认”标签表示 Windows 已确认的设备。</li></ol>
+<h3>须知</h3>
+<ul>
+<li>默认情况下，“控制台”“多媒体”和“通信”角色一起切换。可在设置中关闭<strong>同时切换通信设备</strong>；这只影响今后的切换，已设置的通信设备保持不变。与默认设备不同的通信设备会在列表中标出并保持可见。</li>
+<li><strong>同时移动正在运行的应用</strong>（默认：开）：正在播放或录音的应用会被主动移到新设备，之后继续跟随 Windows 默认设备。在 Windows 中为单个应用选择的设备（设置 › 系统 › 声音 › 音量合成器）保持不变。如果切换两秒后仍有应用在其他设备上播放，状态行会列出该应用。</li>
+<li>一旦 Windows 报告蓝牙连接已关闭（例如 AirPods 放回充电盒），蓝牙耳机即视为未连接。几秒后 Windows 自己会移除相应的音频设备。</li>
+<li>使用 Teams 时，请保持“同时切换通信设备”开启。请在 Teams › 设置 › 设备 中检查其自己的扬声器和麦克风选择；应用中的固定选择可能独立于 Windows 默认设备。</li>
+<li>应用不会重写已经一致的角色；在设备视图可见时，会在六秒内监测已确认的默认设备是否再次变化。这会以提示形式显示；他人造成的更改不会被自动撤销，其原因也无法确定。</li>
+</ul>
+<h3>限制</h3>
+<p>使用固定音频设备的程序可能不会跟随新的 Windows 默认设备；有些程序需要重新开始播放。切换默认设备不会连接已关闭的蓝牙设备。</p>
+</section>
+<section id="favorites"><h2>收藏、顺序和自定义名称</h2>
+<p><strong>用途：</strong>让常用设备排在前面，为自动化设置优先级，并为设备取清楚易懂的名称。</p>
+<h3>收藏</h3>
+<p>设备旁的星标用于添加或取消收藏；星标中的数字是它在列表中的排名。有收藏时，应用会显示收藏以及当前的默认设备和通信设备。<strong>更多设备</strong>会打开完整列表。没有收藏时，所有活动设备会立即显示。</p>
+<p>扬声器和麦克风的收藏按 Windows 设备 ID 分开保存。未连接的收藏会连同状态一起保持可见，可通过星标取消。</p>
+<h3>顺序</h3>
+<p>将星标旁的拖动手柄 ⋮⋮ 拖到另一设备行上即可调整顺序。收藏始终在最前；收藏之间以及其他设备之间的顺序可自由调整。扬声器和麦克风分别排序。未连接的收藏同样可以移动，并保留其位置。</p>
+<p>单击拖动手柄会打开菜单，包含上移、下移、重命名设备、恢复原始名称以及重置该列表。拖动手柄获得焦点时，<kbd>Alt+↑</kbd> 和 <kbd>Alt+↓</kbd> 可移动设备。在组的开头或末尾，相应操作不可用。在设置中可以重置扬声器、麦克风或两者的顺序；收藏和自定义名称会保留。</p>
+<h3>自定义名称和设备图标</h3>
+<p>自定义名称最多 80 个字符。名称留空即恢复 Windows 名称。完整的原始名称保留在工具提示和辅助功能信息中。更改仅在 AudioSwitcher 中生效，不会在 Windows 中重命名设备。</p>
+<p>小图标用于区分耳机、头戴式耳麦、扬声器、显示器、麦克风、网络摄像头、数字输出和其他音频接口。优先使用 Windows 的外形信息；名称可作为辅助，例如用于网络摄像头。类型未知时显示中性的音频图标。</p>
+<h3>重新分配未连接的收藏</h3>
+<p>驱动或硬件更改可能产生新的设备 ID。名称相同并不能可靠证明是同一设备，因此不会按名称自动重新分配。在已连接但尚未收藏的设备上打开拖动手柄，选择<strong>重新分配未连接的收藏</strong>，检查后用<strong>转移收藏</strong>确认。未连接收藏的自定义名称和顺序会被转移；目标设备已有的自定义名称会在提示后被替换。“取消”会保留两个条目。重新分配不会切换任何音频角色，并且只在同一方向内进行。</p>
+</section>
+<section id="automation"><h2>按优先级自动切换</h2>
+<p><strong>用途：</strong>始终使用已连接设备中优先级最高的设备。在 设置 › 自动化 › <strong>按顺序自动使用收藏</strong> 中开启（默认：关）。</p>
+<ul>
+<li>收藏的顺序就是其优先级，扬声器和麦克风分别设置。</li>
+<li>如果连接的收藏排在当前设备之上，AudioSwitcher 会自动切换到它，弹出窗口关闭时也是如此。当耳机在扬声器之后几秒才提供麦克风，或某个收藏因输出变化才变得可用时，同样适用。</li>
+<li>排在下方的收藏和没有星标的设备不会触发任何更改。如果当前设备断开，将使用排在最前且已连接的收藏。</li>
+<li>顺序变化时（移动、添加或取消星标、开启该选项），会立即使用排在最前且已连接的收藏。</li>
+<li>应用启动时不会进行切换；手动选择的设备会保持到下一次连接或断开。</li>
+</ul>
+<img width="380" height="443" src="images/devices-priority-light.png" alt="当前设备以浅蓝色（按优先级）和橙色（手动选择）标示"/>
+<h3>颜色</h3>
+<p>当前设备如果是自动选择的或与顺序一致，会以方案的强调色（A 浅蓝，B 青绿；“按优先级”）标示；如果手动选择了其他设备，则以橙色或琥珀色（“手动选择”）标示。未开启自动化或没有已连接的收藏时，同样保持强调色。标签始终同时以文字说明状态。</p>
+<div class="note warn"><p><strong>蓝牙：</strong>大多数蓝牙适配器同一时间只能保持一条免提连接。因此当蓝牙耳机作为输出时，自动化不会使用另一副耳机的蓝牙麦克风，而是使用下一个合适的收藏；输出切换到另一副耳机时，麦克风随之切换。如果声音和麦克风仍位于两副不同的蓝牙耳机上，两个当前设备都会显示“⚠ 声音和麦克风位于两个蓝牙耳机上”，手动切换后状态行也会给出提示。解决方法：两者使用同一副耳机，将耳机与内置麦克风组合使用，或通过耳机自带的 USB 适配器连接（例如 Poly BT700）。</p></div>
+<p>每次自动切换都会连同原因列在设置的<strong>最近的自动操作</strong>中以及日志中（参见<a href="#files">我的文件在哪里？</a>）。</p>
+</section>
+<section id="levels"><h2>音量、静音和电平</h2>
+<p><strong>用途：</strong>调节当前设备的音量，并查看是否有声音。</p>
+<p>滑块和百分比对应多媒体默认设备。静音按钮显示当前状态并可切换；静音时以琥珀色标示。弹出窗口打开期间，大约每 1.5 秒以及拖动滑块后读取一次 Windows 中设备和音量的变化。</p>
+<p>标题右侧的小条显示系统输出和麦克风的实测电平。短暂的峰值标记会让最高值停留片刻。“有信号”“无信号”“已静音”和“不可用”是不同的状态（工具提示和屏幕阅读器）。显示对应当前的多媒体默认设备；不同的通信默认设备不会额外测量。</p>
+<h3>限制</h3>
+<p>这是电平表，不是频率分析。应用读取 Windows 端点的峰值，不打开音频采集，也不保存音频样本。测量只在设备视图可见时进行，弹出窗口隐藏时暂停。麦克风在未被使用或受驱动/独占模式限制时可能报告为零；因此“无信号”表示未测得电平，并不能证明存在故障。</p>
+</section>
+<section id="guard"><h2>静音保护</h2>
+<p><strong>用途：</strong><strong>撤销其他应用对麦克风的静音</strong>（默认：关）。某些通过 Teams 认证的耳机会将 Teams 的静音同步到 Windows 麦克风；这样麦克风对所有应用都处于静音状态，有时音量还会变为 0 %。</p>
+<p>开启此选项后，AudioSwitcher 会立即撤销此类静音并恢复先前的音量，弹出窗口关闭时也是如此。Teams 本身仍保持静音。在 AudioSwitcher 中进行的静音会保留；启动时已静音的麦克风不会被更改。如果麦克风反复被静音，保护会暂停 60 秒。</p>
+<div class="note"><p>不使用 AudioSwitcher 的替代方法：在 Teams › 设置 › 设备 中关闭“同步设备按钮”。开启保护后，耳机的静音指示灯可能与 Windows 状态不一致。</p></div>
+</section>
+<section id="settings"><h2>设置概览</h2>
+<p>齿轮会在弹出窗口旁的独立窗口中打开设置；设备列表保持可见。所有更改立即生效并自动保存。<strong>应用</strong>、X 或 Escape 会关闭窗口。每个选项都附有简短说明及其默认值。</p>
+<img width="406" height="675" src="images/settings-zh.png" alt="设置，含配色方案、外观、间距、语言和文字大小"/>
+<table>
+<tr><th>部分</th><th>主要选项</th></tr>
+<tr><td>界面</td><td>配色方案（默认 A · 橙色 / 蓝色，可选 B · Petrol / Amber；之前保存的选择会保留）、外观（跟随 Windows、浅色、深色）、间距（正常或紧凑——紧凑只缩小间距）、语言（德语、英语、西班牙语、法语、葡萄牙语、中文、日语——也适用于手册和版本历史）、文字大小（在 Windows 文字缩放基础上最高 200 %）。Windows 高对比度优先于方案颜色。</td></tr>
+<tr><td>设备切换</td><td>同时切换通信设备（开）、同时移动正在运行的应用（开）。</td></tr>
+<tr><td>自动化</td><td>按顺序自动使用收藏（关）、撤销其他应用对麦克风的静音（关）。</td></tr>
+<tr><td>最近的自动操作</td><td>折叠的分组；单击该行显示最近 20 次自动切换和静音保护操作及其时间和原因，下方显示日志路径。</td></tr>
+<tr><td>启动与数据</td><td>随 Windows 启动（关）：在个人启动文件夹中创建自己的快捷方式；应用随后仅在通知区域启动，不显示弹出窗口。关闭时只删除该快捷方式。 自动检查更新（开）：每天最多一次在打开弹出窗口时向 GitHub 查询是否有更新的版本；只有单击后才会安装。</td></tr>
+<tr><td>设备列表与帮助</td><td>重置设备顺序、打开手册。右下角的版本号会打开版本历史。</td></tr>
+</table>
+<img width="380" height="439" src="images/devices-classic-dark.png" alt="默认方案 A · 蓝色 / 橙色、深色模式下的 AudioSwitcher"/>
+<figcaption>深色模式下的默认方案 A · 蓝色 / 橙色。可在设置中选择方案 B · Petrol / Amber；两种方案的标题栏都是中性色，方案体现在徽标、选中项和强调色上。本手册中的所有图片均显示方案 A。</figcaption>
+</section>
+<section id="files"><h2>我的文件在哪里？</h2>
+<table>
+<tr><th>文件</th><th>内容</th></tr>
+<tr><td>EXE 旁的 <code>tka-AudioSwitcher.json</code></td><td>个人设置：外观、窗口固定、通信关联、收藏、自定义名称、顺序以及手册和版本历史窗口的位置。只有在保存更改时才会创建。</td></tr>
+<tr><td><code>tka-AudioSwitcher.default.json</code></td><td>随附的示例文件；不会被自动读取。</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code>（以及 <code>.log.1</code>）</td><td>日志：启动、手动和自动切换及原因、静音保护操作、设备事件和错误——均带时间和版本，只含设备名称和 ID，不含音频内容。文件达到 1 MB 时改名为 <code>.log.1</code> 并重新开始。</td></tr>
+<tr><td>启动快捷方式</td><td>仅在开启“随 Windows 启动”时存在：位于 Windows 用户配置文件中的快捷方式（程序文件夹之外的有意例外）。</td></tr>
+<tr><td><code>Description und Manual</code></td><td>本手册的七种语言版本（<code>index-zh.html</code> 中文、<code>index.html</code> 英语、<code>index-de.html</code> …）以及各语言的版本历史 <code>CHANGELOG.&lt;语言&gt;.txt</code>。</td></tr>
+</table>
+<h3>移动和更新</h3>
+<p>请移动整个 Portable 文件夹。参考文件夹始终是 EXE 所在的文件夹，而不是快捷方式的工作目录。移动后在新位置启动应用；过时的启动快捷方式可在设置中通过<strong>更新启动快捷方式</strong>指向新路径。</p>
+<p>一键更新：如果 GitHub 上发布了更新的版本，弹出窗口右下角会显示“更新到 v…”。确认后，将下载更新包并用 GitHub 公布的 SHA-256 校验和进行检查。AudioSwitcher 正常退出，只替换其程序文件，然后重新启动。<code>tka-AudioSwitcher.json</code>、日志和启动快捷方式保持不变；被替换的文件会在 <code>.update-previous</code> 中保留两分钟，出错时会恢复。</p>
+<p>更新时，请完全退出应用，备份个人 JSON，然后将主压缩包解压到同一个上级文件夹；现有的程序文件可以被替换。个人 JSON 会保留，因为 ZIP 只包含示例文件。也可以解压到新文件夹，再把备份的个人 JSON 复制到其 Portable 文件夹中。新版本可读取旧的设置文件，并在保存时添加新字段。</p>
+</section>
+<section id="faq"><h2>常见问题</h2>
+<h3>没有显示任何设备。</h3><p>检查硬件和 Windows 声音设置，然后按 F5。已禁用的设备不会显示。</p>
+<h3>“切换失败”——怎么办？</h3><p>应用会尝试恢复之前的默认设备。如果恢复不完整，请检查 Windows 声音设置；只有回读确认后才会显示成功。</p>
+<h3>“无法保存设置”</h3><p>检查 Portable 文件夹的写入权限。如果 JSON 文件已损坏或版本更新，原文件保持不变，并持续显示一条警告。如果 JSON 自加载以来在外部被修改，为保护较新的状态会拒绝保存；请重新启动应用。文件损坏时：退出应用，备份并重命名该文件，然后重新启动。</p>
+<h3>通知区域图标不见了。</h3><p>请在 Windows 的隐藏图标中查找，或再次启动 EXE——第二次启动会打开已有的弹出窗口。资源管理器重启后，必要时请退出并重新启动应用。</p>
+<h3>Teams 使用了其他设备。</h3><p>Teams 可以选择自己的扬声器和麦克风。请检查 Teams › 设置 › 设备，并在 AudioSwitcher 中保持“同时切换通信设备”开启。</p>
+<h3>自动化没有切换。</h3><p>检查新设备是否为收藏且排在当前设备之上。与输出不同的另一副耳机的蓝牙麦克风会被有意跳过。日志中的“favorite available”和“Automatik”条目会显示检测到的内容和所做的决定。</p>
+<h3>如何退出应用？</h3><p>使用设备视图右上角的退出图标，或托盘菜单中的“退出应用”。Escape 或单击窗口外部只会隐藏弹出窗口。</p>
+</section>
+<section id="technical"><h2>高级 / 技术</h2>
+<ul>
+<li>独立的 C#/WPF 实现（.NET 10，自包含），使用 Windows Core Audio 和一个隔离的 PolicyConfig 互操作适配器。PolicyConfig 不是有保证的公开 Windows API；将来的 Windows 版本可能需要调整。</li>
+<li>设备变化以 Core Audio 通知的形式到达；蓝牙连接通过已配对设备的 Windows 连接状态进行监测。完整检查只在需要时运行，另外作为保障每分钟运行一次。</li>
+<li>原生运行时 DLL 位于 EXE 旁边；不会向 TEMP 文件夹解压任何内容。唯一的网络连接是向 GitHub 检查更新（可关闭，不含个人数据）；无遥测、无录音，无需管理员权限。</li>
+<li>键盘：<kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> 在控件间移动，<kbd>Enter</kbd> 或<kbd>空格</kbd>激活按钮，方向键和 <kbd>Page Up/Down</kbd> 调节音量，<kbd>F5</kbd> 重新读取设备，<kbd>F1</kbd> 打开手册，<kbd>Escape</kbd> 关闭。</li>
+<li>手册和版本历史首次在弹出窗口旁打开，之后会记住位置和大小；更换显示器后，位置会限制在可到达的工作区内。鼠标滚轮遵循 Windows 每格滚动行数的设置。</li>
+<li>本手册及其图片也嵌入在 EXE 中。只有构建标识一致时才会使用外部版本。</li>
+<li>发布：恰好两个 ZIP——包含 Portable、Source 和 Description und Manual 的主压缩包，以及单独的 <code>-Development-History.zip</code>，其中是可见的开发历史（不含内部上下文）。</li>
+<li>许可证：应用源代码采用 MIT（<code>Source/LICENSE.txt</code>）；Microsoft .NET 运行时采用 MIT，并附第三方声明（<code>Portable/Licenses</code>）。不包含 SMT 程序集或 SMT 产品图片。</li>
+</ul>
+<img width="554" height="571" src="images/changelog.png" alt="带版本标题和项目符号的版本历史"/>
+</section>
+<section id="terms"><h2>术语</h2>
+<table>
+<tr><th>术语</th><th>含义</th></tr>
+<tr><td>默认设备</td><td>Windows 用于多媒体（和控制台）的设备；在列表中标有“✓ 默认”。</td></tr>
+<tr><td>通信设备</td><td>Teams 等通话应用使用的设备。</td></tr>
+<tr><td>收藏</td><td>带星标的设备；排在最前，断开连接时仍然可见。</td></tr>
+<tr><td>排名 / 优先级</td><td>收藏在其列表中的位置；第 1 位最重要。</td></tr>
+<tr><td>自动化</td><td>选项“按顺序自动使用收藏”。</td></tr>
+<tr><td>静音保护</td><td>选项“撤销其他应用对麦克风的静音”。</td></tr>
+<tr><td>拖动手柄</td><td>用于排序和打开设备菜单的 ⋮⋮ 符号。</td></tr>
+<tr><td>图钉</td><td>标题栏按钮：弹出窗口保持打开。</td></tr>
+<tr><td>电平</td><td>实测信号的实时显示，而非音量。</td></tr>
+<tr><td>构建标识</td><td>右下角的版本、构建日期和时区，例如 <code>v0.3.15.0 2026-12-12 17:09 CET</code>。</td></tr>
+<tr><td>版本历史</td><td>按版本列出的所有更改（单击构建标识）。</td></tr>
+<tr><td>日志</td><td>记录切换、事件和错误的文件 <code>tka-AudioSwitcher.log</code>。</td></tr>
+</table>
+</section>
+<section id="limits"><h2>限制与隐私</h2>
+<ul>
+<li>所有内容都保存在本机：设置、日志和手册都位于程序文件夹中。不会发送任何数据。</li>
+<li>应用不录制音频；电平表只读取 Windows 提供的峰值。</li>
+<li>自动检查的内容：交互逻辑、外观（两种方案 × 浅色/深色）、对比度以及 Core Audio 的读取访问。未自动检查的内容：跨设备的实际听感路由、托盘的实际点击、显示器/DPI 变化和屏幕阅读器——手册对这些的描述基于经验，而非测量。</li>
+<li>无法实现完全可靠的设备自动识别（图标、相同名称）。</li>
+<li>大多数内置适配器不支持同时使用两副蓝牙耳机（一副出声音，另一副用麦克风）。</li>
+</ul>
+</section>
+<section id="changes"><h2>本版本的更改</h2>
+<ul><li>更新：版本号旁的“检查更新”会向 GitHub 查询是否有更新的版本</li><li>更新：一键安装，并用 SHA-256 校验；设置、日志和开机启动保持不变</li><li>更新：自动检查每天最多一次，可在设置中关闭</li><li>源代码：已在 GitHub 上发布</li></ul>
+<p>单击弹出窗口右下角的构建标识可查看完整历史。</p>
+</section>
+</main>
+<footer><p>v0.3.15.0 2026-12-12 17:09 CET · 时区 Europe/Berlin · tka-AudioSwitcher · 离线文档，无外部字体或链接</p></footer>
+</div></body></html>

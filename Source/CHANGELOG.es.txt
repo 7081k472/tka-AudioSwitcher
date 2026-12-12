@@ -1,0 +1,254 @@
+v0.3.15.0 2026-12-12 17:09 CET
+
+- Actualizaciones: «Buscar actualizaciones» junto al número de versión pregunta a GitHub por una versión más reciente
+- Actualizaciones: instalación con un clic, verificada con SHA-256; la configuración, el registro y el inicio automático se conservan
+- Actualizaciones: comprobación automática como máximo una vez al día, se puede desactivar en la configuración
+- Código fuente: publicado en GitHub
+
+
+v0.3.14.0 2026-12-12 08:45 CET
+
+- Idiomas: interfaz, manual e historial de versiones en alemán, inglés, español, francés, portugués, chino y japonés
+- Encabezado: el logotipo se resalta en gris al pasar el ratón como los demás iconos, sin marco negro
+- Iconos: conjunto uniforme de contorno; rellenos solo para interruptores activados, filas elegidas y favoritos marcados
+- Tipografía: una sola fuente en los tamaños 20, 14 y 12, títulos de sección sin mayúsculas, identificador de compilación sin monoespaciado
+- Identificador de compilación: resaltado gris al pasar el ratón
+- Configuración: «Espaciado» (Normal o Compacto) justo después del esquema de color y la apariencia
+- Diseño: especificación 1.6.21 adoptada y continuada como 1.6.22
+
+
+v0.3.13.0 2026-12-08 19:26 CET
+
+- Manual: imágenes en doble resolución a su tamaño original, ya no ampliadas ni borrosas
+- Manual: las imágenes del manual integrado aparecen también sin el archivo externo
+- Filas de dispositivo: dispositivos desconectados en un gris más claro con estrella pálida
+- Estrella de favorito: en el naranja del logotipo de la app
+- Configuración y manual: se abren justo al lado de la ventana emergente sin saltar
+- Encabezado: logotipo con la misma distancia arriba, abajo y a la izquierda
+
+
+v0.3.12.0 2026-12-08 16:42 CET
+
+- Encabezado: un clic en el logotipo vuelve a abrir el manual de forma fiable
+- Manual: todas las imágenes de forma uniforme en el esquema predeterminado A (azul/naranja)
+- Diseño: especificación continuada como 1.6.11
+
+
+v0.3.11.0 2026-12-08 16:28 CET
+
+- Icono de la app: nuevo logotipo de altavoz con dos barras de sonido (azul/naranja por defecto, petróleo/ámbar como segundo icono en el EXE)
+- Encabezado: logotipo más pequeño (36 en lugar de 48), herramientas alineadas abajo
+- Configuración: se abre en una ventana aparte junto a la ventana emergente, los cambios se aplican al instante, se cierra con X o «Aplicar»
+- Lista de dispositivos: dispositivo elegido automáticamente en el color de acento (A azul claro), elegido a mano en naranja en lugar de verde
+- Diseño: especificación continuada como 1.6.10
+
+
+v0.3.10.0 2026-12-07 18:25 CET
+
+- Icono de la app: el EXE muestra por defecto el esquema de color A (azul/naranja); el esquema B se puede elegir como segundo icono en el EXE
+- Favoritos: estrella un píxel más grande, número de puesto exactamente centrado en la estrella
+- Diseño: especificación continuada como 1.6.6
+
+
+v0.3.9.0 2026-12-07 18:08 CET
+
+- Configuración: «Últimas acciones automáticas» como grupo plegable, plegado por defecto
+- Configuración: ya no hay botón propio para el historial de versiones; lo abre el número de versión abajo a la derecha
+- Configuración: «Abrir manual» está junto a «Restablecer orden de dispositivos …»
+- Favoritos: estrella más grande, número de puesto más legible
+- Diseño: especificación continuada como 1.6.4
+
+
+v0.3.8.0 2026-12-07 17:59 CET
+
+- Diseño: adoptada la especificación de diseño de apps tka 1.6.2 y continuada como 1.6.3 con las decisiones tomadas
+- Esquema de color: A · Naranja / Azul es ahora el predeterminado; una elección guardada se conserva
+- Encabezado: neutro en ambos esquemas (blanco o antracita) con línea divisoria, herramientas en una barra ligeramente tintada
+- Logotipo: nuevo logotipo de altavoz sin mosaico, hecho de rectángulos con la onda de sonido como acento; icono del programa regenerado
+- Barras de título: solo el nombre del programa, sin logotipo pequeño
+- Colores: tonos de gris fijos para superficies de herramientas, al pasar el ratón y al pulsar en lugar de transparencias
+- Controles: todos de 30 de alto, herramientas del encabezado de 28 × 26 dentro de la barra
+- Listas desplegables: superficie tintada sin borde, borde de acento al abrirse
+- Iconos: iconos rellenos para tipos de dispositivo, volumen, micrófono y atrás
+- Nivel: línea de segmentos en el color base del esquema
+- Historial de versiones: encabezado de versión en el color de acento
+- Pruebas: número de funciones de la paleta, encabezado neutro, alturas 30/26, listas sin borde, geometría y colores del logotipo e ICO
+
+
+v0.3.7.0 2026-12-06 18:57 CET
+
+- Diseño: aplicada la especificación de diseño de apps tka 1.4.0
+- Botones: sin contorno, tinte al pasar el ratón y al pulsar, anillo de foco solo con el teclado
+- Encabezado: herramientas como grupo tintado, logotipo 48; en A · Naranja / Azul iconos blancos sobre barras más oscuras
+- Ventanas: las barras de título del manual, del historial de versiones y de los diálogos usan los colores del esquema y del modo
+- Listas desplegables: campos propios con galón, lista abierta con marca en la entrada elegida
+- Configuración: secciones con títulos en mayúsculas, elección a la derecha, explicación bajo cada opción, valores predeterminados marcados «(predeterminado)»
+- Configuración: interruptores en lugar de casillas para opciones que se aplican al instante; «Diseño» pasa a ser «Densidad»
+- Dispositivos: filas sin marco, dispositivo activo como fila tintada, dispositivos desconectados en texto atenuado
+- Información sobre herramientas: nombre corto · acción más explicación en estrella, asa, chincheta y salida
+- Identificador de compilación: monoespaciado abajo a la derecha, un clic abre el historial de versiones
+- Historial de versiones: solo viñetas por versión, se conserva todo el historial anterior
+- Manual: reestructurado con portada, funcionamiento, inicio rápido, vista de la ventana, preguntas frecuentes, términos y límites
+- Pruebas: contraste medido de todos los pares de colores en las cuatro paletas, botones sin borde, formato del historial de versiones
+
+
+v0.3.6.3 2026-11-25 15:11 CET
+
+- Mejorado: si un micrófono ya conectado solo es utilizable porque la salida pasó a sus auriculares, el motivo dice ahora «ahora coincide con los auriculares de salida» en lugar de «se conectó un favorito de mayor prioridad».
+
+
+v0.3.6.2 2026-11-25 14:56 CET
+
+- Corregido: con Poly conectado y los AirPods añadidos, el sonido se quedaba en el Poly: una comprobación interrumpida durante el establecimiento de la conexión perdía la llegada de los AirPods. El estado solo se adopta ahora tras una comprobación completa, y un favorito de mayor prioridad recién disponible se reintenta en cada comprobación durante 20 segundos. Elegir un dispositivo a mano termina estos intentos de inmediato.
+- Corregido: los errores breves al establecer una conexión Bluetooth ya no aparecen como mensaje de error rojo; se registran y se reintentan automáticamente.
+- Corregido: al conectar los AirPods solo cambiaba el altavoz; el micrófono de los AirPods (puesto 1) aparecía unos segundos después y ya no se tenía en cuenta. Tras cada cambio de dispositivo, la automatización sigue comprobando durante 20 segundos.
+- Corregido: un favorito cuenta como recién disponible en cuanto es utilizable, también cuando solo encaja después de que la salida pasara a sus auriculares.
+- Corregido: se vigilan todos los dispositivos Bluetooth emparejados, también los que no estaban conectados al iniciar la app.
+- Mejorado: el registro anota además los eventos de dispositivos de Windows y los cambios de conexión Bluetooth para diagnosticar problemas (no en el historial de la configuración).
+
+
+v0.3.6.1 2026-11-25 13:23 CET
+
+- Corregido: al conectar los AirPods solo cambiaba el altavoz; el micrófono de los AirPods (puesto 1) aparecía unos segundos después y ya no se tenía en cuenta. Tras cada cambio de dispositivo, la automatización sigue comprobando durante 20 segundos.
+- Corregido: un favorito cuenta como recién disponible en cuanto es utilizable, también cuando solo encaja después de que la salida pasara a sus auriculares.
+- Corregido: se vigilan todos los dispositivos Bluetooth emparejados, también los que no estaban conectados al iniciar la app.
+- Mejorado: el registro anota además los eventos de dispositivos de Windows y los cambios de conexión Bluetooth para diagnosticar problemas (no en el historial de la configuración).
+
+
+v0.3.6.0 2026-11-25 12:39 CET
+
+- Mejorado: la automatización reacciona a las notificaciones de dispositivos de Windows en lugar de consultar todos los dispositivos cada 1,5 segundos. Los auriculares Bluetooth se siguen detectando al instante al conectarse o desconectarse.
+- Mejorado: la app ya no extrae archivos del entorno de ejecución en la carpeta TEMP. Las DLL necesarias están ahora junto al EXE; antes cada versión creaba allí una carpeta nueva. Las carpetas antiguas en %TEMP%\.net\tka-AudioSwitcher se pueden borrar.
+- Nuevo: archivo de registro tka-AudioSwitcher.log junto al EXE: inicio, cambios manuales y automáticos con motivo, protección de silencio y errores, cada uno con versión. Se rota al llegar a 1 MB.
+- Nuevo: la configuración muestra las últimas 20 acciones automáticas con hora y motivo.
+
+
+v0.3.5.6 2026-11-25 11:42 CET
+
+- Nuevo: si eliges a mano sonido y micrófono de dos auriculares Bluetooth distintos, aparece enseguida un aviso en la línea de estado.
+- Nuevo: mientras esta combinación está activa, ambos dispositivos activos muestran «⚠ Sonido y micrófono en dos auriculares Bluetooth». La elección sigue permitida.
+
+
+v0.3.5.5 2026-11-25 11:32 CET
+
+- Nuevo: fondo verde con «por prioridad»: el dispositivo activo es el primer favorito conectado y adecuado.
+- Nuevo: fondo naranja con «elección manual»: el orden se anuló a mano. La elección se mantiene hasta la siguiente conexión, desconexión o cambio de orden.
+- Nuevo: sin automatización o sin favorito conectado se mantiene el resaltado azul anterior.
+
+
+v0.3.5.4 2026-11-25 10:17 CET
+
+- Corregido: con Poly como salida y AirPods como micrófono, apps como Handy indicaban «sin micrófono» (error de Windows 0x8889000F): la mayoría de los adaptadores Bluetooth solo mantienen un enlace de manos libres a la vez. La automatización omite ahora esos micrófonos y usa el siguiente favorito adecuado.
+- Corregido: si la salida pasa automáticamente a otros auriculares Bluetooth, el micrófono la sigue a un dispositivo adecuado. Los micrófonos elegidos a mano no se tocan.
+
+
+v0.3.5.3 2026-11-25 10:11 CET
+
+- Mejorado: con «Usar favoritos automáticamente por orden» activado, AudioSwitcher cambia al primer favorito conectado justo después de cada cambio de orden: al mover, poner o quitar una estrella, reasignar un favorito y activar la opción.
+
+
+v0.3.5.2 2026-11-25 10:02 CET
+
+- Corregido: al conectar AirPods a veces solo cambiaba el micrófono y la salida se quedaba en el dispositivo anterior. Los cambios automáticos rechazados se reintentan ahora hasta 10 segundos; altavoces y micrófono se tratan por separado.
+- Corregido: si el cambio automático falla definitivamente, la línea de estado lo indica.
+
+
+v0.3.5.1 2026-11-25 09:47 CET
+
+- Mejorado: los favoritos se numeran dentro de la estrella (1 = favorito principal), por separado para altavoces y micrófonos. La información sobre herramientas y los lectores de pantalla anuncian el puesto.
+
+
+v0.3.5.0 2026-11-25 09:40 CET
+
+- Nuevo: opción «Usar favoritos automáticamente por orden» (desactivada por defecto). El orden de los favoritos es su prioridad, por separado para altavoces y micrófonos.
+- Nuevo: cuando se conecta un favorito de mayor prioridad, el cambio se hace automáticamente; los favoritos de menor prioridad y los demás dispositivos no cambian nada.
+- Nuevo: si el dispositivo activo se desconecta, se usa el primer favorito conectado.
+
+
+v0.3.4.0 2026-11-24 13:06 CET
+
+- Nuevo: opción «Deshacer el silencio del micrófono hecho por otras apps» (desactivada por defecto): deshace al instante los silencios hechos por otras apps en Windows y restaura un volumen que bajó al 0 %, también con la ventana emergente cerrada.
+- Nuevo: se conservan el silencio hecho en AudioSwitcher y un micrófono ya silenciado al iniciar; si el micrófono se silencia una y otra vez, la protección se pausa durante 60 segundos.
+
+
+v0.3.3.2 2026-11-24 11:51 CET
+
+- Mejorado: se quita el texto «AudioSwitcher» del encabezado; el logotipo se mantiene.
+- Mejorado: sonido activado/silenciado se muestra como icono de altavoz o micrófono; silenciado aparece tachado y resaltado.
+- Mejorado: el medidor de nivel es más ancho y se atenúa mientras no hay señal; se quita el texto «Señal/Sin señal».
+- Mejorado: nueva flecha atrás más clara en la configuración.
+
+
+v0.3.3.1 2026-11-24 11:44 CET
+
+- Corregido: tras guardarlos, los auriculares Bluetooth seguían seleccionables un rato porque Windows elimina sus dispositivos de audio con retraso. Ahora decide el estado de la conexión Bluetooth; altavoz y micrófono se atenúan juntos.
+
+
+v0.3.3.0 2026-11-24 11:33 CET
+
+- Corregido: al cambiar durante la reproducción, el audio se quedaba en el dispositivo anterior aunque el nuevo aparecía como predeterminado. Las apps en ejecución se mueven ahora activamente al nuevo dispositivo y después siguen al predeterminado de Windows.
+- Mejorado: los dispositivos por app elegidos a propósito en Windows no se tocan.
+- Mejorado: dos segundos después de un cambio, la línea de estado nombra las apps que siguen sonando en otro dispositivo.
+- Mejorado: nueva opción «Mover también las apps en ejecución» (activada por defecto).
+- Mejorado: el historial de desarrollo se continúa en cada compilación con el chat visible de Claude Code.
+
+
+v0.3.2.1 2026-11-23 22:29 CET
+
+- Corregido: los archivos de actualización ya no contienen un archivo de configuración personal. Pruebas reales de extracción conservan configuraciones existentes, dañadas y más recientes.
+- Corregido: los nombres de favorito no válidos se rechazan conservando el archivo original.
+- Corregido: los avisos de configuración siguen visibles tras un cambio de audio correcto.
+- Corregido: instancias antiguas de la app no pueden sobrescribir en silencio archivos de configuración más recientes.
+- Mejorado: los favoritos desconectados se reasignan explícitamente desde el dispositivo conectado tras comprobarlo, conservando alias y orden.
+- Mejorado: los favoritos nunca se transfieren automáticamente solo porque coincidan los nombres de dispositivo.
+- Mejorado: manual y README actualizados con instrucciones de actualización seguras y ejemplos.
+
+
+v0.3.2.0 2026-11-23 22:00 CET
+
+- Nuevo: diseños Estándar (predeterminado) y Compacto; espacios más ajustados con el mismo tamaño de texto.
+- Corregido: los favoritos inequívocos se recuperan tras cambios de ID de punto de conexión de Windows, conservando alias y orden.
+- Corregido: se evita restablecer funciones de audio predeterminadas que ya coinciden y notificaciones innecesarias de cambio de dispositivo.
+- Mejorado: se detectan e indican cambios externos posteriores de los predeterminados de audio poco después del cambio, sin sobrescribirlos.
+- Mejorado: indicaciones sobre la selección de dispositivos de Teams y el predeterminado de comunicaciones en la configuración y el manual.
+
+
+v0.3.1.0 2026-11-23 07:23 CET
+
+- Mejorado: icono de altavoz con silueta grande y onda de sonido marcada para bandeja, app y encabezado.
+- Mejorado: medidores de pico cortos junto a Altavoces y Micrófono; los estados de señal siguen siendo distinguibles.
+- Mejorado: se quitó la nota redundante del pie; favoritos y asa siguen explicados en el manual.
+- Mejorado: manual e historial de versiones siguen el ajuste de la rueda del ratón de Windows, normalmente tres líneas por paso.
+- Mejorado: exactamente dos ZIP: paquete principal con Portable, Source y Description und Manual más Development History aparte.
+
+
+v0.3.0.0 2026-11-22 21:58 CET
+
+- Nuevo: barras de pico de la salida del sistema y del micrófono con una breve marca de retención de pico.
+- Nuevo: estados distintos para señal, sin señal, silenciado y no disponible.
+- Nuevo: historial de desarrollo como HTML, Markdown y JSON a partir de los registros visibles de la conversación.
+- Mejorado: historial de versiones en viñetas agrupadas en Nuevo, Mejorado y Corregido, incluidas versiones anteriores.
+- Mejorado: manual e historial de versiones se abren cerca de la app y recuerdan posición y tamaño.
+- Mejorado: flecha atrás más marcada y sin botones de salida redundantes en la configuración.
+- Mejorado: archivo principal sin sufijo Portable más ZIP aparte de Source y Development History.
+- Mejorado: medición solo para la ventana de dispositivos visible; sin grabación de audio.
+- Corregido: posición y marco de la ventana emergente estables tras cerrar ventanas acompañantes.
+- Corregido: las ventanas acompañantes restauradas se quedan en zonas de trabajo visibles.
+
+
+v0.2.0.0 2026-11-22 21:24 CET
+
+- Reordenar dispositivos dentro de favoritos y otros dispositivos arrastrando el asa, con su menú o con Alt+Arriba/Abajo.
+- Orden de entrada y salida guardado por separado, incluidos los dispositivos desconectados.
+- Nombres cortos propios, información sobre herramientas con el nombre original y acción para restaurarlo.
+- Iconos de dispositivo según el formato de Windows y reconocimiento complementario por nombre.
+- Filas más compactas alineadas a la izquierda y selecciones centradas verticalmente.
+- Inicio opcional con Windows en el área de notificación con detección de accesos directos movidos.
+- Salir completamente con el botón de arriba a la derecha.
+- Un clic en la versión abre el historial de versiones integrado completo.
+- Restablecer el orden conservando favoritos y nombres propios.
+
+
+v0.1.0.0 2026-11-22 20:53 CET
+
+- Primera versión portátil con cambio de dispositivo, favoritos, volumen/silencio, temas y manual sin conexión.

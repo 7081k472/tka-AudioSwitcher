@@ -1,0 +1,15 @@
+{
+  "Schema": 3,
+  "Variant": "quiet",
+  "Theme": "system",
+  "Language": "de",
+  "Density": "standard",
+  "LinkCommunications": true,
+  "KeepOpen": false,
+  "TextScale": 1,
+  "CheckUpdates": true,
+  "Favorites": [],
+  "DeviceOrder": [],
+  "Aliases": [],
+  "Windows": {}
+}

@@ -1,0 +1,254 @@
+v0.3.15.0 2026-12-12 17:09 CET
+
+- Mises à jour : « Rechercher des mises à jour » à côté du numéro de version interroge GitHub sur une version plus récente
+- Mises à jour : installation en un clic, vérifiée par SHA-256 ; paramètres, journal et démarrage automatique conservés
+- Mises à jour : vérification automatique au plus une fois par jour, désactivable dans les paramètres
+- Code source : publié sur GitHub
+
+
+v0.3.14.0 2026-12-12 08:45 CET
+
+- Langues : interface, manuel et historique des versions en allemand, anglais, espagnol, français, portugais, chinois et japonais
+- En-tête : le logo est surligné en gris au survol comme les autres icônes, sans cadre noir
+- Icônes : jeu de contours uniforme ; pleines seulement pour les interrupteurs activés, les lignes choisies et les favoris définis
+- Police : une seule police en tailles 20, 14 et 12, titres de section sans capitales, identifiant de build sans chasse fixe
+- Identifiant de build : surlignage gris au survol
+- Paramètres : « Espacement » (Normal ou Compact) juste après le jeu de couleurs et l'apparence
+- Design : spécification 1.6.21 adoptée et poursuivie en 1.6.22
+
+
+v0.3.13.0 2026-12-08 19:26 CET
+
+- Manuel : images en double résolution à leur taille d'origine, plus agrandies ni floues
+- Manuel : les images du manuel intégré s'affichent aussi sans le fichier externe
+- Lignes d'appareil : appareils déconnectés en gris plus clair avec une étoile pâle
+- Étoile de favori : dans l'orange du logo de l'app
+- Paramètres et manuel : s'ouvrent juste à côté de la fenêtre contextuelle sans sauter
+- En-tête : logo avec le même écart en haut, en bas et à gauche
+
+
+v0.3.12.0 2026-12-08 16:42 CET
+
+- En-tête : un clic sur le logo ouvre de nouveau le manuel de façon fiable
+- Manuel : toutes les images uniformément dans le schéma par défaut A (bleu/orange)
+- Design : spécification poursuivie en 1.6.11
+
+
+v0.3.11.0 2026-12-08 16:28 CET
+
+- Icône de l'app : nouveau logo de haut-parleur avec deux barres de son (bleu/orange par défaut, pétrole/ambre comme seconde icône dans l'EXE)
+- En-tête : logo plus petit (36 au lieu de 48), outils alignés en bas
+- Paramètres : s'ouvrent dans une fenêtre séparée à côté de la fenêtre contextuelle, les modifications s'appliquent immédiatement, fermeture par X ou « Appliquer »
+- Liste des appareils : appareil choisi automatiquement dans la couleur d'accent (A bleu clair), choisi à la main en orange au lieu de vert
+- Design : spécification poursuivie en 1.6.10
+
+
+v0.3.10.0 2026-12-07 18:25 CET
+
+- Icône de l'app : l'EXE affiche par défaut le jeu de couleurs A (bleu/orange) ; le schéma B peut être choisi comme seconde icône dans l'EXE
+- Favoris : étoile plus grande d'un pixel, numéro de rang exactement centré dans l'étoile
+- Design : spécification poursuivie en 1.6.6
+
+
+v0.3.9.0 2026-12-07 18:08 CET
+
+- Paramètres : « Dernières actions automatiques » en groupe repliable, replié par défaut
+- Paramètres : plus de bouton dédié à l'historique des versions ; le numéro de version en bas à droite l'ouvre
+- Paramètres : « Ouvrir le manuel » se trouve à côté de « Réinitialiser l'ordre des appareils … »
+- Favoris : étoile plus grande, numéro de rang plus lisible
+- Design : spécification poursuivie en 1.6.4
+
+
+v0.3.8.0 2026-12-07 17:59 CET
+
+- Design : spécification de design d'apps tka 1.6.2 adoptée et poursuivie en 1.6.3 avec les décisions prises
+- Jeu de couleurs : A · Orange / Bleu est désormais la valeur par défaut ; un choix enregistré est conservé
+- En-tête : neutre dans les deux schémas (blanc ou anthracite) avec ligne de séparation, outils dans une barre légèrement teintée
+- Logo : nouveau logo de haut-parleur sans tuile, construit de rectangles avec l'onde sonore en accent ; icône du programme régénérée
+- Barres de titre : seulement le nom du programme, sans petit logo
+- Couleurs : niveaux de gris fixes pour les surfaces d'outils, le survol et l'appui au lieu de transparences
+- Contrôles : tous de 30 de haut, outils de l'en-tête de 28 × 26 dans la barre
+- Listes déroulantes : surface teintée sans bordure, bordure d'accent à l'ouverture
+- Icônes : icônes pleines pour les types d'appareil, le volume, le microphone et le retour
+- Niveau : ligne de segments dans la couleur de base du schéma
+- Historique des versions : en-tête de version dans la couleur d'accent
+- Tests : nombre de rôles de la palette, en-tête neutre, hauteurs 30/26, listes sans bordure, géométrie et couleurs du logo et ICO
+
+
+v0.3.7.0 2026-12-06 18:57 CET
+
+- Design : spécification de design d'apps tka 1.4.0 appliquée
+- Boutons : sans contour, teinte au survol et à l'appui, anneau de focus seulement au clavier
+- En-tête : outils en groupe teinté, logo 48 ; en A · Orange / Bleu icônes blanches sur des barres plus sombres
+- Fenêtres : les barres de titre du manuel, de l'historique des versions et des dialogues utilisent les couleurs du schéma et du mode
+- Listes déroulantes : champs propres avec chevron, liste ouverte avec coche sur l'entrée choisie
+- Paramètres : sections avec titres en capitales, choix à droite, explication sous chaque option, valeurs par défaut marquées « (par défaut) »
+- Paramètres : interrupteurs au lieu de cases à cocher pour les options appliquées immédiatement ; « Disposition » devient « Densité »
+- Appareils : lignes sans cadre, appareil actif en ligne teintée, appareils déconnectés en texte atténué
+- Info-bulles : nom court · action plus explication sur l'étoile, la poignée, la punaise et la sortie
+- Identifiant de build : chasse fixe en bas à droite, un clic ouvre l'historique des versions
+- Historique des versions : uniquement des puces par version, tout l'historique antérieur conservé
+- Manuel : restructuré avec page d'accueil, fonctionnement, démarrage rapide, vue de la fenêtre, FAQ, termes et limites
+- Tests : contraste mesuré de toutes les paires de couleurs dans les quatre palettes, boutons sans bordure, format de l'historique des versions
+
+
+v0.3.6.3 2026-11-25 15:11 CET
+
+- Amélioré : si un microphone déjà connecté ne devient utilisable que parce que la sortie est passée à son casque, la raison indique désormais « correspond maintenant au casque de sortie » au lieu de « favori de rang supérieur connecté ».
+
+
+v0.3.6.2 2026-11-25 14:56 CET
+
+- Corrigé : avec le Poly connecté et les AirPods ajoutés, le son restait sur le Poly : une vérification interrompue pendant l'établissement de la connexion perdait l'arrivée des AirPods. L'état n'est désormais repris qu'après une vérification complète, et un favori de rang supérieur nouvellement disponible est retenté à chaque vérification pendant 20 secondes. Choisir un appareil à la main met fin immédiatement à ces tentatives.
+- Corrigé : les erreurs passagères pendant l'établissement d'une connexion Bluetooth n'apparaissent plus comme message d'erreur rouge ; elles sont journalisées et retentées automatiquement.
+- Corrigé : à la connexion des AirPods, seul le haut-parleur basculait ; le microphone des AirPods (rang 1) apparaissait quelques secondes plus tard et n'était plus pris en compte. Après chaque changement d'appareil, l'automatisation continue de vérifier pendant 20 secondes.
+- Corrigé : un favori compte comme nouvellement disponible dès qu'il devient utilisable – aussi lorsqu'il ne convient qu'une fois la sortie passée à son casque.
+- Corrigé : tous les appareils Bluetooth appairés sont surveillés, même s'ils n'étaient pas connectés au démarrage de l'app.
+- Amélioré : le journal enregistre en plus les événements d'appareils Windows et les changements de connexion Bluetooth pour le diagnostic (pas dans l'historique des paramètres).
+
+
+v0.3.6.1 2026-11-25 13:23 CET
+
+- Corrigé : à la connexion des AirPods, seul le haut-parleur basculait ; le microphone des AirPods (rang 1) apparaissait quelques secondes plus tard et n'était plus pris en compte. Après chaque changement d'appareil, l'automatisation continue de vérifier pendant 20 secondes.
+- Corrigé : un favori compte comme nouvellement disponible dès qu'il devient utilisable – aussi lorsqu'il ne convient qu'une fois la sortie passée à son casque.
+- Corrigé : tous les appareils Bluetooth appairés sont surveillés, même s'ils n'étaient pas connectés au démarrage de l'app.
+- Amélioré : le journal enregistre en plus les événements d'appareils Windows et les changements de connexion Bluetooth pour le diagnostic (pas dans l'historique des paramètres).
+
+
+v0.3.6.0 2026-11-25 12:39 CET
+
+- Amélioré : l'automatisation réagit aux notifications d'appareils de Windows au lieu d'interroger tous les appareils toutes les 1,5 seconde. Les casques Bluetooth sont toujours détectés immédiatement à la connexion ou à la déconnexion.
+- Amélioré : l'app n'extrait plus de fichiers du runtime dans le dossier TEMP. Les DLL nécessaires sont désormais à côté de l'EXE ; auparavant, chaque version y créait un nouveau dossier. Les anciens dossiers sous %TEMP%\.net\tka-AudioSwitcher peuvent être supprimés.
+- Nouveau : fichier journal tka-AudioSwitcher.log à côté de l'EXE : démarrage, basculements manuels et automatiques avec raison, protection de coupure et erreurs, chacun avec la version. Rotation à 1 Mo.
+- Nouveau : les paramètres affichent les 20 dernières actions automatiques avec heure et raison.
+
+
+v0.3.5.6 2026-11-25 11:42 CET
+
+- Nouveau : si vous choisissez à la main le son et le microphone de deux casques Bluetooth différents, une remarque apparaît aussitôt dans la ligne d'état.
+- Nouveau : tant que cette combinaison est active, les deux appareils actifs affichent « ⚠ Son et microphone sur deux casques Bluetooth ». Le choix reste autorisé.
+
+
+v0.3.5.5 2026-11-25 11:32 CET
+
+- Nouveau : fond vert avec « par priorité » : l'appareil actif est le premier favori connecté et adapté.
+- Nouveau : fond orange avec « choix manuel » : l'ordre a été outrepassé à la main. Le choix reste jusqu'à la prochaine connexion, déconnexion ou modification de l'ordre.
+- Nouveau : sans automatisation ou sans favori connecté, la mise en évidence bleue précédente reste.
+
+
+v0.3.5.4 2026-11-25 10:17 CET
+
+- Corrigé : avec le Poly en sortie et les AirPods en microphone, des apps comme Handy signalaient « aucun microphone » (erreur Windows 0x8889000F) : la plupart des adaptateurs Bluetooth ne tiennent qu'une liaison mains libres à la fois. L'automatisation ignore désormais ces microphones et utilise le favori adapté suivant.
+- Corrigé : si la sortie passe automatiquement à un autre casque Bluetooth, le microphone suit vers un appareil adapté. Les microphones choisis à la main ne sont pas touchés.
+
+
+v0.3.5.3 2026-11-25 10:11 CET
+
+- Amélioré : avec « Utiliser les favoris automatiquement selon l'ordre » activé, AudioSwitcher bascule vers le premier favori connecté juste après chaque modification de l'ordre – en déplaçant, en ajoutant ou retirant une étoile, en réattribuant un favori et en activant l'option.
+
+
+v0.3.5.2 2026-11-25 10:02 CET
+
+- Corrigé : à la connexion des AirPods, parfois seul le microphone basculait et la sortie restait sur l'appareil précédent. Les basculements automatiques refusés sont désormais retentés jusqu'à 10 secondes ; haut-parleurs et microphone sont traités indépendamment.
+- Corrigé : si le basculement automatique échoue définitivement, la ligne d'état le signale.
+
+
+v0.3.5.1 2026-11-25 09:47 CET
+
+- Amélioré : les favoris sont numérotés dans l'étoile (1 = favori principal), séparément pour les haut-parleurs et les microphones. L'info-bulle et les lecteurs d'écran annoncent le rang.
+
+
+v0.3.5.0 2026-11-25 09:40 CET
+
+- Nouveau : option « Utiliser les favoris automatiquement selon l'ordre » (désactivée par défaut). L'ordre des favoris est leur priorité, séparément pour les haut-parleurs et les microphones.
+- Nouveau : quand un favori de rang supérieur se connecte, le basculement se fait automatiquement ; les favoris de rang inférieur et les autres appareils ne changent rien.
+- Nouveau : si l'appareil actif se déconnecte, le premier favori connecté est utilisé.
+
+
+v0.3.4.0 2026-11-24 13:06 CET
+
+- Nouveau : option « Annuler la coupure du microphone par d'autres apps » (désactivée par défaut) : annule aussitôt les coupures faites par d'autres apps dans Windows et rétablit un volume tombé à 0 %, même fenêtre fermée.
+- Nouveau : la coupure faite dans AudioSwitcher et un microphone déjà coupé au démarrage sont conservés ; si le microphone est coupé à répétition, la protection se met en pause pendant 60 secondes.
+
+
+v0.3.3.2 2026-11-24 11:51 CET
+
+- Amélioré : la légende « AudioSwitcher » de l'en-tête est supprimée ; le logo reste.
+- Amélioré : son activé/coupé est affiché par une icône de haut-parleur ou de microphone ; coupé est barré et mis en évidence.
+- Amélioré : l'indicateur de niveau est plus large et s'atténue en l'absence de signal ; le texte « Signal/Aucun signal » est supprimé.
+- Amélioré : nouvelle flèche de retour plus claire dans les paramètres.
+
+
+v0.3.3.1 2026-11-24 11:44 CET
+
+- Corrigé : une fois rangés, les écouteurs Bluetooth restaient sélectionnables un moment, car Windows retire leurs périphériques audio avec retard. C'est désormais l'état de la connexion Bluetooth qui décide ; haut-parleur et microphone sont grisés ensemble.
+
+
+v0.3.3.0 2026-11-24 11:33 CET
+
+- Corrigé : en basculant pendant la lecture, le son restait sur l'appareil précédent alors que le nouveau était affiché par défaut. Les apps en cours sont désormais déplacées activement vers le nouvel appareil et suivent ensuite l'appareil par défaut de Windows.
+- Amélioré : les appareils par app choisis volontairement dans Windows ne sont pas touchés.
+- Amélioré : deux secondes après un basculement, la ligne d'état nomme les apps qui jouent encore sur un autre appareil.
+- Amélioré : nouvelle option « Déplacer aussi les apps en cours » (activée par défaut).
+- Amélioré : l'historique de développement est poursuivi à chaque build avec le chat visible de Claude Code.
+
+
+v0.3.2.1 2026-11-23 22:29 CET
+
+- Corrigé : les archives de mise à jour ne contiennent plus de fichier de paramètres personnel. De vrais tests d'extraction préservent les configurations existantes, endommagées et plus récentes.
+- Corrigé : les noms de favori non valides sont refusés en préservant le fichier d'origine.
+- Corrigé : les avertissements de configuration restent visibles après un basculement audio réussi.
+- Corrigé : d'anciennes instances de l'app ne peuvent plus écraser en silence des fichiers de paramètres plus récents.
+- Amélioré : les favoris déconnectés sont réattribués explicitement depuis l'appareil connecté après vérification, en conservant alias et ordre.
+- Amélioré : les favoris ne sont jamais transférés automatiquement sur la seule base de noms d'appareil identiques.
+- Amélioré : manuel et README mis à jour avec des instructions de mise à jour sûres et des exemples.
+
+
+v0.3.2.0 2026-11-23 22:00 CET
+
+- Nouveau : dispositions Standard (par défaut) et Compacte ; espacements resserrés avec une taille de texte inchangée.
+- Corrigé : les favoris non ambigus sont récupérés après un changement d'identifiant de point de terminaison Windows, en conservant alias et ordre.
+- Corrigé : plus de réinitialisation de rôles audio par défaut déjà corrects ni de notifications inutiles de changement d'appareil.
+- Amélioré : les changements externes ultérieurs des valeurs audio par défaut peu après le basculement sont détectés et signalés sans être écrasés.
+- Amélioré : indications sur le choix des appareils dans Teams et l'appareil de communication par défaut dans les paramètres et le manuel.
+
+
+v0.3.1.0 2026-11-23 07:23 CET
+
+- Amélioré : icône de haut-parleur avec une grande silhouette et une onde sonore marquée pour la zone de notification, l'app et l'en-tête.
+- Amélioré : indicateurs de crête courts à côté de Haut-parleurs et Microphone ; les états du signal restent distinguables.
+- Amélioré : suppression de l'indication redondante du pied de page ; favoris et poignée restent expliqués dans le manuel.
+- Amélioré : manuel et historique des versions suivent le réglage de la molette de Windows, normalement trois lignes par cran.
+- Amélioré : exactement deux ZIP : paquet principal avec Portable, Source et Description und Manual plus Development History séparé.
+
+
+v0.3.0.0 2026-11-22 21:58 CET
+
+- Nouveau : barres de crête de la sortie système et du microphone avec un bref repère de maintien de crête.
+- Nouveau : états distincts signal, aucun signal, son coupé et indisponible.
+- Nouveau : historique de développement en HTML, Markdown et JSON à partir des enregistrements visibles de la conversation.
+- Amélioré : historique des versions en puces groupées en Nouveau, Amélioré et Corrigé, y compris les anciennes versions.
+- Amélioré : manuel et historique des versions s'ouvrent près de l'app et mémorisent position et taille.
+- Amélioré : flèche de retour plus marquée et plus de boutons de sortie redondants dans les paramètres.
+- Amélioré : archive principale sans suffixe Portable plus ZIP séparés Source et Development History.
+- Amélioré : mesure seulement pour la fenêtre des appareils visible ; aucun enregistrement audio.
+- Corrigé : position et cadre de la fenêtre contextuelle stables après la fermeture des fenêtres annexes.
+- Corrigé : les fenêtres annexes restaurées restent dans des zones de travail visibles.
+
+
+v0.2.0.0 2026-11-22 21:24 CET
+
+- Réordonner les appareils parmi les favoris et les autres appareils en faisant glisser la poignée, par son menu ou avec Alt+Haut/Bas.
+- Ordre d'entrée et de sortie enregistré séparément, y compris les appareils déconnectés.
+- Noms courts personnalisés, info-bulles avec le nom d'origine et action pour le rétablir.
+- Icônes d'appareil selon le format Windows et reconnaissance complémentaire par le nom.
+- Lignes plus compactes alignées à gauche et sélections centrées verticalement.
+- Démarrage facultatif avec Windows dans la zone de notification avec détection des raccourcis déplacés.
+- Quitter complètement avec le bouton en haut à droite.
+- Un clic sur la version ouvre l'historique des versions intégré complet.
+- Réinitialiser l'ordre en conservant favoris et noms personnalisés.
+
+
+v0.1.0.0 2026-11-22 20:53 CET
+
+- Première version portable avec changement d'appareil, favoris, volume/coupure, thèmes et manuel hors ligne.

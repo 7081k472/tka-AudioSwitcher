@@ -1,0 +1,35 @@
+/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+:root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
+@media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg-base);color:var(--text);font:14px/1.5 "Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","Yu Gothic UI",sans-serif;font-variant-numeric:tabular-nums}
+.page{max-width:960px;margin:16px auto;padding:28px 32px;background:var(--bg-surface);border:1px solid var(--border);border-radius:6px}
+h1{font-size:20px;line-height:1.2;margin:0 0 8px;font-weight:600}
+h2{font-size:20px;margin:32px 0 8px;font-weight:600}
+h3{font-size:14px;margin:16px 0 6px;font-weight:600}
+p{margin:0 0 10px}
+.lead{font-size:14px;color:var(--secondary)}
+.eyebrow{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
+.toc{line-height:1.8}
+a{color:var(--accent-text);text-decoration:none}a:hover{text-decoration:underline}
+a.button{font-weight:600}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:16px 0 14px}
+.cards>div{border:1px solid var(--border);border-radius:6px;padding:12px 14px;background:var(--bg-base)}
+.cards h3{margin-top:0}
+.note{background:var(--accent-muted);border-radius:6px;padding:10px 14px;margin:4px 0 14px}
+.note.warn{background:var(--attention-muted)}
+.note p:last-child{margin-bottom:0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:28px;margin:4px 0 16px}
+.flow>span{position:relative;flex:1 1 120px;background:var(--accent-muted);color:var(--accent-text);border-radius:6px;padding:8px 10px;text-align:center;font-size:14px}
+.flow>span:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px}
+table{border-collapse:collapse;width:100%;margin:0 0 14px}
+th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--secondary);font-weight:600}
+code,kbd,.mono{font-family:inherit;font-size:12px}
+img{display:block;max-width:min(100%,420px);height:auto;border:1px solid var(--border);border-radius:6px;margin:4px 0 6px}
+img.wide{max-width:min(100%,900px)}
+figcaption,small{display:block;color:var(--muted);font-size:12px;margin-bottom:12px}
+ul,ol{margin:0 0 12px;padding-left:22px}li{margin:3px 0}
+footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border-top:1px solid var(--border)}
+@media(max-width:640px){.page{margin:0;border:0;border-radius:0;padding:18px}}
+@media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}

@@ -1,0 +1,255 @@
+v0.3.15.0 2026-12-12 17:09 CET
+
+- Updates: „Nach Updates suchen“ neben der Versionsnummer fragt GitHub nach einer neueren Version
+- Updates: Installation mit einem Klick, geprüft per SHA-256; Einstellungen, Protokoll und Autostart bleiben erhalten
+- Updates: automatische Prüfung höchstens einmal am Tag, in den Einstellungen abschaltbar
+- Quellcode: auf GitHub veröffentlicht
+
+
+v0.3.14.0 2026-12-12 08:45 CET
+
+- Sprachen: Oberfläche, Handbuch und Versionsverlauf in Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Chinesisch und Japanisch
+- Kopfzeile: Logo beim Darüberfahren grau hinterlegt wie die anderen Symbole, ohne schwarzen Rahmen
+- Symbole: einheitlicher Umriss-Satz; gefüllt nur für eingeschaltete Schalter, gewählte Zeilen und gesetzte Favoriten
+- Schrift: eine Schriftart in den Größen 20, 14 und 12, Abschnittstitel ohne Großbuchstaben, Build-Kennung ohne Festbreitenschrift
+- Build-Kennung: grau hinterlegt beim Darüberfahren
+- Einstellungen: „Abstände“ (Normal oder Kompakt) direkt nach Farbschema und Erscheinung
+- Design: Spezifikation 1.6.21 übernommen und als 1.6.22 fortgeführt
+
+
+v0.3.13.0 2026-12-08 19:26 CET
+
+- Handbuch: Bilder in doppelter Auflösung und Originalgröße, nicht mehr vergrößert und unscharf
+- Handbuch: Bilder im eingebauten Handbuch werden auch ohne externe Datei angezeigt
+- Gerätezeilen: nicht verbundene Geräte heller grau, ihr Stern blass
+- Favoritenstern: im Orange des Programmlogos
+- Einstellungen und Handbuch: öffnen direkt neben dem Popup, ohne hin- und herzuspringen
+- Kopfzeile: Logo mit gleichem Abstand nach oben, unten und links
+
+
+v0.3.12.0 2026-12-08 16:42 CET
+
+- Kopfzeile: Klick auf das Logo öffnet wieder zuverlässig das Handbuch
+- Handbuch: alle Bilder einheitlich im Standardschema A (Blau/Orange)
+- Design: Spezifikation als 1.6.11 fortgeschrieben
+
+
+v0.3.11.0 2026-12-08 16:28 CET
+
+- Programmsymbol: neues Lautsprecher-Logo mit zwei Schallbalken (Blau/Orange als Standard, Petrol/Amber als zweites Symbol in der EXE)
+- Kopfzeile: Logo kleiner (36 statt 48), Werkzeuge unten ausgerichtet
+- Einstellungen: öffnen als eigenes Fenster neben dem Popup, Änderungen wirken sofort, Schließen mit X oder „Übernehmen“
+- Geräteliste: automatisch gewähltes Gerät in der Akzentfarbe (A hellblau), manuell gewähltes in Orange statt Grün
+- Design: Spezifikation als 1.6.10 fortgeschrieben
+
+
+v0.3.10.0 2026-12-07 18:25 CET
+
+- Programmsymbol: EXE zeigt standardmäßig Farbschema A (blau/orange); Schema B ist als zweites Symbol in der EXE wählbar
+- Favoriten: Stern einen Pixel größer, Rangzahl exakt mittig im Stern
+- Design: Spezifikation als 1.6.6 fortgeschrieben
+
+
+v0.3.9.0 2026-12-07 18:08 CET
+
+- Einstellungen: „Letzte automatische Aktionen“ als einklappbare Gruppe, standardmäßig eingeklappt
+- Einstellungen: kein eigener Versionsverlauf-Button mehr; die Versionsnummer unten rechts öffnet ihn
+- Einstellungen: „Handbuch öffnen“ steht neben „Reihenfolge zurücksetzen …“
+- Favoriten: Stern größer, Rangzahl darin besser lesbar
+- Design: Spezifikation als 1.6.4 fortgeschrieben
+
+
+v0.3.8.0 2026-12-07 17:59 CET
+
+- Design: tka App-Designspezifikation 1.6.2 übernommen und als 1.6.3 mit den getroffenen Entscheidungen fortgeschrieben
+- Farbschema: A · Orange / Blau ist jetzt Standard; eine gespeicherte Wahl bleibt erhalten
+- Header: in beiden Schemata neutral (Weiß bzw. Anthrazit) mit Trennlinie, Werkzeuge in einer leicht getönten Leiste
+- Logo: neues Lautsprecher-Logo ohne Kachel aus Rechtecken, Schallwelle als Akzent; Programmicon daraus neu erzeugt
+- Titelleisten: nur noch der Programmname, ohne kleines Logo
+- Farben: feste Graustufen für Werkzeugflächen, Hover und gedrückt statt Transparenzstufen
+- Bedienelemente: alle 30 hoch, Header-Werkzeuge 28 × 26 in der Leiste
+- Auswahllisten: getönte Fläche ohne Rahmen, beim Öffnen Rahmen in der Akzentfarbe
+- Symbole: gefüllte Symbole für Gerätearten, Lautstärke, Mikrofon und Zurück
+- Pegel: Segmentlinie in der Grundfarbe des Schemas
+- Versionsverlauf: Versionskopf in der Akzentfarbe
+- Tests: Rollenzahl der Paletten, neutraler Header, Höhen 30/26, rahmenlose Auswahllisten, Logo-Geometrie, Logofarben und ICO
+
+
+v0.3.7.0 2026-12-06 18:57 CET
+
+- Design: tka App-Designspezifikation 1.4.0 übernommen
+- Buttons: ohne Umrandung, Tönung bei Hover und Druck, Fokusring nur bei Tastaturbedienung
+- Header: Werkzeuge als getönte Gruppe, Logo 48; in A · Orange / Blau weiße Symbole auf dunkleren Leisten
+- Fenster: Titelleisten von Handbuch, Versionsverlauf und Dialogen in den Farben von Schema und Modus
+- Auswahllisten: eigene Felder mit Chevron, aufgeklappte Liste mit Häkchen am gewählten Eintrag
+- Einstellungen: Abschnitte mit Versaltiteln, Auswahl rechts, Erklärung unter jeder Option, Standardwerte mit „(Standard)“
+- Einstellungen: Schalter statt Kästchen für sofort wirkende Optionen; „Darstellung“ heißt jetzt „Dichte“
+- Geräte: Zeilen ohne Rahmen, aktives Gerät als getönte Zeile, nicht verbundene Geräte in gedämpfter Schrift
+- Tooltips: Kurzname · Aktion plus Erklärung an Stern, Griff, Anheften und Beenden
+- Buildkennung: Monospace unten rechts, Klick öffnet den Versionsverlauf
+- Versionsverlauf: nur Stichpunkte je Version, gesamte bisherige Historie übernommen
+- Handbuch: neu gegliedert mit Startseite, Ablauf, Schnellstart, Fensterübersicht, FAQ, Begriffen und Grenzen
+- Tests: gemessener Kontrast aller Farbpaare in allen vier Paletten, rahmenlose Buttons, Changelog-Format
+
+
+v0.3.6.3 2026-11-25 15:11 CET
+
+- Verbessert: Wird ein bereits verbundenes Mikrofon erst nutzbar, weil die Ausgabe auf sein Headset gewechselt hat, steht als Grund „passt jetzt zum Headset der Ausgabe“ statt „höher eingestufter Favorit verbunden“.
+
+
+v0.3.6.2 2026-11-25 14:56 CET
+
+- Behoben: Mit Poly verbunden und AirPods dazu blieb der Ton auf dem Poly: Eine Prüfung, die während des Verbindungsaufbaus abbrach, ließ die Ankunft der AirPods verloren gehen. Der Zustand wird jetzt erst nach einer vollständigen Prüfung übernommen, und ein neu verfügbarer höher eingestufter Favorit wird 20 Sekunden lang bei jeder Prüfung erneut versucht. Von Hand gewählte Geräte beenden diese Versuche sofort.
+- Behoben: Kurzzeitige Fehler während des Bluetooth-Verbindungsaufbaus erscheinen nicht mehr als rote Fehlermeldung, sondern werden im Protokoll vermerkt und automatisch wiederholt.
+- Behoben: Beim Verbinden der AirPods wechselte nur der Lautsprecher; das AirPods-Mikrofon (Rang 1) erschien wenige Sekunden später und wurde nicht mehr übernommen. Nach jeder Geräteänderung prüft die Automatik jetzt 20 Sekunden lang laufend nach.
+- Behoben: Ein Favorit zählt als neu verfügbar, sobald er nutzbar wird – auch wenn er erst durch den Wechsel der Ausgabe auf sein Headset passt.
+- Behoben: Alle gekoppelten Bluetooth-Geräte werden beobachtet, auch wenn sie beim Start der App nicht verbunden waren.
+- Verbessert: Das Protokoll enthält zusätzlich Geräteereignisse von Windows und Bluetooth-Verbindungswechsel zur Fehlersuche (nicht im Verlauf der Einstellungen).
+
+
+v0.3.6.1 2026-11-25 13:23 CET
+
+- Behoben: Beim Verbinden der AirPods wechselte nur der Lautsprecher; das AirPods-Mikrofon (Rang 1) erschien wenige Sekunden später und wurde nicht mehr übernommen. Nach jeder Geräteänderung prüft die Automatik jetzt 20 Sekunden lang laufend nach.
+- Behoben: Ein Favorit zählt als neu verfügbar, sobald er nutzbar wird – auch wenn er erst durch den Wechsel der Ausgabe auf sein Headset passt.
+- Behoben: Alle gekoppelten Bluetooth-Geräte werden beobachtet, auch wenn sie beim Start der App nicht verbunden waren.
+- Verbessert: Das Protokoll enthält zusätzlich Geräteereignisse von Windows und Bluetooth-Verbindungswechsel zur Fehlersuche (nicht im Verlauf der Einstellungen).
+
+
+v0.3.6.0 2026-11-25 12:39 CET
+
+- Verbessert: Die Automatik reagiert auf Geräte-Meldungen von Windows, statt alle 1,5 Sekunden alle Geräte abzufragen. Bluetooth-Headsets werden weiterhin sofort beim Verbinden und Trennen erkannt.
+- Verbessert: Die App entpackt keine Laufzeitdateien mehr in den TEMP-Ordner. Die nötigen DLL-Dateien liegen jetzt neben der EXE; bisher entstand dort bei jeder Version ein neuer Ordner. Alte Ordner unter %TEMP%\.net\tka-AudioSwitcher können gelöscht werden.
+- Neu: Protokolldatei tka-AudioSwitcher.log neben der EXE: Start, manuelle und automatische Wechsel mit Grund, Stummschutz und Fehler, jeweils mit Version. Ab 1 MB wird sie rotiert.
+- Neu: Einstellungen zeigen die letzten 20 automatischen Aktionen mit Uhrzeit und Grund.
+
+
+v0.3.5.6 2026-11-25 11:42 CET
+
+- Neu: Wählst du von Hand Ton und Mikrofon von zwei verschiedenen Bluetooth-Headsets, erscheint sofort ein Hinweis in der Statuszeile.
+- Neu: Solange diese Kombination aktiv ist, zeigen beide aktiven Geräte „⚠ Ton und Mikrofon auf zwei Bluetooth-Headsets“. Die Auswahl selbst bleibt erlaubt.
+
+
+v0.3.5.5 2026-11-25 11:32 CET
+
+- Neu: Grün hinterlegt mit „nach Priorität“: Das aktive Gerät ist der oberste verbundene, passende Favorit.
+- Neu: Orange hinterlegt mit „manuell gewählt“: Die Reihenfolge wurde von Hand übersteuert. Die Wahl bleibt bis zur nächsten Verbindung, Trennung oder Änderung der Reihenfolge bestehen.
+- Neu: Ohne Automatik oder ohne verbundenen Favoriten bleibt die bisherige blaue Markierung.
+
+
+v0.3.5.4 2026-11-25 10:17 CET
+
+- Behoben: Mit Poly als Ausgabe und AirPods als Mikrofon meldeten Apps wie Handy „kein Mikrofon“ (Windows-Fehler 0x8889000F): Die meisten Bluetooth-Adapter halten nur eine Freisprech-Verbindung gleichzeitig. Die Automatik überspringt solche Mikrofone jetzt und nimmt den nächsten passenden Favoriten.
+- Behoben: Wechselt die Ausgabe automatisch auf ein anderes Bluetooth-Headset, zieht das Mikrofon auf ein passendes Gerät nach. Von Hand gewählte Mikrofone bleiben unberührt.
+
+
+v0.3.5.3 2026-11-25 10:11 CET
+
+- Verbessert: Ist „Favoriten automatisch nach Reihenfolge verwenden“ eingeschaltet, wechselt der AudioSwitcher nach jeder Änderung der Reihenfolge sofort auf den obersten verbundenen Favoriten – beim Verschieben, beim Setzen oder Entfernen eines Sterns, bei einer Favoriten-Zuordnung und beim Einschalten der Option.
+
+
+v0.3.5.2 2026-11-25 10:02 CET
+
+- Behoben: Beim Verbinden von AirPods wechselte manchmal nur das Mikrofon, die Ausgabe blieb auf dem bisherigen Gerät. Abgelehnte automatische Wechsel werden jetzt bis zu 10 Sekunden lang wiederholt; Lautsprecher und Mikrofon werden unabhängig voneinander behandelt.
+- Behoben: Scheitert der automatische Wechsel endgültig, meldet die Statuszeile das.
+
+
+v0.3.5.1 2026-11-25 09:47 CET
+
+- Verbessert: Favoriten sind im Stern fortlaufend nummeriert (1 = oberster Favorit), getrennt für Lautsprecher und Mikrofon. Tooltip und Bildschirmleser nennen den Rang.
+
+
+v0.3.5.0 2026-11-25 09:40 CET
+
+- Neu: Einstellung „Favoriten automatisch nach Reihenfolge verwenden“ (standardmäßig aus). Die Reihenfolge der Favoriten ist ihre Priorität, getrennt für Lautsprecher und Mikrofon.
+- Neu: Verbindet sich ein höher stehender Favorit, wird automatisch gewechselt; niedriger stehende Favoriten und andere Geräte ändern nichts.
+- Neu: Wird das aktive Gerät getrennt, wird der oberste verbundene Favorit verwendet.
+
+
+v0.3.4.0 2026-11-24 13:06 CET
+
+- Neu: Einstellung „Fremde Mikrofon-Stummschaltung aufheben“ (standardmäßig aus): hebt Stummschaltungen anderer Apps in Windows sofort auf und stellt eine auf 0 % gefallene Lautstärke wieder her, auch bei geschlossenem Popup.
+- Neu: Stummschalten im AudioSwitcher und ein beim Start bereits stummes Mikrofon bleiben unverändert; bei wiederholtem erneutem Stummschalten pausiert der Schutz 60 Sekunden.
+
+
+v0.3.3.2 2026-11-24 11:51 CET
+
+- Verbessert: Der Schriftzug „AudioSwitcher“ in der Kopfzeile entfällt; das Logo bleibt.
+- Verbessert: Ton an/Stumm wird als Lautsprecher- bzw. Mikrofonsymbol angezeigt; stumm ist durchgestrichen und hervorgehoben.
+- Verbessert: Die Pegelanzeige ist breiter und wird ohne Signal blass dargestellt; der Text „Signal/Kein Signal“ entfällt.
+- Verbessert: Neuer, klarer Zurück-Pfeil in den Einstellungen.
+
+
+v0.3.3.1 2026-11-24 11:44 CET
+
+- Behoben: Nach dem Wegpacken blieben Bluetooth-Kopfhörer noch eine Weile auswählbar, weil Windows ihre Audiogeräte verzögert entfernt. Maßgeblich ist jetzt der Bluetooth-Verbindungsstatus; Lautsprecher und Mikrofon werden gleichzeitig ausgegraut.
+
+
+v0.3.3.0 2026-11-24 11:33 CET
+
+- Behoben: Beim Wechsel im laufenden Betrieb blieb der Ton auf dem bisherigen Gerät, obwohl das neue Gerät als Standard angezeigt wurde. Laufende Apps werden jetzt aktiv auf das neue Gerät verschoben und folgen danach weiter dem Windows-Standard.
+- Verbessert: Bewusst in Windows pro App gewählte Geräte bleiben unangetastet.
+- Verbessert: Zwei Sekunden nach einem Wechsel nennt die Statuszeile Apps, die noch auf einem anderen Gerät spielen.
+- Verbessert: Neue Einstellung „Laufende Apps mitnehmen“ (standardmäßig an).
+- Verbessert: Development History wird bei jedem Build mit dem sichtbaren Claude-Code-Verlauf fortgeschrieben.
+
+
+v0.3.2.1 2026-11-23 22:29 CET
+
+- Behoben: Update-ZIPs enthalten keine persönliche Einstellungsdatei mehr. Echtes Entpacken über vorhandene, beschädigte und neuere Konfigurationen wird geprüft.
+- Behoben: Ungültige Favoritennamen werden erkannt; die ursprüngliche Datei bleibt erhalten.
+- Behoben: Konfigurationswarnungen bleiben auch nach einem erfolgreichen Audiowechsel sichtbar.
+- Behoben: Zwischenzeitlich geänderte Einstellungsdateien werden durch veraltete App-Stände nicht mehr still überschrieben.
+- Verbessert: Getrennte Favoriten lassen sich am verbundenen Gerät nach Kontrolle ausdrücklich neu zuordnen; Name und Reihenfolge bleiben erhalten.
+- Verbessert: Keine automatische Übernahme von Favoriten allein anhand gleicher Gerätenamen.
+- Verbessert: Update-Anleitung und Beispiele in Handbuch und README aktualisiert.
+
+
+v0.3.2.0 2026-11-23 22:00 CET
+
+- Neu: Darstellung Standard (Vorgabe) und Kompakt; kompaktere Abstände bei unveränderter Schriftgröße.
+- Behoben: Eindeutige Favoriten nach geänderter Windows-Gerätekennung wieder zuordnen; eigene Namen und Reihenfolge erhalten.
+- Behoben: Bereits passende Audiostandardrollen nicht unnötig neu setzen, um zusätzliche Geräteänderungsmeldungen zu vermeiden.
+- Verbessert: Kurzfristige externe Änderungen des Windows-Audiostandards nach dem Umschalten erkennen und melden, ohne fremde Änderungen zu überschreiben.
+- Verbessert: Hinweise zu Teams-Geräteauswahl und Kommunikationsstandard in Einstellungen und Handbuch ergänzt.
+
+
+v0.3.1.0 2026-11-23 07:23 CET
+
+- Verbessert: Lautsprechersymbol mit großer Silhouette und kräftiger Schallwelle für Infobereich, App und Kopfzeile.
+- Verbessert: Kurze Pegelanzeigen rechts neben Lautsprecher und Mikrofon; Signalzustände bleiben erkennbar.
+- Verbessert: Überflüssige Hilfszeile entfernt; Favoriten und Griffbedienung bleiben im Handbuch erklärt.
+- Verbessert: Handbuch und Versionsverlauf scrollen gemäß Windows-Mausradeinstellung, normalerweise drei Zeilen pro Rastung.
+- Verbessert: Genau zwei ZIPs: Hauptpaket mit Portable, Source und Description und Manual sowie separate Development History.
+
+
+v0.3.0.0 2026-11-22 21:58 CET
+
+- Neu: Pegelbalken für Systemausgabe und Mikrofon mit kurzer Spitzenmarkierung.
+- Neu: Getrennte Zustände für Signal, kein Signal, Stummschaltung und nicht verfügbare Werte.
+- Neu: Development History als HTML, Markdown und JSON aus dem sichtbaren Chatverlauf.
+- Verbessert: Versionsverlauf mit Stichpunkten unter Neu, Verbessert und Behoben; frühere Versionen bleiben enthalten.
+- Verbessert: Handbuch und Versionsverlauf öffnen nahe an der App und merken ihre Position und Größe.
+- Verbessert: Kräftiger Zurückpfeil und keine zusätzlichen Beenden-Buttons in den Einstellungen.
+- Verbessert: Hauptarchiv ohne Portable-Suffix sowie getrennte Source- und Development-History-ZIPs.
+- Verbessert: Pegelabfragen nur bei sichtbarem Geräte-Popup; keine Audioaufzeichnung.
+- Behoben: Stabile Position und passender Rahmen nach dem Schließen von Zusatzfenstern.
+- Behoben: Gespeicherte Fensterpositionen werden auf sichtbare Arbeitsflächen begrenzt.
+
+
+v0.2.0.0 2026-11-22 21:24 CET
+
+- Geräte innerhalb der Favoriten und übrigen Geräte per Griff ziehen, über das Menü oder Alt+Pfeil auf/ab sortieren.
+- Getrennte gespeicherte Reihenfolgen für Ein- und Ausgänge, auch bei nicht verbundenen Geräten.
+- Eigene kurze Namen mit Originalname im Tooltip und Rückkehr zum Originalnamen.
+- Geräteicons anhand Windows-Formfaktor und ergänzender Namenserkennung.
+- Kompaktere linksbündige Gerätezeilen.
+- Vertikal zentrierte Auswahlfelder.
+- Optionaler Windows-Autostart im Infobereich mit Erkennung verschobener Verknüpfungen.
+- App vollständig über das Symbol rechts oben beenden.
+- Klick auf die Versionsnummer öffnet den eingebetteten vollständigen Versionsverlauf.
+- Reihenfolge ohne Verlust von Favoriten und eigenen Namen zurücksetzen.
+
+
+v0.1.0.0 2026-11-22 20:53 CET
+
+- Erste portable Version mit Audioquellenwahl, Favoriten, Pegel/Stumm, Designvarianten und Offline-Handbuch.

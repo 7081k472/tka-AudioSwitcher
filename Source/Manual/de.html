@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"/><meta name="app-build" content="{{BUILD_ID}}"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Kurzvorstellung &amp; Anleitung · tka-AudioSwitcher</title><style>{{STYLE}}</style></head><body><div class="page">
+<header id="start">
+<p class="eyebrow">Kurzvorstellung &amp; Anleitung · {{VERSION}} {{BUILD_TIME}}</p>
+<h1>tka-AudioSwitcher</h1>
+<p class="lead">Lautsprecher und Mikrofon mit einem Klick aus dem Windows-Infobereich wechseln – mit Favoriten, Reihenfolge und optionaler Automatik, portabel und offline.</p>
+<div class="cards">
+<div><h3>Gerät wechseln</h3><p>Ein Klick auf eine Gerätezeile macht sie zum Windows-Standard; laufende Apps ziehen mit.</p><p><a class="button" href="#wechseln">Zum Kapitel →</a></p></div>
+<div><h3>Favoriten &amp; Automatik</h3><p>Sterne und Reihenfolge legen die Priorität fest; verbundene Headsets werden automatisch genutzt.</p><p><a class="button" href="#automatik">Zum Kapitel →</a></p></div>
+<div><h3>Pegel &amp; Stummschutz</h3><p>Lautstärke, Stummschaltung und Live-Pegel; fremde Mikrofon-Stummschaltung wird auf Wunsch aufgehoben.</p><p><a class="button" href="#pegel">Zum Kapitel →</a></p></div>
+</div>
+<p class="toc"><a href="#ablauf">So funktioniert es</a> · <a href="#schnellstart">In 5 Minuten starten</a> · <a href="#fenster">Das Fenster im Überblick</a> · <a href="#wechseln">Gerät wechseln</a> · <a href="#favoriten">Favoriten, Reihenfolge und Namen</a> · <a href="#automatik">Automatik nach Priorität</a> · <a href="#pegel">Lautstärke, Stumm und Pegel</a> · <a href="#stummschutz">Stummschutz</a> · <a href="#einstellungen">Einstellungen im Überblick</a> · <a href="#dateien">Wo liegen meine Dateien?</a> · <a href="#faq">Häufige Fragen</a> · <a href="#technik">Für Fortgeschrittene</a> · <a href="#begriffe">Begriffe</a> · <a href="#grenzen">Grenzen und Datenschutz</a> · <a href="#neu">Änderungen</a></p>
+</header>
+<main>
+<section id="ablauf"><h2>So funktioniert es</h2>
+<p>Windows kennt für jede Richtung (Lautsprecher, Mikrofon) ein Standardgerät, getrennt nach den Rollen Konsole, Multimedia und Kommunikation. Der AudioSwitcher setzt diese Rollen gemeinsam, liest sie zur Bestätigung zurück und verschiebt auf Wunsch laufende Apps mit.</p>
+<div class="flow"><span>Symbol im Infobereich anklicken</span><span>Gerätezeile anklicken</span><span>Windows-Rollen setzen und prüfen</span><span>Laufende Apps mitnehmen</span></div>
+<p><strong>Beispiel:</strong> Du arbeitest mit dem USB-Headset (Favorit, Rang 2). Jetzt verbindest du deine AirPods, die in der Liste darüber stehen (Rang 1). Bei eingeschalteter Automatik wechselt der Ton nach wenigen Sekunden auf die AirPods; sobald deren Mikrofon bereit ist, folgt auch das Mikrofon. Legst du die AirPods ins Case, kehrt der AudioSwitcher zum USB-Headset zurück.</p>
+<div class="flow"><span>Favorit verbindet sich</span><span>Steht er über dem aktiven Gerät?</span><span>Automatisch wechseln</span><span>Mikrofon folgt dem Headset</span></div>
+</section>
+<section id="schnellstart"><h2>In 5 Minuten starten</h2>
+<ol>
+<li>Den Ordner <code>Portable</code> vollständig in einen beschreibbaren Ordner entpacken und <code>tka-AudioSwitcher.exe</code> starten. Die .NET-Laufzeit ist enthalten; die mitgelieferten DLL-Dateien gehören zur App und bleiben neben der EXE.</li>
+<li>Das Popup öffnet sich beim ersten Start. Danach ist die App über das Lautsprecher-Symbol im Infobereich erreichbar (ggf. hinter dem Pfeil für ausgeblendete Symbole).</li>
+<li>Unter <strong>Lautsprecher</strong> und <strong>Mikrofon</strong> das gewünschte Gerät anklicken.</li>
+<li>Häufig genutzte Geräte mit dem Stern als Favorit markieren und mit dem Griff ⋮⋮ in die gewünschte Reihenfolge ziehen.</li>
+<li>Optional in den Einstellungen (Zahnrad) <strong>Favoriten automatisch nach Reihenfolge verwenden</strong> und <strong>Mit Windows starten</strong> einschalten.</li>
+</ol>
+</section>
+<section id="fenster"><h2>Das Fenster im Überblick</h2>
+<img src="images/devices-classic-light.png" alt="AudioSwitcher-Popup im Standardschema A · Orange / Blau, hell, mit Lautsprechern, Mikrofon und Favoriten"/>
+<figcaption>Echte WPF-Aufnahme dieser Veröffentlichung mit ausdrücklich synthetischen Beispielgeräten.</figcaption>
+<table>
+<tr><th>Bereich</th><th>Was er tut</th></tr>
+<tr><td>Header</td><td>Logo öffnet dieses Handbuch (F1). Rechts die Werkzeuggruppe: Anheften (Popup bleibt offen), Einstellungen, App vollständig beenden.</td></tr>
+<tr><td>Abschnitte Lautsprecher und Mikrofon</td><td>Rechts in der Überschrift die Live-Pegelanzeige des aktiven Geräts.</td></tr>
+<tr><td>Gerätezeilen</td><td>Klick macht das Gerät zum Standard. Das aktive Gerät ist getönt hinterlegt und mit „✓ Standard“ beschriftet; nicht verbundene Favoriten erscheinen in hellerem Grau mit blassem Stern und „Nicht verbunden“.</td></tr>
+<tr><td>Stern und Griff ⋮⋮</td><td>Stern: Favorit an/aus, die Zahl im Stern ist der Rang. Griff: ziehen zum Sortieren, Klick öffnet das Menü (verschieben, umbenennen, zurücksetzen).</td></tr>
+<tr><td>Weitere Geräte</td><td>Zeigt auch Geräte, die kein Favorit sind; „Weniger Geräte“ blendet sie wieder aus.</td></tr>
+<tr><td>Lautstärke</td><td>Stumm-Button und Schieberegler des aktiven Geräts mit Prozentanzeige.</td></tr>
+<tr><td>Statuszeile</td><td>Zustand · nächster Schritt, Hinweise nach einem Wechsel und Fehlermeldungen.</td></tr>
+<tr><td>Buildkennung unten rechts</td><td>Version und Builddatum; Klick öffnet den Versionsverlauf.</td></tr>
+<tr><td>Nach Updates suchen</td><td>Links neben der Buildkennung: fragt GitHub nach einer neueren Version. Ist eine da, zeigt der Knopf „Update auf v…“; ein Klick lädt sie, prüft die SHA-256-Prüfsumme, installiert sie und startet den AudioSwitcher neu.</td></tr>
+<tr><td>Infobereich (Tray)</td><td>Linksklick öffnet oder schließt das Popup; Rechtsklick bietet Öffnen, Einstellungen, Handbuch und App beenden.</td></tr>
+<tr><td>Fensterposition und Beenden</td><td>Das Popup erscheint unten rechts auf dem Monitor des Mauszeigers. Klick außerhalb oder Escape blendet es aus (außer angeheftet); die App läuft im Infobereich weiter. Nur „App vollständig beenden“ beendet sie.</td></tr>
+</table>
+</section>
+<section id="wechseln"><h2>Gerät wechseln</h2>
+<p><strong>Zweck:</strong> Lautsprecher oder Mikrofon für Windows und alle Apps umstellen.</p>
+<ol><li>Das AudioSwitcher-Symbol im Infobereich anklicken.</li><li>Unter Lautsprecher oder Mikrofon den gewünschten Gerätenamen anklicken.</li><li>Das Häkchen und die Beschriftung Standard zeigen das von Windows bestätigte Gerät.</li></ol>
+<h3>Gut zu wissen</h3>
+<ul>
+<li>Standardmäßig wechseln die Rollen Konsole, Multimedia und Kommunikation gemeinsam. Unter Einstellungen lässt sich <strong>Kommunikationsgerät mitwechseln</strong> abschalten; das wirkt auf zukünftige Wechsel, ein bereits gesetztes Kommunikationsgerät bleibt bestehen. Ein abweichendes Kommunikationsgerät wird in der Liste beschriftet und bleibt sichtbar.</li>
+<li><strong>Laufende Apps mitnehmen</strong> (Standard: an): Apps, die gerade Ton abspielen oder aufnehmen, werden aktiv auf das neue Gerät verschoben und folgen danach weiter dem Windows-Standard. Ein in Windows bewusst pro App gewähltes Gerät (Einstellungen › System › Sound › Lautstärkemixer) bleibt unverändert. Spielt eine App zwei Sekunden nach dem Wechsel noch auf einem anderen Gerät, nennt die Statuszeile sie.</li>
+<li>Bluetooth-Kopfhörer gelten als nicht verbunden, sobald Windows die Bluetooth-Verbindung als getrennt meldet, etwa wenn AirPods ins Case gelegt werden. Windows selbst entfernt die zugehörigen Audiogeräte erst einige Sekunden später.</li>
+<li>Für Teams sollte Kommunikationsgerät mitwechseln eingeschaltet sein. Unter Teams › Einstellungen › Geräte die eigene Lautsprecher- und Mikrofonwahl prüfen; eine feste App-Auswahl kann unabhängig vom Windows-Standard bleiben.</li>
+<li>Die App vermeidet unnötiges Neusetzen bereits passender Rollen und beobachtet bei sichtbarer Geräteansicht sechs Sekunden lang, ob der bestätigte Standard erneut geändert wird. Das wird als Hinweis gemeldet; fremde Änderungen werden nicht automatisch zurückgesetzt. Der Verursacher lässt sich daraus nicht bestimmen.</li>
+</ul>
+<h3>Grenzen</h3>
+<p>Programme mit fest ausgewähltem Audiogerät folgen einem neuen Windows-Standard möglicherweise nicht; manche müssen ihre Audiowiedergabe neu öffnen. Ein Wechsel des Standards verbindet kein ausgeschaltetes Bluetooth-Gerät.</p>
+</section>
+<section id="favoriten"><h2>Favoriten, Reihenfolge und eigene Namen</h2>
+<p><strong>Zweck:</strong> Häufig genutzte Geräte oben halten, die Priorität für die Automatik festlegen und Geräte verständlich benennen.</p>
+<h3>Favoriten</h3>
+<p>Der Stern neben einem Gerät speichert oder entfernt einen Favoriten; die Zahl im Stern ist sein Rang in der Liste. Bei vorhandenen Favoriten zeigt die App diese sowie die aktuellen Standard- und Kommunikationsgeräte. <strong>Weitere Geräte</strong> öffnet die vollständige Liste. Ohne Favoriten sind sofort alle aktiven Geräte sichtbar.</p>
+<p>Lautsprecher- und Mikrofonfavoriten werden getrennt anhand ihrer Windows-Geräte-ID gespeichert. Nicht verbundene Favoriten bleiben mit Status sichtbar und können per Stern entfernt werden.</p>
+<h3>Reihenfolge</h3>
+<p>Der Griff ⋮⋮ neben dem Stern lässt sich zum Sortieren auf eine andere Gerätezeile ziehen. Favoriten bleiben vorne; innerhalb der Favoriten und innerhalb der übrigen Geräte ist die Reihenfolge frei. Lautsprecher und Mikrofone werden getrennt sortiert. Nicht verbundene Favoriten lassen sich ebenfalls verschieben und behalten ihren Platz.</p>
+<p>Ein Klick auf den Griff öffnet das Menü mit Nach oben, Nach unten, Eigenen Namen vergeben, Originalnamen wiederherstellen und dem Zurücksetzen der jeweiligen Liste. Bei fokussiertem Griff verschieben <kbd>Alt+↑</kbd> und <kbd>Alt+↓</kbd> das Gerät. Am Anfang bzw. Ende einer Gruppe ist die jeweilige Menüaktion deaktiviert. Unter Einstellungen lässt sich die Reihenfolge wahlweise für Lautsprecher, Mikrofone oder beide Listen zurücksetzen; Favoriten und eigene Namen bleiben dabei erhalten.</p>
+<h3>Eigene Namen und Gerätesymbole</h3>
+<p>Eigene Namen dürfen bis zu 80 Zeichen lang sein. Ein leerer Name stellt den Windows-Namen wieder her. Der vollständige originale Name bleibt im Tooltip und in den Zugänglichkeitsinformationen erhalten. Die Änderung gilt nur im AudioSwitcher und benennt das Gerät nicht in Windows um.</p>
+<p>Die kleinen Gerätesymbole unterscheiden Kopfhörer, Headset, Lautsprecher, Monitor, Mikrofon, Webcam, digitale Anschlüsse und weitere Audioanschlüsse. Vorrang haben Windows-Formfaktorinformationen; Namen helfen ergänzend, etwa bei Webcams. Ist der Typ unbekannt, erscheint ein neutrales Audiosymbol.</p>
+<h3>Getrennten Favoriten neu zuordnen</h3>
+<p>Änderungen an Treibern oder Hardware können eine neue Geräte-ID erzeugen. Gleiche Namen sind kein sicherer Nachweis für dasselbe Gerät, deshalb erfolgt keine automatische Zuordnung anhand des Namens. Am verbundenen, noch nicht favorisierten Gerät den Griff öffnen, <strong>Getrennten Favoriten zuordnen</strong> wählen und nach Kontrolle mit <strong>Favorit übernehmen</strong> bestätigen. Eigener Name und Reihenfolge des getrennten Favoriten werden übernommen; eine bestehende eigene Benennung des Zielgeräts wird nach Hinweis ersetzt. Abbrechen erhält beide Einträge. Die Zuordnung wechselt keine Audiostandardrolle und bleibt auf dieselbe Richtung beschränkt.</p>
+</section>
+<section id="automatik"><h2>Automatik nach Priorität</h2>
+<p><strong>Zweck:</strong> Das jeweils am höchsten eingestufte verbundene Gerät automatisch verwenden. Einschalten unter Einstellungen › Automatik › <strong>Favoriten automatisch nach Reihenfolge verwenden</strong> (Standard: aus).</p>
+<ul>
+<li>Die Reihenfolge der Favoriten ist ihre Priorität, getrennt für Lautsprecher und Mikrofon.</li>
+<li>Wird ein Favorit verbunden, der weiter oben steht als das aktuelle Gerät, wechselt der AudioSwitcher automatisch darauf, auch bei geschlossenem Popup. Das gilt auch, wenn ein Headset sein Mikrofon erst einige Sekunden nach dem Lautsprecher bereitstellt oder ein Favorit erst durch den Wechsel der Ausgabe nutzbar wird.</li>
+<li>Weiter unten stehende Favoriten und Geräte ohne Stern ändern nichts. Wird das aktive Gerät getrennt, wird der oberste noch verbundene Favorit verwendet.</li>
+<li>Ändert sich die Reihenfolge (Verschieben, Stern setzen oder entfernen, Option einschalten), wird sofort der oberste verbundene Favorit verwendet.</li>
+<li>Beim Start der App wird nicht umgeschaltet, und ein von Hand gewähltes Gerät bleibt bis zur nächsten Verbindung oder Trennung bestehen.</li>
+</ul>
+<img src="images/devices-priority-light.png" alt="Aktives Gerät hellblau (nach Priorität) und orange (manuell gewählt) hinterlegt"/>
+<h3>Farben</h3>
+<p>In der Akzentfarbe des Schemas hinterlegt (A hellblau, B petrol; „nach Priorität“) ist das aktive Gerät, wenn es automatisch bzw. nach der Reihenfolge gewählt ist; orange bzw. amber hinterlegt („manuell gewählt“), wenn von Hand ein anderes Gerät gewählt wurde. Ohne Automatik oder ohne verbundenen Favoriten bleibt ebenfalls die Akzentfarbe. Die Beschriftung nennt den Zustand immer zusätzlich als Text.</p>
+<div class="note warn"><p><strong>Bluetooth:</strong> Die meisten Bluetooth-Adapter können nur eine Freisprech-Verbindung gleichzeitig halten. Ist ein Bluetooth-Headset die Ausgabe, verwendet die Automatik deshalb kein Bluetooth-Mikrofon eines anderen Headsets, sondern den nächsten passenden Favoriten; wechselt die Ausgabe auf ein anderes Headset, zieht das Mikrofon nach. Liegen Ton und Mikrofon dennoch auf zwei verschiedenen Bluetooth-Headsets, zeigen beide aktiven Geräte „⚠ Ton und Mikrofon auf zwei Bluetooth-Headsets“, nach einem Wechsel von Hand zusätzlich ein Hinweis in der Statuszeile. Abhilfe: beides vom selben Headset, ein Headset mit dem eingebauten Mikrofon kombinieren oder ein Headset über einen eigenen USB-Dongle (z. B. Poly BT700) verbinden.</p></div>
+<p>Jeder automatische Wechsel steht mit Grund in den Einstellungen unter <strong>Letzte automatische Aktionen</strong> und im Protokoll (siehe <a href="#dateien">Wo liegen meine Dateien?</a>).</p>
+</section>
+<section id="pegel"><h2>Lautstärke, Stumm und Pegel</h2>
+<p><strong>Zweck:</strong> Lautstärke des aktiven Geräts einstellen und sehen, ob Ton ankommt.</p>
+<p>Der Schieberegler und die Prozentanzeige beziehen sich auf das jeweilige Multimedia-Standardgerät. Der Stumm-Button zeigt den aktuellen Zustand und schaltet ihn um; stumm ist er amber getönt. Windows-Änderungen an Geräten und Lautstärke werden bei geöffnetem Popup ungefähr alle 1,5 Sekunden eingelesen, während einer Slider-Eingabe danach.</p>
+<p>Rechts in den Abschnittsüberschriften zeigen kleine Balken den gemessenen Systemausgangs- bzw. Mikrofonpegel. Eine kurze Spitzenmarkierung hält den höchsten Messwert kurz fest. Signal, Kein Signal, Stumm und Nicht verfügbar sind getrennte Zustände (Tooltip und Bildschirmleser). Die Anzeige betrifft jeweils das aktuelle Multimedia-Standardgerät; bei getrenntem Kommunikationsstandard wird dessen Signal nicht zusätzlich gemessen.</p>
+<h3>Grenzen</h3>
+<p>Dies sind Pegelanzeigen, keine Frequenzanalyse. Die App liest Windows-Endpoint-Peaks, öffnet keine Audioaufnahme und speichert keine Audiosamples. Die Messung läuft nur in der sichtbaren Geräteansicht und pausiert bei ausgeblendetem Popup. Ein Mikrofon kann ohne aktive Verwendung oder bei Treiber-/Exklusivmodus-Einschränkungen einen Nullpegel liefern; „Kein Signal“ bedeutet deshalb kein gemessener Pegel und beweist keinen Defekt.</p>
+</section>
+<section id="stummschutz"><h2>Stummschutz</h2>
+<p><strong>Zweck:</strong> <strong>Fremde Mikrofon-Stummschaltung aufheben</strong> (Standard: aus). Manche Teams-zertifizierten Headsets übertragen die Stummschaltung aus Teams auf das Mikrofon in Windows; dann ist es für alle Apps stumm, teils mit 0 % Lautstärke.</p>
+<p>Mit dieser Option hebt der AudioSwitcher solche Stummschaltungen sofort auf und stellt die vorherige Lautstärke wieder her, auch wenn das Popup geschlossen ist. Teams selbst bleibt stumm. Stummschalten im AudioSwitcher bleibt bestehen, ein beim Start bereits stummes Mikrofon wird nicht verändert. Wird das Mikrofon wiederholt erneut stummgeschaltet, pausiert der Schutz 60 Sekunden.</p>
+<div class="note"><p>Alternative ohne AudioSwitcher: in Teams unter Einstellungen › Geräte „Gerätetasten synchronisieren“ ausschalten. Die Mute-Anzeige am Headset kann bei eingeschaltetem Schutz vom Windows-Zustand abweichen.</p></div>
+</section>
+<section id="einstellungen"><h2>Einstellungen im Überblick</h2>
+<p>Das Zahnrad öffnet die Einstellungen in einem eigenen Fenster neben dem Popup; die Geräteauswahl bleibt sichtbar. Alle Änderungen wirken sofort und werden gespeichert. <strong>Übernehmen</strong>, das X oder Escape schließen das Fenster. Unter jeder Option steht eine kurze Erklärung mit dem Standardwert.</p>
+<img src="images/settings-classic-light.png" alt="Einstellungen mit Farbschema, Erscheinung, Abständen, Sprache und Textgröße"/>
+<table>
+<tr><th>Abschnitt</th><th>Wichtigste Optionen</th></tr>
+<tr><td>Oberfläche</td><td>Farbschema (A · Orange / Blau ist Standard, B · Petrol / Amber wählbar; eine früher gespeicherte Wahl bleibt erhalten), Erscheinung (Wie Windows, Hell, Dunkel), Abstände (Normal oder Kompakt – Kompakt verringert nur Abstände), Sprache (Deutsch, Englisch, Spanisch, Französisch, Portugiesisch, Chinesisch, Japanisch – gilt auch für Handbuch und Versionsverlauf), Textgröße bis 200 % zusätzlich zur Windows-Textvergrößerung. Hoher Kontrast von Windows hat Vorrang vor den Schemafarben.</td></tr>
+<tr><td>Gerätewechsel</td><td>Kommunikationsgerät mitwechseln (an), Laufende Apps mitnehmen (an).</td></tr>
+<tr><td>Automatik</td><td>Favoriten automatisch nach Reihenfolge verwenden (aus), Fremde Mikrofon-Stummschaltung aufheben (aus).</td></tr>
+<tr><td>Letzte automatische Aktionen</td><td>Eingeklappte Gruppe; ein Klick auf die Zeile zeigt die letzten 20 automatischen Wechsel und Eingriffe des Stummschutzes mit Uhrzeit und Grund, darunter den Pfad des Protokolls.</td></tr>
+<tr><td>Start und Daten</td><td>Mit Windows starten (aus): legt eine eigene Verknüpfung im persönlichen Autostartordner an; die App startet dann nur im Infobereich, ohne Popup. Ausschalten entfernt nur diese Verknüpfung. Automatisch nach Updates suchen (an): fragt höchstens einmal am Tag beim Öffnen GitHub nach einer neueren Version; installiert wird nur auf Klick.</td></tr>
+<tr><td>Gerätelisten und Hilfe</td><td>Reihenfolge zurücksetzen, Handbuch öffnen. Den Versionsverlauf öffnet die Versionsnummer unten rechts.</td></tr>
+</table>
+<img src="images/devices-classic-dark.png" alt="AudioSwitcher im Standardschema A · Blau / Orange, dunkel"/>
+<figcaption>Standardschema A · Blau / Orange im dunklen Modus. Schema B · Petrol / Amber ist in den Einstellungen wählbar; der Header ist in beiden Schemata neutral, das Schema zeigt sich an Logo, Auswahl und Akzent. Alle Bilder in diesem Handbuch zeigen Schema A.</figcaption>
+</section>
+<section id="dateien"><h2>Wo liegen meine Dateien?</h2>
+<table>
+<tr><th>Datei</th><th>Inhalt</th></tr>
+<tr><td><code>tka-AudioSwitcher.json</code> neben der EXE</td><td>Persönliche Einstellungen: Darstellung, Fenster-Pin, Kommunikationskopplung, Favoriten, eigene Gerätenamen, Reihenfolgen und Fensterpositionen von Handbuch und Versionsverlauf. Entsteht erst beim Speichern einer Änderung.</td></tr>
+<tr><td><code>tka-AudioSwitcher.default.json</code></td><td>Mitgelieferte Beispieldatei; wird nicht automatisch eingelesen.</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code> (und <code>.log.1</code>)</td><td>Protokoll: Start, manuelle und automatische Wechsel mit Grund, Eingriffe des Stummschutzes, Geräteereignisse und Fehler – jeweils mit Uhrzeit und Version, nur Gerätenamen und Kennungen, keine Audioinhalte. Ab 1 MB wird die Datei zu <code>.log.1</code> und neu begonnen.</td></tr>
+<tr><td>Autostart-Verknüpfung</td><td>Nur bei eingeschaltetem „Mit Windows starten“: eine Verknüpfung im Windows-Benutzerprofil (bewusste Ausnahme vom reinen Programmordner).</td></tr>
+<tr><td><code>Description und Manual</code></td><td>Dieses Handbuch in sieben Sprachen (<code>index-de.html</code> Deutsch, <code>index.html</code> Englisch, <code>index-es.html</code> …) und der Versionsverlauf je Sprache als <code>CHANGELOG.&lt;Sprache&gt;.txt</code>.</td></tr>
+</table>
+<h3>Verschieben und aktualisieren</h3>
+<p>Beim Verschieben den gesamten Portable-Ordner mitnehmen. Bezugsordner ist immer der EXE-Ordner, nicht das Arbeitsverzeichnis einer Verknüpfung. Nach dem Verschieben die App am neuen Ort starten; eine veraltete Autostart-Verknüpfung lässt sich in den Einstellungen mit <strong>Autostart-Verknüpfung aktualisieren</strong> auf den neuen Pfad setzen.</p>
+<p>Updates mit einem Klick: Ist auf GitHub eine neuere Version veröffentlicht, zeigt das Popup unten rechts „Update auf v…“. Nach der Bestätigung wird das Update-Paket geladen und mit der von GitHub veröffentlichten SHA-256-Prüfsumme geprüft. Der AudioSwitcher beendet sich normal, ersetzt nur seine Programmdateien und startet neu. <code>tka-AudioSwitcher.json</code>, das Protokoll und die Autostart-Verknüpfung bleiben unverändert; die ersetzten Dateien liegen zwei Minuten lang in <code>.update-previous</code> und werden bei einem Fehler zurückgelegt.</p>
+<p>Für ein Update die App vollständig beenden, die persönliche JSON sichern und das Hauptarchiv in denselben übergeordneten Ordner entpacken; vorhandene Programmdateien dürfen ersetzt werden. Die persönliche JSON bleibt dabei erhalten, denn das ZIP enthält nur die Beispieldatei. Alternativ in einen neuen Ordner entpacken und die gesicherte persönliche JSON in dessen Portable-Ordner übernehmen. Neue Versionen lesen ältere Einstellungsdateien und ergänzen neue Felder beim Speichern.</p>
+</section>
+<section id="faq"><h2>Häufige Fragen</h2>
+<h3>Es wird kein Gerät angezeigt.</h3><p>Hardware und Windows-Soundeinstellungen prüfen, danach F5 drücken. Deaktivierte Geräte werden nicht angeboten.</p>
+<h3>„Wechsel fehlgeschlagen“ – was nun?</h3><p>Die App versucht, die vorherigen Standardgeräte wiederherzustellen. Bei unvollständiger Rücksetzung die Windows-Soundeinstellungen prüfen; ein Erfolg wird erst nach Rücklesen angezeigt.</p>
+<h3>„Einstellungen nicht gespeichert“</h3><p>Den Portable-Ordner auf Schreibrechte prüfen. Bei beschädigter oder neuerer JSON-Datei bleibt das Original unverändert, und eine Warnzeile bleibt sichtbar. Wurde die JSON seit dem Laden extern geändert, wird das Speichern zum Schutz des neueren Stands abgelehnt; die App neu starten. Bei einer beschädigten Datei: App beenden, Datei sichern und umbenennen, dann erneut starten.</p>
+<h3>Das Symbol im Infobereich fehlt.</h3><p>In den ausgeblendeten Windows-Symbolen nachsehen oder die EXE erneut starten – ein zweiter Start öffnet das vorhandene Popup. Nach einem Explorer-Neustart die App bei Bedarf beenden und neu starten.</p>
+<h3>Teams verwendet ein anderes Gerät.</h3><p>Teams kann Lautsprecher und Mikrofon selbst wählen. In Teams › Einstellungen › Geräte die Auswahl prüfen und im AudioSwitcher „Kommunikationsgerät mitwechseln“ eingeschaltet lassen.</p>
+<h3>Die Automatik hat nicht gewechselt.</h3><p>Prüfen, ob das neue Gerät ein Favorit ist und in der Liste über dem aktiven Gerät steht. Ein Bluetooth-Mikrofon eines anderen Headsets als der Ausgabe wird bewusst übersprungen. Im Protokoll zeigen Einträge „Favorit verfügbar“ und „Automatik“, was erkannt und entschieden wurde.</p>
+<h3>Wie beende ich die App?</h3><p>Mit dem Beenden-Symbol rechts oben in der Geräteansicht oder „App beenden“ im Tray-Menü. Escape oder ein Klick außerhalb blenden das Popup nur aus.</p>
+</section>
+<section id="technik"><h2>Für Fortgeschrittene / Technik</h2>
+<ul>
+<li>Eigenständige C#-/WPF-Implementierung (.NET 10, selbstständig) mit Windows Core Audio und einem isolierten PolicyConfig-Interop-Adapter. PolicyConfig ist keine zugesicherte öffentliche Windows-API; zukünftige Windows-Versionen können Anpassungen erfordern.</li>
+<li>Geräteänderungen kommen als Core-Audio-Benachrichtigungen; Bluetooth-Verbindungen werden über den Windows-Verbindungsstatus gekoppelter Geräte beobachtet. Eine vollständige Prüfung läuft nur bei Bedarf und sonst als Absicherung einmal pro Minute.</li>
+<li>Die nativen Laufzeit-DLLs liegen neben der EXE; es wird nichts in den TEMP-Ordner entpackt. Einzige Netzwerkverbindung ist die Update-Abfrage bei GitHub (abschaltbar, ohne persönliche Daten); keine Telemetrie, keine Aufzeichnung, keine Administratorrechte.</li>
+<li>Tastatur: <kbd>Tab</kbd>/<kbd>Umschalt+Tab</kbd> wechseln zwischen Bedienelementen, <kbd>Eingabe</kbd> oder <kbd>Leertaste</kbd> aktivieren Buttons, Pfeiltasten und <kbd>Bild auf/ab</kbd> ändern die Lautstärke, <kbd>F5</kbd> liest Geräte neu ein, <kbd>F1</kbd> öffnet das Handbuch, <kbd>Escape</kbd> schließt.</li>
+<li>Handbuch und Versionsverlauf öffnen anfangs neben dem Popup und merken sich danach Position und Größe; nach einem Monitorwechsel werden Positionen auf erreichbare Arbeitsflächen begrenzt. Das Mausrad folgt der Windows-Einstellung für Zeilen pro Rastung.</li>
+<li>Dieses Handbuch und die Bilder sind auch in der EXE eingebettet. Die externe Fassung wird nur bei passender Buildkennung verwendet.</li>
+<li>Veröffentlichungen: genau zwei ZIPs – das Hauptarchiv mit Portable, Source sowie Description und Manual, und ein separates <code>-Development-History.zip</code> mit dem sichtbaren Entwicklungsverlauf (ohne internen Kontext).</li>
+<li>Lizenzen: App-Quellcode MIT (<code>Source/LICENSE.txt</code>); Microsoft-.NET-Laufzeit MIT mit Drittanbieterhinweisen (<code>Portable/Licenses</code>). Es werden keine SMT-Assemblies oder SMT-Produktbilder mitgeliefert.</li>
+</ul>
+<img src="images/changelog.png" alt="Versionsverlauf mit Versionskopf und Stichpunkten"/>
+</section>
+<section id="begriffe"><h2>Begriffe</h2>
+<table>
+<tr><th>Begriff</th><th>Bedeutung</th></tr>
+<tr><td>Standardgerät</td><td>Das Gerät, das Windows für Multimedia (und Konsole) verwendet; in der Liste mit „✓ Standard“ markiert.</td></tr>
+<tr><td>Kommunikationsgerät</td><td>Das Gerät, das Telefonie-Apps wie Teams für Gespräche nutzen.</td></tr>
+<tr><td>Favorit</td><td>Mit dem Stern markiertes Gerät; steht oben und bleibt auch getrennt sichtbar.</td></tr>
+<tr><td>Rang / Priorität</td><td>Position eines Favoriten in seiner Liste; Rang 1 ist am wichtigsten.</td></tr>
+<tr><td>Automatik</td><td>Option „Favoriten automatisch nach Reihenfolge verwenden“.</td></tr>
+<tr><td>Stummschutz</td><td>Option „Fremde Mikrofon-Stummschaltung aufheben“.</td></tr>
+<tr><td>Griff</td><td>Das Symbol ⋮⋮ zum Sortieren und für das Gerätemenü.</td></tr>
+<tr><td>Anheften</td><td>Pin im Header: Das Popup bleibt offen.</td></tr>
+<tr><td>Pegel</td><td>Live-Anzeige des gemessenen Signals, keine Lautstärke.</td></tr>
+<tr><td>Buildkennung</td><td>Version, Builddatum und Zeitzone unten rechts, z. B. <code>{{VERSION}} {{BUILD_TIME}}</code>.</td></tr>
+<tr><td>Versionsverlauf</td><td>Liste aller Änderungen je Version (Klick auf die Buildkennung).</td></tr>
+<tr><td>Protokoll</td><td>Datei <code>tka-AudioSwitcher.log</code> mit Wechseln, Ereignissen und Fehlern.</td></tr>
+</table>
+</section>
+<section id="grenzen"><h2>Grenzen und Datenschutz</h2>
+<ul>
+<li>Alles bleibt lokal auf diesem PC: Einstellungen, Protokoll und Handbuch liegen im Programmordner. Es wird nichts gesendet.</li>
+<li>Die App nimmt kein Audio auf; Pegelanzeigen lesen nur Spitzenwerte von Windows.</li>
+<li>Automatisch geprüft werden Bedienlogik, Darstellung (beide Schemata × Hell/Dunkel), Kontraste und lesende Core-Audio-Zugriffe. Nicht automatisch geprüft sind hörbares Routing über verschiedene Geräte, physische Tray-Klicks, Monitor-/DPI-Wechsel und Bildschirmleser – diese Fälle beschreibt das Handbuch nach Erfahrung, nicht nach Messung.</li>
+<li>Eine vollständig sichere automatische Geräteerkennung (Symbole, gleiche Namen) ist nicht möglich.</li>
+<li>Zwei Bluetooth-Headsets gleichzeitig (Ton auf dem einen, Mikrofon auf dem anderen) funktionieren mit den meisten eingebauten Adaptern nicht.</li>
+</ul>
+</section>
+<section id="neu"><h2>Änderungen dieser Veröffentlichung</h2>
+{{RELEASE_NOTES}}
+<p>Den vollständigen Verlauf zeigt ein Klick auf die Buildkennung unten rechts im Popup.</p>
+</section>
+</main>
+<footer><p>{{VERSION}} {{BUILD_TIME}} · Zeitzone Europe/Berlin · tka-AudioSwitcher · Offline-Dokument ohne externe Schriften oder Links</p></footer>
+</div></body></html>

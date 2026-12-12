@@ -1,0 +1,444 @@
+{
+  "source": "icons-source.json",
+  "canvas": 24,
+  "actions": {
+    "add": {
+      "file": "add.svg",
+      "filled": "filled/add.svg",
+      "labelDe": "Hinzufügen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "back": {
+      "file": "back.svg",
+      "filled": "filled/back.svg",
+      "labelDe": "Zurück",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "bell": {
+      "file": "bell.svg",
+      "filled": "filled/bell.svg",
+      "labelDe": "Benachrichtigung",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "calendar": {
+      "file": "calendar.svg",
+      "filled": "filled/calendar.svg",
+      "labelDe": "Kalender",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "check": {
+      "file": "check.svg",
+      "filled": "filled/check.svg",
+      "labelDe": "Fertig, bestätigt",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "chevron-down": {
+      "file": "chevron-down.svg",
+      "filled": "filled/chevron-down.svg",
+      "labelDe": "Aufklappen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "chevron-right": {
+      "file": "chevron-right.svg",
+      "filled": "filled/chevron-right.svg",
+      "labelDe": "Weiter",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "close": {
+      "file": "close.svg",
+      "filled": "filled/close.svg",
+      "labelDe": "Schließen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "copy": {
+      "file": "copy.svg",
+      "filled": "filled/copy.svg",
+      "labelDe": "Kopieren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "database-folder": {
+      "file": "database-folder.svg",
+      "filled": "filled/database-folder.svg",
+      "labelDe": "Datenbankordner",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "density": {
+      "file": "density.svg",
+      "filled": "filled/density.svg",
+      "labelDe": "Abstände kompakt",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-camera": {
+      "file": "device-camera.svg",
+      "filled": "filled/device-camera.svg",
+      "labelDe": "Gerät: Kamera",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-digital": {
+      "file": "device-digital.svg",
+      "filled": "filled/device-digital.svg",
+      "labelDe": "Gerät: Digital",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-generic": {
+      "file": "device-generic.svg",
+      "filled": "filled/device-generic.svg",
+      "labelDe": "Gerät: allgemein",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-headphones": {
+      "file": "device-headphones.svg",
+      "filled": "filled/device-headphones.svg",
+      "labelDe": "Gerät: Kopfhörer",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-headset": {
+      "file": "device-headset.svg",
+      "filled": "filled/device-headset.svg",
+      "labelDe": "Gerät: Headset",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-line": {
+      "file": "device-line.svg",
+      "filled": "filled/device-line.svg",
+      "labelDe": "Gerät: Line",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-microphone": {
+      "file": "device-microphone.svg",
+      "filled": "filled/device-microphone.svg",
+      "labelDe": "Gerät: Mikrofon",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-monitor": {
+      "file": "device-monitor.svg",
+      "filled": "filled/device-monitor.svg",
+      "labelDe": "Gerät: Monitor",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-network": {
+      "file": "device-network.svg",
+      "filled": "filled/device-network.svg",
+      "labelDe": "Gerät: Netzwerk",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "device-speaker": {
+      "file": "device-speaker.svg",
+      "filled": "filled/device-speaker.svg",
+      "labelDe": "Gerät: Lautsprecher",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "download": {
+      "file": "download.svg",
+      "filled": "filled/download.svg",
+      "labelDe": "Herunterladen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "edit": {
+      "file": "edit.svg",
+      "filled": "filled/edit.svg",
+      "labelDe": "Bearbeiten",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "expand": {
+      "file": "expand.svg",
+      "filled": "filled/expand.svg",
+      "labelDe": "Vergrößern",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "external-link": {
+      "file": "external-link.svg",
+      "filled": "filled/external-link.svg",
+      "labelDe": "Extern öffnen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "eye": {
+      "file": "eye.svg",
+      "filled": "filled/eye.svg",
+      "labelDe": "Vorschau",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "file-plus": {
+      "file": "file-plus.svg",
+      "filled": "filled/file-plus.svg",
+      "labelDe": "Datei hinzufügen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "filter": {
+      "file": "filter.svg",
+      "filled": "filled/filter.svg",
+      "labelDe": "Filtern",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "folder-open": {
+      "file": "folder-open.svg",
+      "filled": "filled/folder-open.svg",
+      "labelDe": "Ordner öffnen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "folder-plus": {
+      "file": "folder-plus.svg",
+      "filled": "filled/folder-plus.svg",
+      "labelDe": "Ordner hinzufügen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "font-size-down": {
+      "file": "font-size-down.svg",
+      "filled": "filled/font-size-down.svg",
+      "labelDe": "Schrift kleiner",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "font-size-up": {
+      "file": "font-size-up.svg",
+      "filled": "filled/font-size-up.svg",
+      "labelDe": "Schrift größer",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "help": {
+      "file": "help.svg",
+      "filled": "filled/help.svg",
+      "labelDe": "Hilfe",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "history": {
+      "file": "history.svg",
+      "filled": "filled/history.svg",
+      "labelDe": "Verlauf",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "home": {
+      "file": "home.svg",
+      "filled": "filled/home.svg",
+      "labelDe": "Startseite",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "info": {
+      "file": "info.svg",
+      "filled": "filled/info.svg",
+      "labelDe": "Hinweis",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "keyboard": {
+      "file": "keyboard.svg",
+      "filled": "filled/keyboard.svg",
+      "labelDe": "Tastenkürzel",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "link": {
+      "file": "link.svg",
+      "filled": "filled/link.svg",
+      "labelDe": "Verknüpfen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "lock": {
+      "file": "lock.svg",
+      "filled": "filled/lock.svg",
+      "labelDe": "Gesperrt",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "microphone": {
+      "file": "microphone.svg",
+      "filled": "filled/microphone.svg",
+      "labelDe": "Mikrofon",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "microphone-muted": {
+      "file": "microphone-muted.svg",
+      "filled": "filled/microphone-muted.svg",
+      "labelDe": "Mikrofon stumm",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "more": {
+      "file": "more.svg",
+      "filled": "filled/more.svg",
+      "labelDe": "Weitere Aktionen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "parent-folder": {
+      "file": "parent-folder.svg",
+      "filled": "filled/parent-folder.svg",
+      "labelDe": "Übergeordneter Ordner",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "paste": {
+      "file": "paste.svg",
+      "filled": "filled/paste.svg",
+      "labelDe": "Einfügen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "pause": {
+      "file": "pause.svg",
+      "filled": "filled/pause.svg",
+      "labelDe": "Pause",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "pin": {
+      "file": "pin.svg",
+      "filled": "filled/pin.svg",
+      "labelDe": "Anheften",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "play": {
+      "file": "play.svg",
+      "filled": "filled/play.svg",
+      "labelDe": "Starten",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "power-exit": {
+      "file": "power-exit.svg",
+      "filled": "filled/power-exit.svg",
+      "labelDe": "Beenden",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "print": {
+      "file": "print.svg",
+      "filled": "filled/print.svg",
+      "labelDe": "Drucken",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "redo": {
+      "file": "redo.svg",
+      "filled": "filled/redo.svg",
+      "labelDe": "Wiederholen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "refresh": {
+      "file": "refresh.svg",
+      "filled": "filled/refresh.svg",
+      "labelDe": "Aktualisieren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "save": {
+      "file": "save.svg",
+      "filled": "filled/save.svg",
+      "labelDe": "Speichern",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "search": {
+      "file": "search.svg",
+      "filled": "filled/search.svg",
+      "labelDe": "Suchen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "send": {
+      "file": "send.svg",
+      "filled": "filled/send.svg",
+      "labelDe": "Absenden",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "settings": {
+      "file": "settings.svg",
+      "filled": "filled/settings.svg",
+      "labelDe": "Einstellungen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "share": {
+      "file": "share.svg",
+      "filled": "filled/share.svg",
+      "labelDe": "Teilen, exportieren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "sidebar-summary": {
+      "file": "sidebar-summary.svg",
+      "filled": "filled/sidebar-summary.svg",
+      "labelDe": "Seitenspalte",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "sort": {
+      "file": "sort.svg",
+      "filled": "filled/sort.svg",
+      "labelDe": "Sortieren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "sparkle": {
+      "file": "sparkle.svg",
+      "filled": "filled/sparkle.svg",
+      "labelDe": "KI-Funktion",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "speakers": {
+      "file": "speakers.svg",
+      "filled": "filled/speakers.svg",
+      "labelDe": "Sprecher",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "star-favorite": {
+      "file": "star-favorite.svg",
+      "filled": "filled/star-favorite.svg",
+      "labelDe": "Favorit",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "stop": {
+      "file": "stop.svg",
+      "filled": "filled/stop.svg",
+      "labelDe": "Stopp",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "table": {
+      "file": "table.svg",
+      "filled": "filled/table.svg",
+      "labelDe": "Tabelle",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "theme": {
+      "file": "theme.svg",
+      "filled": "filled/theme.svg",
+      "labelDe": "Hell/Dunkel",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "transcribe-files": {
+      "file": "transcribe-files.svg",
+      "filled": "filled/transcribe-files.svg",
+      "labelDe": "Dateien transkribieren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "translate": {
+      "file": "translate.svg",
+      "filled": "filled/translate.svg",
+      "labelDe": "Übersetzen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "trash-clear": {
+      "file": "trash-clear.svg",
+      "filled": "filled/trash-clear.svg",
+      "labelDe": "Löschen, leeren",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "undo": {
+      "file": "undo.svg",
+      "filled": "filled/undo.svg",
+      "labelDe": "Rückgängig",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "upload": {
+      "file": "upload.svg",
+      "filled": "filled/upload.svg",
+      "labelDe": "Hochladen",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "user": {
+      "file": "user.svg",
+      "filled": "filled/user.svg",
+      "labelDe": "Person",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "volume": {
+      "file": "volume.svg",
+      "filled": "filled/volume.svg",
+      "labelDe": "Lautstärke",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "volume-muted": {
+      "file": "volume-muted.svg",
+      "filled": "filled/volume-muted.svg",
+      "labelDe": "Stumm",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    },
+    "warning": {
+      "file": "warning.svg",
+      "filled": "filled/warning.svg",
+      "labelDe": "Warnung",
+      "note": "Konkreten Objektbezug bei Bedarf ergänzen."
+    }
+  }
+}

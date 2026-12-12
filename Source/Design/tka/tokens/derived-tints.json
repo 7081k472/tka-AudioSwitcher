@@ -1,0 +1,109 @@
+{
+  "description": "tka 1.5.0 derived roles: tool surfaces are fixed grey steps (tokens), only header tints are alpha steps (no new hex values).",
+  "tints": {
+    "ToolGroup": {
+      "token": "bg-elevated",
+      "alpha": 1,
+      "use": "toolbars, soft buttons, drop-down lists, load display"
+    },
+    "ToolHover": {
+      "token": "bg-active",
+      "alpha": 1,
+      "use": "hover of buttons, menu rows, model rows, load display"
+    },
+    "ToolPressed": {
+      "token": "border-default",
+      "alpha": 1,
+      "use": "pressed"
+    },
+    "HeaderGroup": {
+      "token": "header-text",
+      "alpha": {
+        "quiet": 0.07,
+        "classic": 0.07
+      },
+      "use": "tool bars in the header"
+    },
+    "HeaderHover": {
+      "token": "header-text",
+      "alpha": 0.14,
+      "use": "hover in the header"
+    },
+    "HeaderPressed": {
+      "token": "header-text",
+      "alpha": 0.26,
+      "use": "pressed in the header"
+    },
+    "HeaderTrack": {
+      "token": "header-text",
+      "alpha": 0.35,
+      "use": "track/divider elements in the header"
+    },
+    "Clear": {
+      "token": null,
+      "alpha": 0,
+      "use": "frameless rows"
+    }
+  },
+  "aliases": {
+    "Subtle": "bg-active",
+    "Strong": "border-default",
+    "Secondary": "text-muted",
+    "HeaderInk": {
+      "quiet": "header-text",
+      "classic": "header-text"
+    },
+    "HeaderLine": {
+      "quiet": "border-default",
+      "classic": "border-default"
+    },
+    "Signal": {
+      "quiet": "attention",
+      "classic": "attention"
+    },
+    "OnAccent": "#121212 or #FFFFFF, whichever has the higher contrast against accent"
+  },
+  "sizes": {
+    "headerHeight": 48,
+    "logoInHeader": 44,
+    "logoInk": 39,
+    "rowMinHeightCompact": 26,
+    "tableRowCompact": 28,
+    "spacingCompact": { "4": 3, "6": 4, "8": 5, "10": 8, "12": 8, "16": 12, "20": 14, "24": 16 },
+    "iconButton": 30,
+    "groupButtonHeight": 26,
+    "groupButtonWidth": 28,
+    "toolGroupHeight": 30,
+    "icon": 20,
+    "controlHeight": 30,
+    "buttonMinHeight": 30,
+    "menuRowMinHeight": 30,
+    "radius": {
+      "panel": 6,
+      "button": 6,
+      "field": 6,
+      "menuRow": 6,
+      "chip": 8,
+      "popup": 8,
+      "toolGroup": 8,
+      "badge": 8,
+      "check": 3
+    },
+    "toolGroup": {
+      "padding": 2,
+      "gapBetweenButtons": 4,
+      "gapBetweenGroups": [
+        8,
+        12
+      ]
+    },
+    "chevron": {
+      "path": "M 0 0 L 4 4 L 8 0",
+      "width": 8,
+      "height": 4,
+      "stroke": 1.75,
+      "openRotation": 180
+    },
+    "focusRing": 2
+  }
+}

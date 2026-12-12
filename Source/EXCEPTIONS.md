@@ -1,0 +1,18 @@
+# Dokumentierte Abweichungen · tka-AudioSwitcher
+
+Grundlage: tka App-Designspezifikation 1.6.22 (`Design/tka/DESIGN-SPEC.md`, fortgeschrieben aus 1.6.2), Richtlinie 1.3.0. Stand: v0.3.14.0, 12.12.2026.
+
+Aufgehoben mit 1.6.x: EX-01 (weiße Header-Werkzeuge auf Orange – Header jetzt neutral), EX-06 (Iconbutton 30 × 30 – jetzt Spec), EX-07 (Changelog-Versionskopf `accent-text` – jetzt `accent` wie Spec 13.3, gemessen ≥ 4,5:1). Mit 1.6.3 als Spec-Regel übernommen: EX-02 (Einstellungen als Seite im Popup, 6.5), EX-03 (Buildkennung nur in der Popup-Fußzeile, 6.5), EX-09 (`success-muted` = success · 14 %, Anhang B).
+
+| ID | Kernregel | Ersatzregel / App-Bereich | Warum erforderlich? | Prüfung / Nachweis | Gültig bis / Verantwortlich |
+| --- | --- | --- | --- | --- | --- |
+| EX-04 | Spec 7.5: Schieberegler-Griff `border-default` | Lautstärkeregler: Griff `text-muted` (Hover `text-primary`, Ziehen `accent`), Spur `border-control`, Füllung `accent` | `border-default` erreicht auf `bg-base` < 3:1 (Nicht-Text-Kontrast, Priorität 2 vor tka-Kern) | Test „measured contrast …“ (text-muted handle ≥ 3:1) | dauerhaft / Projekt |
+| EX-05 | Spec 5/Anhang C: Header 48, Logo 36 (seit 1.6.8) | Standard 48 / 36 wie Spec; Dichte „Kompakt“ 44 / 36 | Kompaktmodus verringert Abstände ohne Schrift- oder Zielgrößen zu ändern | Test „Compact layout reduces height …“ | dauerhaft / Projekt |
+| EX-08 | Spec 9.10: Fenster-/Taskleistenicon folgt dem Schema | In-App-Logo und Tray-Symbol folgen dem Schema; EXE-Icon/Verknüpfung statisch A (Standard, Index 0), B als zweite Icongruppe (Index 1) über „Anderes Symbol“ wählbar | Statische Ressourcen können nicht zur Laufzeit wechseln (Spec 9.10 ab 1.6.6 so vorgesehen) | `Export-Icons.ps1`, `ApplicationIcon` = App-classic.ico, `Release/Add-IconGroup.ps1` hängt App-quiet.ico an den Apphost an; Tests „EXE icons …“ und „logo without background …“ | dauerhaft / Projekt |
+| EX-10 | Spec 6.1/12: Hauptfenster mit Steuerzeile, Primäraktion, Chip-Zeile; Kapitel 14/15 | Nicht anwendbar: Tray-Popup ohne Primärablauf, keine KI-Modelle, keine Lastanzeige, keine Ansichten Simple/Extended, kein Hilfeassistent | Fachlich nicht vorhanden | – | dauerhaft / Projekt |
+| EX-11 | Spec 3: Windows-Kontrastthemes haben Vorrang | Umgesetzt über System-Farben (`SystemParameters.HighContrast`); DWM-Titelfarben werden dann nicht gesetzt | – (keine Abweichung, offene Lücke:) visuelle Prüfung mit echtem Kontrastthema steht aus | nicht automatisiert geprüft | offen / manuelle QA |
+| EX-12 | Spec 16: Tray-Klick X versteckt, Sprungliste, Overlay-Punkt | Popup ohne X (Klick außerhalb / Escape blendet aus), keine Sprungliste, kein Laufzustand-Overlay | Popup-Charakter; kein laufender Vorgang, den ein Overlay anzeigen müsste | Lifecycle-Prüfungen | dauerhaft / Projekt |
+| EX-13 | 1.3.0: Steuerelementgrenze ≥ 3:1 | Auswahllisten „D1“ ohne Rahmen: Fläche `ToolGroup`, Hover `ToolHover`, offen Rahmen `accent`; Fokusring 2 `accent` bleibt | Spec 7.6 verlangt diese Ausnahme ausdrücklich (Referenz EX-009) | Test „drop-down fields 30 high …“ (rahmenlose ToolGroup-Fläche, Fokusring) | bis zur nächsten Spec-Version / Projekt |
+| EX-14 | Spec 9.6: Logofarben ≥ 3:1 | Auf dunkler Windows-Taskleiste `#202020` erreichen die Grundfarben 2,99:1 (A und B) | Grundfarben sind Schemaentscheidung (Spec 9.6, Referenz EX-012) | Test „logo without background …“ (≥ 3:1 auf #F3F3F3, #FFFFFF, #1A1A1A, #121212) | bis zur nächsten Spec-Version / Projekt |
+
+Keine Ausnahme allein mit „sieht besser aus“ begründen, wenn dadurch Bedienbarkeit oder Zugänglichkeit sinkt. Bestehende Ausnahmen regelmäßig prüfen; sie werden nicht automatisch zum gemeinsamen Standard.

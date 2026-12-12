@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "designSpec": "1.6.0",
+  "referenceApp": "tka-Scribe 0.12.9.10",
+  "grid": 24,
+  "note": "base = gemeinsamer tka-Icon-Satz (73 Icons als Kontur, gefüllte Fassung unter base/filled/). glyph = interner Schlüssel in src/Iconography.cs (historisch Segoe-Fluent-Codepunkte, die Schrift selbst wird nicht verwendet).",
+  "icons": [
+    { "file": "base/settings.svg", "glyph": "U+E713", "usedFor": "Einstellungen (Header)", "label": "Settings" },
+    { "file": "base/power-exit.svg", "glyph": "U+E7E8", "usedFor": "Programm vollständig beenden (Header, ganz rechts)", "label": "Fully quit application" },
+    { "file": "base/folder-open.svg", "glyph": "U+E8B7", "usedFor": "Transkriptordner bzw. Ordner des aktuellen Transkripts öffnen", "label": "Open transcript folder" },
+    { "file": "base/play.svg", "glyph": "U+E768", "usedFor": "Aufnahme starten (Primärbutton-Icon)", "label": "Start" },
+    { "file": "base/pause.svg", "glyph": "U+E769", "usedFor": "Pause / Fortsetzen", "label": "Pause / Resume" },
+    { "file": "base/stop.svg", "glyph": "U+E71A", "usedFor": "Stopp", "label": "Stop" },
+    { "file": "base/copy.svg", "glyph": "U+E8C8", "usedFor": "Transkript bzw. Zusammenfassung kopieren", "label": "Copy entire transcript" },
+    { "file": "base/font-size-down.svg", "glyph": "U+E8E7", "usedFor": "Schrift verkleinern (Transkript, Zusammenfassung)", "label": "Decrease text size" },
+    { "file": "base/font-size-up.svg", "glyph": "U+E8E8", "usedFor": "Schrift vergrößern (Transkript, Zusammenfassung)", "label": "Increase text size" },
+    { "file": "base/trash-clear.svg", "glyph": "U+E74D", "usedFor": "Modell löschen (Modellmenüs)", "label": "Delete model" },
+    { "file": "base/history.svg", "glyph": "U+E81C", "usedFor": "Verlauf (im Basisset; Referenz-App derzeit ohne sichtbare Verwendung)", "label": "History" },
+    { "file": "base/sidebar-summary.svg", "glyph": "U+E8A5", "usedFor": "Zusammenfassungsspalte ein/aus", "label": "Show / hide Meeting Summary" },
+    { "file": "base/transcribe-files.svg", "glyph": "U+E8AA", "usedFor": "Dateien transkribieren (Header, links)", "label": "Transcribe files …" },
+    { "file": "base/speakers.svg", "glyph": "U+E8AB", "usedFor": "Sprechernamen (Transkript-Werkzeuge)", "label": "Speaker names …" },
+    { "file": "base/translate.svg", "glyph": "U+E164", "usedFor": "Übersetzungsspalte ein/aus", "label": "Translation" },
+    { "file": "base/close.svg", "glyph": "U+E711", "usedFor": "Schließen (Hilfe-Panel und weitere schließbare Bereiche)", "label": "Close" },
+    { "file": "base/more.svg", "glyph": "U+E712", "usedFor": "Weitere Aktionen (Reserve; im Code definiert, derzeit kein sichtbarer Aufruf gefunden)", "label": "More actions" },
+    { "file": "base/help.svg", "glyph": "U+E897", "usedFor": "Hilfe (Reserve; derzeit kein sichtbarer Aufruf gefunden)", "label": "Help" },
+    { "file": "base/chevron-right.svg", "glyph": "U+E76C", "usedFor": "Weiter / Untermenü (Reserve; derzeit kein sichtbarer Aufruf gefunden)", "label": "More" }
+  ],
+  "baseUnusedInReferenceApp": ["edit.svg", "eye.svg", "file-plus.svg", "filter.svg", "folder-plus.svg", "parent-folder.svg", "pin.svg", "redo.svg", "refresh.svg", "save.svg", "search.svg", "star-favorite.svg", "undo.svg"],
+  "textTools": { "AC": "Automatische Korrektur (Text statt Icon, zulässig nach Kapitel 8)" }
+}

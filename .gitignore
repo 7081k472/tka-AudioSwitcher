@@ -1,0 +1,11 @@
+/artifacts/
+/Source/Tools/
+**/bin/
+**/obj/
+*.user
+*.log
+*.log.1
+*.zip
+*.zip.sha256
+tka-AudioSwitcher.json
+.update-previous/

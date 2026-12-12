@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"/><meta name="app-build" content="{{BUILD_ID}}"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introducción y manual · tka-AudioSwitcher</title><style>{{STYLE}}</style></head><body><div class="page">
+<header id="start">
+<p class="eyebrow">Introducción y manual · {{VERSION}} {{BUILD_TIME}}</p>
+<h1>tka-AudioSwitcher</h1>
+<p class="lead">Cambia altavoces y micrófono con un clic desde el área de notificación de Windows, con favoritos, orden y automatización opcional; portátil y sin conexión.</p>
+<div class="cards">
+<div><h3>Cambiar dispositivos</h3><p>Un clic en una fila de dispositivo lo convierte en el predeterminado de Windows; las apps en ejecución lo siguen.</p><p><a class="button" href="#switching">Ir al capítulo →</a></p></div>
+<div><h3>Favoritos y automatización</h3><p>Las estrellas y el orden fijan la prioridad; los auriculares conectados se usan automáticamente.</p><p><a class="button" href="#automation">Ir al capítulo →</a></p></div>
+<div><h3>Niveles y protección de silencio</h3><p>Volumen, silencio y niveles en directo; se puede deshacer el silencio del micrófono hecho por otras apps.</p><p><a class="button" href="#levels">Ir al capítulo →</a></p></div>
+</div>
+<p class="toc"><a href="#how">Cómo funciona</a> · <a href="#quickstart">Empezar en 5 minutos</a> · <a href="#window">La ventana de un vistazo</a> · <a href="#switching">Cambiar dispositivos</a> · <a href="#favorites">Favoritos, orden y nombres</a> · <a href="#automation">Automatización por prioridad</a> · <a href="#levels">Volumen, silencio y niveles</a> · <a href="#guard">Protección de silencio</a> · <a href="#settings">La configuración de un vistazo</a> · <a href="#files">¿Dónde están mis archivos?</a> · <a href="#faq">Preguntas frecuentes</a> · <a href="#technical">Avanzado</a> · <a href="#terms">Términos</a> · <a href="#limits">Límites y privacidad</a> · <a href="#changes">Cambios</a></p>
+</header>
+<main>
+<section id="how"><h2>Cómo funciona</h2>
+<p>Para cada dirección (altavoces, micrófono) Windows tiene un dispositivo predeterminado, por separado para las funciones Consola, Multimedia y Comunicaciones. AudioSwitcher establece estas funciones a la vez, las vuelve a leer para confirmarlas y, si se desea, mueve también las apps en ejecución.</p>
+<div class="flow"><span>Clic en el icono del área de notificación</span><span>Clic en una fila de dispositivo</span><span>Establecer y comprobar las funciones de Windows</span><span>Mover las apps en ejecución</span></div>
+<p><strong>Ejemplo:</strong> trabajas con tus auriculares USB (favorito, puesto 2). Ahora conectas tus AirPods, que están por encima (puesto 1). Con la automatización activada, el sonido pasa a los AirPods en pocos segundos; en cuanto su micrófono está listo, el micrófono lo sigue. Cuando guardas los AirPods en el estuche, AudioSwitcher vuelve a los auriculares USB.</p>
+<div class="flow"><span>Se conecta un favorito</span><span>¿Está por encima del dispositivo activo?</span><span>Cambio automático</span><span>El micrófono sigue a los auriculares</span></div>
+</section>
+<section id="quickstart"><h2>Empezar en 5 minutos</h2>
+<ol>
+<li>Extrae la carpeta <code>Portable</code> completa en una carpeta con permiso de escritura e inicia <code>tka-AudioSwitcher.exe</code>. El entorno de ejecución .NET va incluido; los archivos DLL suministrados forman parte de la app y se quedan junto al EXE.</li>
+<li>La ventana emergente se abre en el primer inicio. Después, la app está disponible desde el icono del altavoz en el área de notificación (quizá detrás de la flecha de iconos ocultos).</li>
+<li>En <strong>Altavoces</strong> y <strong>Micrófono</strong>, haz clic en el dispositivo que quieras.</li>
+<li>Marca como favoritos los dispositivos que usas a menudo con la estrella y arrástralos al orden deseado con el asa ⋮⋮.</li>
+<li>Si quieres, activa en la configuración (engranaje) <strong>Usar favoritos automáticamente por orden</strong> e <strong>Iniciar con Windows</strong>.</li>
+</ol>
+</section>
+<section id="window"><h2>La ventana de un vistazo</h2>
+<img src="images/devices-es.png" alt="Ventana emergente de AudioSwitcher en español con altavoces, micrófono y favoritos"/>
+<figcaption>Captura WPF real de esta versión con dispositivos de ejemplo explícitamente sintéticos.</figcaption>
+<table>
+<tr><th>Zona</th><th>Qué hace</th></tr>
+<tr><td>Encabezado</td><td>El logotipo abre este manual (F1). A la derecha, el grupo de herramientas: chincheta (mantener abierta la ventana emergente), configuración, salir completamente de la app.</td></tr>
+<tr><td>Secciones Altavoces y Micrófono</td><td>A la derecha del título, el nivel en directo del dispositivo activo.</td></tr>
+<tr><td>Filas de dispositivo</td><td>Un clic convierte el dispositivo en el predeterminado. El dispositivo activo aparece con fondo tintado y la etiqueta «✓ Predeterminado»; los favoritos desconectados aparecen en un gris más claro, con estrella pálida y «Desconectado».</td></tr>
+<tr><td>Estrella y asa ⋮⋮</td><td>Estrella: favorito sí/no; el número de la estrella es el puesto. Asa: arrastrar para reordenar; un clic abre el menú (mover, renombrar, restablecer).</td></tr>
+<tr><td>Más dispositivos</td><td>Muestra también los dispositivos que no son favoritos; «Menos dispositivos» los vuelve a ocultar.</td></tr>
+<tr><td>Volumen</td><td>Botón de silencio y control deslizante del dispositivo activo con porcentaje.</td></tr>
+<tr><td>Línea de estado</td><td>Estado · siguiente paso, avisos tras un cambio y mensajes de error.</td></tr>
+<tr><td>Identificador de compilación abajo a la derecha</td><td>Versión y fecha de compilación; un clic abre el historial de versiones.</td></tr>
+<tr><td>Buscar actualizaciones</td><td>A la izquierda del identificador de compilación: pregunta a GitHub si hay una versión más reciente. Si la hay, el botón muestra «Actualizar a v…»; un clic la descarga, comprueba su suma SHA-256, la instala y reinicia AudioSwitcher.</td></tr>
+<tr><td>Área de notificación (bandeja)</td><td>Clic izquierdo abre o cierra la ventana emergente; clic derecho ofrece abrir, configuración, manual y salir.</td></tr>
+<tr><td>Posición de la ventana y salida</td><td>La ventana emergente aparece abajo a la derecha en el monitor del puntero. Un clic fuera o Escape la ocultan (salvo si está fijada); la app sigue en el área de notificación. Solo «Salir completamente de la app» la cierra.</td></tr>
+</table>
+</section>
+<section id="switching"><h2>Cambiar dispositivos</h2>
+<p><strong>Para qué:</strong> cambiar los altavoces o el micrófono para Windows y todas las apps.</p>
+<ol><li>Haz clic en el icono de AudioSwitcher en el área de notificación.</li><li>En Altavoces o Micrófono, haz clic en el nombre del dispositivo.</li><li>La marca y la etiqueta Predeterminado muestran el dispositivo confirmado por Windows.</li></ol>
+<h3>Conviene saber</h3>
+<ul>
+<li>De forma predeterminada cambian juntas las funciones Consola, Multimedia y Comunicaciones. En la configuración se puede desactivar <strong>Cambiar también el dispositivo de comunicaciones</strong>; afecta a los cambios futuros, y el dispositivo de comunicaciones ya establecido se mantiene. Un dispositivo de comunicaciones distinto se indica en la lista y sigue visible.</li>
+<li><strong>Mover también las apps en ejecución</strong> (predeterminado: activado): las apps que están reproduciendo o grabando se mueven activamente al nuevo dispositivo y después siguen al predeterminado de Windows. Un dispositivo elegido por app en Windows (Configuración › Sistema › Sonido › Mezclador de volumen) no se modifica. Si dos segundos después del cambio una app sigue en otro dispositivo, la línea de estado la nombra.</li>
+<li>Los auriculares Bluetooth cuentan como desconectados en cuanto Windows informa de que la conexión Bluetooth se ha cerrado, por ejemplo al guardar los AirPods en el estuche. Windows elimina los dispositivos de audio correspondientes unos segundos después.</li>
+<li>Para Teams, deja activado Cambiar también el dispositivo de comunicaciones. Revisa en Teams › Configuración › Dispositivos su propia selección de altavoz y micrófono; una selección fija en la app puede ser independiente del predeterminado de Windows.</li>
+<li>La app no reescribe las funciones que ya coinciden y, mientras la vista de dispositivos está visible, vigila durante seis segundos si el predeterminado confirmado vuelve a cambiar. Esto se indica como aviso; los cambios de otros no se deshacen automáticamente y su causa no se puede determinar.</li>
+</ul>
+<h3>Límites</h3>
+<p>Los programas con un dispositivo de audio fijo pueden no seguir el nuevo predeterminado de Windows; algunos tienen que reabrir su reproducción. Cambiar el predeterminado no conecta un dispositivo Bluetooth apagado.</p>
+</section>
+<section id="favorites"><h2>Favoritos, orden y nombres propios</h2>
+<p><strong>Para qué:</strong> mantener arriba los dispositivos de uso frecuente, fijar la prioridad para la automatización y dar nombres claros a los dispositivos.</p>
+<h3>Favoritos</h3>
+<p>La estrella junto a un dispositivo añade o quita un favorito; el número de la estrella es su puesto en la lista. Si hay favoritos, la app muestra estos y los dispositivos predeterminado y de comunicaciones actuales. <strong>Más dispositivos</strong> abre la lista completa. Sin favoritos, todos los dispositivos activos se ven enseguida.</p>
+<p>Los favoritos de altavoces y de micrófono se guardan por separado mediante su ID de dispositivo de Windows. Los favoritos desconectados siguen visibles con su estado y se pueden quitar con la estrella.</p>
+<h3>Orden</h3>
+<p>Arrastra el asa ⋮⋮ junto a la estrella sobre otra fila para reordenar. Los favoritos se quedan arriba; dentro de los favoritos y dentro de los demás dispositivos el orden es libre. Altavoces y micrófonos se ordenan por separado. Los favoritos desconectados también se pueden mover y conservan su lugar.</p>
+<p>Un clic en el asa abre el menú con Subir, Bajar, Renombrar dispositivo, Restaurar nombre original y restablecer esa lista. Con el asa enfocada, <kbd>Alt+↑</kbd> y <kbd>Alt+↓</kbd> mueven el dispositivo. Al principio o al final de un grupo la acción correspondiente está desactivada. En la configuración se puede restablecer el orden de altavoces, micrófonos o ambos; los favoritos y los nombres propios se conservan.</p>
+<h3>Nombres propios e iconos de dispositivo</h3>
+<p>Los nombres propios pueden tener hasta 80 caracteres. Un nombre vacío restaura el nombre de Windows. El nombre original completo sigue en la información sobre herramientas y en la información de accesibilidad. El cambio solo se aplica en AudioSwitcher y no renombra el dispositivo en Windows.</p>
+<p>Los pequeños iconos distinguen auriculares, auriculares con micrófono, altavoces, monitor, micrófono, cámara web, salidas digitales y otras tomas de audio. Tiene prioridad la información de formato de Windows; los nombres ayudan, por ejemplo en las cámaras web. Si el tipo es desconocido, aparece un icono de audio neutro.</p>
+<h3>Reasignar un favorito desconectado</h3>
+<p>Los cambios de controlador o de hardware pueden crear un nuevo ID de dispositivo. Un nombre igual no prueba que sea el mismo dispositivo, por eso nada se reasigna automáticamente por nombre. En el dispositivo conectado que aún no es favorito, abre el asa, elige <strong>Reasignar favorito desconectado</strong> y, tras comprobarlo, confirma con <strong>Transferir favorito</strong>. Se transfieren el nombre propio y el orden del favorito desconectado; un nombre propio existente del destino se reemplaza tras un aviso. Cancelar conserva ambas entradas. La reasignación no cambia ninguna función de audio y se queda en la misma dirección.</p>
+</section>
+<section id="automation"><h2>Automatización por prioridad</h2>
+<p><strong>Para qué:</strong> usar siempre el dispositivo conectado de mayor prioridad. Se activa en Configuración › Automatización › <strong>Usar favoritos automáticamente por orden</strong> (predeterminado: desactivado).</p>
+<ul>
+<li>El orden de los favoritos es su prioridad, por separado para altavoces y micrófono.</li>
+<li>Si se conecta un favorito que está por encima del dispositivo actual, AudioSwitcher cambia a él automáticamente, también con la ventana emergente cerrada. Esto vale también cuando unos auriculares ofrecen su micrófono unos segundos después que su altavoz, o cuando un favorito solo es utilizable porque cambió la salida.</li>
+<li>Los favoritos situados más abajo y los dispositivos sin estrella no cambian nada. Si el dispositivo activo se desconecta, se usa el primer favorito conectado.</li>
+<li>Cuando cambia el orden (mover, poner o quitar una estrella, activar la opción), se usa al instante el primer favorito conectado.</li>
+<li>Al iniciar la app no se cambia nada, y un dispositivo elegido a mano se mantiene hasta la siguiente conexión o desconexión.</li>
+</ul>
+<img src="images/devices-priority-light.png" alt="Dispositivo activo tintado en azul claro (por prioridad) y en naranja (elección manual)"/>
+<h3>Colores</h3>
+<p>Con el color de acento del esquema (A azul claro, B petróleo; «por prioridad») se tinta el dispositivo activo cuando se eligió automáticamente o coincide con el orden; en naranja o ámbar («elección manual») cuando se eligió otro dispositivo a mano. Sin automatización o sin favorito conectado también se mantiene el color de acento. La etiqueta indica siempre el estado también como texto.</p>
+<div class="note warn"><p><strong>Bluetooth:</strong> la mayoría de los adaptadores Bluetooth solo pueden mantener un enlace de manos libres a la vez. Mientras unos auriculares Bluetooth son la salida, la automatización no usa el micrófono Bluetooth de otros auriculares, sino el siguiente favorito adecuado; cuando la salida pasa a otros auriculares, el micrófono los sigue. Si aun así el sonido y el micrófono están en dos auriculares Bluetooth distintos, ambos dispositivos activos muestran «⚠ Sonido y micrófono en dos auriculares Bluetooth» y, tras un cambio manual, también un aviso en la línea de estado. Solución: usar ambos de los mismos auriculares, combinar unos auriculares con el micrófono integrado o conectar unos auriculares mediante su propio adaptador USB (p. ej. Poly BT700).</p></div>
+<p>Cada cambio automático aparece con su motivo en la configuración, en <strong>Últimas acciones automáticas</strong>, y en el registro (véase <a href="#files">¿Dónde están mis archivos?</a>).</p>
+</section>
+<section id="levels"><h2>Volumen, silencio y niveles</h2>
+<p><strong>Para qué:</strong> ajustar el volumen del dispositivo activo y ver si llega sonido.</p>
+<p>El control deslizante y el porcentaje se refieren al dispositivo multimedia predeterminado. El botón de silencio muestra el estado actual y lo alterna; en silencio se tinta en ámbar. Los cambios de dispositivos y volumen en Windows se leen cada 1,5 segundos aproximadamente mientras la ventana emergente está abierta, y tras mover el control deslizante.</p>
+<p>Unas pequeñas barras a la derecha de los títulos muestran el nivel medido de la salida del sistema y del micrófono. Una breve marca de pico retiene un momento el valor más alto. Señal, Sin señal, Silenciado y No disponible son estados distintos (información sobre herramientas y lector de pantalla). La indicación se refiere al predeterminado multimedia actual; un predeterminado de comunicaciones distinto no se mide además.</p>
+<h3>Límites</h3>
+<p>Son medidores de nivel, no un análisis de frecuencias. La app lee los picos de los puntos de conexión de Windows, no abre ninguna captura de audio y no guarda muestras de audio. La medición solo funciona en la vista de dispositivos visible y se pausa mientras la ventana emergente está oculta. Un micrófono puede indicar cero sin uso activo o por restricciones del controlador o del modo exclusivo; «Sin señal» significa por tanto que no se midió nivel y no demuestra un defecto.</p>
+</section>
+<section id="guard"><h2>Protección de silencio</h2>
+<p><strong>Para qué:</strong> <strong>Deshacer el silencio del micrófono hecho por otras apps</strong> (predeterminado: desactivado). Algunos auriculares certificados para Teams trasladan el silencio de Teams al micrófono de Windows; queda entonces silenciado para todas las apps, a veces con un volumen del 0 %.</p>
+<p>Con esta opción, AudioSwitcher deshace al instante esos silencios y restaura el volumen anterior, también con la ventana emergente cerrada. Teams sigue silenciado. El silencio hecho en AudioSwitcher se mantiene; un micrófono ya silenciado al iniciar no se modifica. Si el micrófono se silencia una y otra vez, la protección se pausa durante 60 segundos.</p>
+<div class="note"><p>Alternativa sin AudioSwitcher: en Teams › Configuración › Dispositivos, desactiva «Sincronizar botones del dispositivo». Con la protección activada, el indicador de silencio de los auriculares puede no coincidir con el estado de Windows.</p></div>
+</section>
+<section id="settings"><h2>La configuración de un vistazo</h2>
+<p>El engranaje abre la configuración en una ventana aparte junto a la ventana emergente; la lista de dispositivos sigue visible. Todos los cambios se aplican al instante y se guardan. <strong>Aplicar</strong>, la X o Escape cierran la ventana. Cada opción tiene una breve explicación con su valor predeterminado.</p>
+<img src="images/settings-es.png" alt="Configuración con esquema de color, apariencia, espaciado, idioma y tamaño del texto"/>
+<table>
+<tr><th>Sección</th><th>Opciones principales</th></tr>
+<tr><td>Interfaz</td><td>Esquema de color (A · Naranja / Azul es el predeterminado, B · Petrol / Amber disponible; una elección guardada antes se conserva), apariencia (Como Windows, claro, oscuro), espaciado (Normal o Compacto; Compacto solo reduce los espacios), idioma (alemán, inglés, español, francés, portugués, chino, japonés; también para el manual y el historial de versiones), tamaño del texto hasta el 200 % además del escalado de texto de Windows. El contraste alto de Windows tiene prioridad sobre los colores del esquema.</td></tr>
+<tr><td>Cambio de dispositivo</td><td>Cambiar también el dispositivo de comunicaciones (activado), mover también las apps en ejecución (activado).</td></tr>
+<tr><td>Automatización</td><td>Usar favoritos automáticamente por orden (desactivado), deshacer el silencio del micrófono hecho por otras apps (desactivado).</td></tr>
+<tr><td>Últimas acciones automáticas</td><td>Grupo plegado; un clic en la fila muestra los últimos 20 cambios automáticos y acciones de la protección de silencio con hora y motivo y, debajo, la ruta del registro.</td></tr>
+<tr><td>Inicio y datos</td><td>Iniciar con Windows (desactivado): crea su propio acceso directo en la carpeta de inicio personal; la app se inicia entonces solo en el área de notificación, sin ventana emergente. Al desactivarlo solo se elimina ese acceso directo. Buscar actualizaciones automáticamente (activado): pregunta a GitHub como máximo una vez al día, al abrir la ventana emergente, si hay una versión más reciente; solo se instala al hacer clic.</td></tr>
+<tr><td>Listas de dispositivos y ayuda</td><td>Restablecer orden de dispositivos, abrir manual. El número de versión abajo a la derecha abre el historial de versiones.</td></tr>
+</table>
+<img src="images/devices-classic-dark.png" alt="AudioSwitcher en el esquema predeterminado A · Azul / Naranja, oscuro"/>
+<figcaption>Esquema predeterminado A · Azul / Naranja en modo oscuro. El esquema B · Petrol / Amber se puede elegir en la configuración; el encabezado es neutro en ambos esquemas, y el esquema se nota en el logotipo, la selección y el acento. Todas las imágenes de este manual muestran el esquema A.</figcaption>
+</section>
+<section id="files"><h2>¿Dónde están mis archivos?</h2>
+<table>
+<tr><th>Archivo</th><th>Contenido</th></tr>
+<tr><td><code>tka-AudioSwitcher.json</code> junto al EXE</td><td>Configuración personal: apariencia, fijación de la ventana, vínculo de comunicaciones, favoritos, nombres propios, órdenes y posiciones de las ventanas del manual y del historial de versiones. Solo se crea al guardar un cambio.</td></tr>
+<tr><td><code>tka-AudioSwitcher.default.json</code></td><td>Archivo de ejemplo suministrado; no se lee automáticamente.</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code> (y <code>.log.1</code>)</td><td>Registro: inicio, cambios manuales y automáticos con motivo, acciones de la protección de silencio, eventos de dispositivos y errores, cada uno con hora y versión, solo nombres e ID de dispositivos, sin contenido de audio. Al llegar a 1 MB el archivo pasa a <code>.log.1</code> y empieza de nuevo.</td></tr>
+<tr><td>Acceso directo de inicio</td><td>Solo con «Iniciar con Windows» activado: un acceso directo en el perfil de usuario de Windows (excepción deliberada a la carpeta del programa).</td></tr>
+<tr><td><code>Description und Manual</code></td><td>Este manual en siete idiomas (<code>index-es.html</code> español, <code>index.html</code> inglés, <code>index-de.html</code> …) y el historial de versiones por idioma como <code>CHANGELOG.&lt;idioma&gt;.txt</code>.</td></tr>
+</table>
+<h3>Mover y actualizar</h3>
+<p>Mueve la carpeta Portable completa. La carpeta de referencia es siempre la del EXE, no el directorio de trabajo de un acceso directo. Tras moverla, inicia la app en el nuevo lugar; un acceso directo de inicio desactualizado se puede apuntar a la nueva ruta en la configuración con <strong>Actualizar acceso directo de inicio</strong>.</p>
+<p>Actualizaciones con un clic: si hay una versión más reciente publicada en GitHub, la ventana emergente muestra «Actualizar a v…» abajo a la derecha. Tras confirmar, se descarga el paquete de actualización y se comprueba con la suma SHA-256 publicada por GitHub. AudioSwitcher se cierra con normalidad, sustituye solo sus archivos de programa y se vuelve a iniciar. <code>tka-AudioSwitcher.json</code>, el registro y el acceso directo de inicio no cambian; los archivos sustituidos se guardan dos minutos en <code>.update-previous</code> y se restauran si algo falla.</p>
+<p>Para actualizar, sal completamente de la app, haz una copia del JSON personal y extrae el archivo principal en la misma carpeta superior; los archivos de programa existentes pueden reemplazarse. El JSON personal se conserva, porque el ZIP solo contiene el archivo de ejemplo. También puedes extraer en una carpeta nueva y copiar el JSON personal guardado en su carpeta Portable. Las versiones nuevas leen archivos de configuración antiguos y añaden los campos nuevos al guardar.</p>
+</section>
+<section id="faq"><h2>Preguntas frecuentes</h2>
+<h3>No se muestra ningún dispositivo.</h3><p>Revisa el hardware y la configuración de sonido de Windows y pulsa F5. Los dispositivos deshabilitados no se ofrecen.</p>
+<h3>«El cambio falló»: ¿y ahora?</h3><p>La app intenta restaurar los predeterminados anteriores. Si la restauración queda incompleta, revisa la configuración de sonido de Windows; el éxito solo se muestra tras volver a leer.</p>
+<h3>«No se pudo guardar la configuración»</h3><p>Revisa el permiso de escritura de la carpeta Portable. Con un archivo JSON dañado o más reciente, el original no se modifica y una línea de aviso sigue visible. Si el JSON se modificó externamente desde que se cargó, se rechaza el guardado para proteger el estado más reciente; reinicia la app. Con un archivo dañado: sal de la app, haz una copia del archivo, renómbralo y vuelve a iniciar.</p>
+<h3>Falta el icono del área de notificación.</h3><p>Busca en los iconos ocultos de Windows o vuelve a iniciar el EXE: un segundo inicio abre la ventana emergente existente. Tras reiniciar el Explorador, sal de la app y vuelve a iniciarla si es necesario.</p>
+<h3>Teams usa otro dispositivo.</h3><p>Teams puede elegir su propio altavoz y micrófono. Revisa Teams › Configuración › Dispositivos y deja activado «Cambiar también el dispositivo de comunicaciones» en AudioSwitcher.</p>
+<h3>La automatización no cambió.</h3><p>Comprueba que el nuevo dispositivo es un favorito y está por encima del dispositivo activo. El micrófono Bluetooth de unos auriculares distintos de la salida se omite a propósito. En el registro, las entradas «favorite available» y «Automatik» muestran qué se detectó y decidió.</p>
+<h3>¿Cómo salgo de la app?</h3><p>Con el icono de salida arriba a la derecha en la vista de dispositivos o «Salir de la app» en el menú de la bandeja. Escape o un clic fuera solo ocultan la ventana emergente.</p>
+</section>
+<section id="technical"><h2>Avanzado / técnico</h2>
+<ul>
+<li>Implementación propia en C#/WPF (.NET 10, autónoma) con Windows Core Audio y un adaptador de interoperabilidad PolicyConfig aislado. PolicyConfig no es una API pública garantizada de Windows; futuras versiones de Windows pueden requerir ajustes.</li>
+<li>Los cambios de dispositivos llegan como notificaciones de Core Audio; las conexiones Bluetooth se vigilan mediante el estado de conexión de Windows de los dispositivos emparejados. Una comprobación completa solo se hace cuando hace falta y, como red de seguridad, una vez por minuto.</li>
+<li>Las DLL nativas del entorno de ejecución están junto al EXE; no se extrae nada a la carpeta TEMP. La única conexión de red es la consulta de actualizaciones a GitHub (se puede desactivar, sin datos personales); sin telemetría, sin grabación, sin derechos de administrador.</li>
+<li>Teclado: <kbd>Tab</kbd>/<kbd>Mayús+Tab</kbd> pasan de un control a otro, <kbd>Intro</kbd> o <kbd>Espacio</kbd> activan botones, las flechas y <kbd>Re Pág/Av Pág</kbd> cambian el volumen, <kbd>F5</kbd> vuelve a leer los dispositivos, <kbd>F1</kbd> abre el manual, <kbd>Escape</kbd> cierra.</li>
+<li>El manual y el historial de versiones se abren primero junto a la ventana emergente y luego recuerdan posición y tamaño; tras cambiar de monitor, las posiciones se limitan a zonas de trabajo accesibles. La rueda del ratón sigue el ajuste de Windows de líneas por paso.</li>
+<li>Este manual y sus imágenes también están integrados en el EXE. La versión externa solo se usa si el identificador de compilación coincide.</li>
+<li>Publicaciones: exactamente dos ZIP: el archivo principal con Portable, Source y Description und Manual, y un <code>-Development-History.zip</code> aparte con el historial visible de desarrollo (sin contexto interno).</li>
+<li>Licencias: código fuente de la app MIT (<code>Source/LICENSE.txt</code>); entorno de ejecución Microsoft .NET MIT con avisos de terceros (<code>Portable/Licenses</code>). No se incluyen ensamblados ni imágenes de producto de SMT.</li>
+</ul>
+<img src="images/changelog.png" alt="Historial de versiones con encabezados de versión y viñetas"/>
+</section>
+<section id="terms"><h2>Términos</h2>
+<table>
+<tr><th>Término</th><th>Significado</th></tr>
+<tr><td>Dispositivo predeterminado</td><td>El dispositivo que Windows usa para multimedia (y consola); marcado con «✓ Predeterminado» en la lista.</td></tr>
+<tr><td>Dispositivo de comunicaciones</td><td>El dispositivo que usan las apps de llamadas como Teams.</td></tr>
+<tr><td>Favorito</td><td>Dispositivo marcado con la estrella; aparece primero y sigue visible aunque esté desconectado.</td></tr>
+<tr><td>Puesto / prioridad</td><td>Posición de un favorito en su lista; el puesto 1 es el más importante.</td></tr>
+<tr><td>Automatización</td><td>Opción «Usar favoritos automáticamente por orden».</td></tr>
+<tr><td>Protección de silencio</td><td>Opción «Deshacer el silencio del micrófono hecho por otras apps».</td></tr>
+<tr><td>Asa</td><td>El símbolo ⋮⋮ para reordenar y para el menú del dispositivo.</td></tr>
+<tr><td>Chincheta</td><td>Botón del encabezado: la ventana emergente se queda abierta.</td></tr>
+<tr><td>Nivel</td><td>Indicación en directo de la señal medida, no del volumen.</td></tr>
+<tr><td>Identificador de compilación</td><td>Versión, fecha de compilación y zona horaria abajo a la derecha, p. ej. <code>{{VERSION}} {{BUILD_TIME}}</code>.</td></tr>
+<tr><td>Historial de versiones</td><td>Lista de todos los cambios por versión (clic en el identificador de compilación).</td></tr>
+<tr><td>Registro</td><td>Archivo <code>tka-AudioSwitcher.log</code> con cambios, eventos y errores.</td></tr>
+</table>
+</section>
+<section id="limits"><h2>Límites y privacidad</h2>
+<ul>
+<li>Todo se queda en este PC: la configuración, el registro y el manual están en la carpeta del programa. No se envía nada.</li>
+<li>La app no graba audio; los medidores de nivel solo leen valores de pico de Windows.</li>
+<li>Se comprueba automáticamente: lógica de interacción, aspecto (ambos esquemas × claro/oscuro), contraste y lectura del acceso a Core Audio. No se comprueba automáticamente: el enrutamiento audible entre dispositivos, los clics físicos en la bandeja, los cambios de monitor/DPI y los lectores de pantalla; el manual los describe por experiencia, no por medición.</li>
+<li>No es posible un reconocimiento automático totalmente fiable de los dispositivos (iconos, nombres iguales).</li>
+<li>Dos auriculares Bluetooth a la vez (sonido en uno, micrófono en otro) no funcionan con la mayoría de los adaptadores integrados.</li>
+</ul>
+</section>
+<section id="changes"><h2>Cambios en esta versión</h2>
+{{RELEASE_NOTES}}
+<p>Haz clic en el identificador de compilación abajo a la derecha de la ventana emergente para ver el historial completo.</p>
+</section>
+</main>
+<footer><p>{{VERSION}} {{BUILD_TIME}} · zona horaria Europe/Berlin · tka-AudioSwitcher · documento sin conexión, sin fuentes ni enlaces externos</p></footer>
+</div></body></html>

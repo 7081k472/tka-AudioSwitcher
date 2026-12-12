@@ -1,0 +1,9 @@
+{
+  "Application": "tka-AudioSwitcher",
+  "Version": "0.3.15.0",
+  "BuildUtc": "2026-12-12T17:09:51.6191912+01:00",
+  "BuildTime": "2026-12-12 17:09 CET",
+  "TimeZone": "Europe/Berlin",
+  "Sdk": "10.0.404",
+  "Runtime": "10.0.15"
+}
