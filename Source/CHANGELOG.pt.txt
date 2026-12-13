@@ -1,3 +1,12 @@
+v0.3.17.0 2026-12-13 15:40 CET
+
+- Transferência: a publicação no GitHub oferece apenas dois ficheiros – instalador e ZIP portátil – com nomes curtos e ligações de transferência no topo
+- Atualizações: a atualização na aplicação transfere o ZIP portátil da nova versão; a soma de verificação vem diretamente do GitHub
+- Menu da área de notificação: o clique direito no ícone oferece «Procurar atualizações»; a janela pop-up abre e mostra o resultado junto à versão
+- Definições: «Últimas ações automáticas» aparece sempre numa caixa com no máximo quatro linhas e expande para todas as entradas
+- Manual: versão e data de compilação só no topo, já não repetidas no rodapé
+
+
 v0.3.16.0 2026-12-13 09:10 CET
 
 - Instalação: instalador para Windows x64 – por utilizador, sem direitos de administrador, com entrada no menu Iniciar; as definições são mantidas ao reinstalar, atualizar e desinstalar

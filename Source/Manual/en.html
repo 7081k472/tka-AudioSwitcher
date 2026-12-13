@@ -41,7 +41,7 @@
 <tr><td>Status line</td><td>State · next step, notes after a switch and error messages.</td></tr>
 <tr><td>Build identity bottom right</td><td>Version and build date; click opens the changelog.</td></tr>
 <tr><td>Check for updates</td><td>Left of the build identity: asks GitHub for a newer version. If there is one, the button shows "Update to v…"; a click downloads it, checks its SHA-256 checksum, installs it and restarts the AudioSwitcher.</td></tr>
-<tr><td>Notification area (tray)</td><td>Left click opens or closes the popup; right click offers open, settings, manual and exit.</td></tr>
+<tr><td>Notification area (tray)</td><td>Left click opens or closes the popup; right click offers open, settings, manual, check for updates and exit.</td></tr>
 <tr><td>Window position and exit</td><td>The popup appears bottom right on the monitor of the mouse pointer. Clicking outside or Escape hides it (unless pinned); the app keeps running in the notification area. Only “Exit app completely” ends it.</td></tr>
 </table>
 </section>
@@ -108,7 +108,7 @@
 <tr><td>Interface</td><td>Color scheme (A · Orange / Blue is the default, B · Petrol / Amber available; a previously saved choice is kept), appearance (Windows setting, light, dark), spacing (Normal or Compact – compact only reduces spacing), language (German, English, Spanish, French, Portuguese, Chinese, Japanese – also for the manual and changelog), text size up to 200 % in addition to Windows text scaling. Windows high contrast takes precedence over scheme colors.</td></tr>
 <tr><td>Switching</td><td>Switch communications device too (on), move running apps too (on).</td></tr>
 <tr><td>Automation</td><td>Use favorites automatically by order (off), undo microphone mute by other apps (off).</td></tr>
-<tr><td>Recent automatic actions</td><td>Collapsed group; clicking the row shows the last 20 automatic switches and mute-guard actions with time and reason, and below them the path of the log.</td></tr>
+<tr><td>Recent automatic actions</td><td>Box with the latest automatic switches and mute-guard actions with time and reason, at most four lines; clicking the heading expands all up to 20 entries and below them the path of the log.</td></tr>
 <tr><td>Startup and data</td><td>Start with Windows (off): creates its own shortcut in the personal startup folder; the app then starts in the notification area only, without a popup. Turning it off removes only this shortcut. Check for updates automatically (on): asks GitHub for a newer version at most once a day when the popup opens; an update is installed only on click.</td></tr>
 <tr><td>Device lists and help</td><td>Reset device order, open manual. The version number at the bottom right opens the changelog.</td></tr>
 </table>
@@ -182,5 +182,5 @@
 <p>Click the build identity bottom right in the popup for the complete history.</p>
 </section>
 </main>
-<footer><p>{{VERSION}} {{BUILD_TIME}} · time zone Europe/Berlin · tka-AudioSwitcher · offline document without external fonts or links</p></footer>
+<footer><p>tka-AudioSwitcher · offline document without external fonts or links · time zone Europe/Berlin</p></footer>
 </div></body></html>

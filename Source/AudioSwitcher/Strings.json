@@ -96,7 +96,7 @@
   "Expanded": { "es": "Desplegado", "fr": "Déplié", "pt": "Expandido", "zh": "已展开", "ja": "展開" },
   "Collapsed": { "es": "Plegado", "fr": "Replié", "pt": "Recolhido", "zh": "已折叠", "ja": "折りたたみ" },
   "{0} · collapse": { "es": "{0} · plegar", "fr": "{0} · replier", "pt": "{0} · recolher", "zh": "{0} · 折叠", "ja": "{0} · 折りたたむ" },
-  "{0} · show\n{1} entries from the log beside the EXE.": { "es": "{0} · mostrar\n{1} entradas del registro junto al EXE.", "fr": "{0} · afficher\n{1} entrées du journal à côté de l'EXE.", "pt": "{0} · mostrar\n{1} entradas do registo junto ao EXE.", "zh": "{0} · 显示\nEXE 旁日志中的 {1} 条记录。", "ja": "{0} · 表示\nEXE と同じフォルダーのログにある {1} 件。" },
+  "{0} · show all\n{1} entries from the log beside the EXE.": { "es": "{0} · mostrar todo\n{1} entradas del registro junto al EXE.", "fr": "{0} · tout afficher\n{1} entrées du journal à côté de l'EXE.", "pt": "{0} · mostrar tudo\n{1} entradas do registo junto ao EXE.", "zh": "{0} · 显示全部\nEXE 旁日志中的 {1} 条记录。", "ja": "{0} · すべて表示\nEXE と同じフォルダーのログにある {1} 件。" },
   "None yet.": { "es": "Ninguna todavía.", "fr": "Aucune pour l'instant.", "pt": "Nenhuma ainda.", "zh": "暂无。", "ja": "まだありません。" },
   "Log: ": { "es": "Registro: ", "fr": "Journal : ", "pt": "Registo: ", "zh": "日志：", "ja": "ログ：" },
   "Startup and data": { "es": "Inicio y datos", "fr": "Démarrage et données", "pt": "Arranque e dados", "zh": "启动与数据", "ja": "起動とデータ" },

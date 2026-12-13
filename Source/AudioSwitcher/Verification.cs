@@ -374,6 +374,16 @@ public static class Verification
                 Assert(info.Version == "0.4.0.0" && info.AssetUrl.EndsWith("update.zip", StringComparison.Ordinal) && info.Sha256 == new string('a', 64) && info.ShaUrl!.EndsWith(".sha256", StringComparison.Ordinal), "Update asset or digest wrong");
                 Assert(Updates.Parse(Release("v0.4.0.0", "\"digest\":null"))!.Sha256 is null, "Missing digest not detected");
                 Assert(Updates.Parse(Release("nightly", "\"digest\":null")) is null, "Non-version tag accepted");
+                // Since 0.3.17 the Portable download is the update; it wins over a legacy -Update.zip in the same release.
+                string Current(bool legacy) => "{\"tag_name\":\"v0.5.0.0\",\"assets\":[" +
+                    "{\"name\":\"tka-AudioSwitcher-0.5.0.0-Setup-x64.exe\",\"browser_download_url\":\"https://example.invalid/setup.exe\",\"size\":20,\"digest\":\"sha256:" + new string('c', 64) + "\"}," +
+                    (legacy ? "{\"name\":\"tka-AudioSwitcher-v0.5.0.0-20261213-1200-CET-Update.zip\",\"browser_download_url\":\"https://example.invalid/update.zip\",\"size\":5,\"digest\":\"sha256:" + new string('e', 64) + "\"}," : "") +
+                    "{\"name\":\"tka-AudioSwitcher-0.5.0.0-Portable-x64.zip\",\"browser_download_url\":\"https://example.invalid/portable.zip\",\"size\":10,\"digest\":\"sha256:" + new string('d', 64) + "\"}]}";
+                foreach (bool legacy in new[] { false, true })
+                {
+                    var portable = Updates.Parse(Current(legacy)) ?? throw new Exception("Portable release not parsed");
+                    Assert(portable.AssetUrl.EndsWith("portable.zip", StringComparison.Ordinal) && portable.Sha256 == new string('d', 64) && portable.ShaUrl is null, "Portable asset not chosen");
+                }
                 Assert(Updates.Repository == "7081k472/tka-AudioSwitcher" && Updates.IsRepository(Updates.Repository), "Update repository not set");
             });
             Test("Updates: an installer entry gets the new version only for its own install folder", () =>
@@ -415,6 +425,10 @@ public static class Verification
                 Assert(personalRefused && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}", "Personal settings would be overwritten");
                 File.Delete(Path.Combine(incoming, "tka-AudioSwitcher.json"));
                 Assert(!Refused("9.9.9.9"), "Valid package refused");
+                // Portable ZIP without update.json: the packaged EXE's file version decides.
+                File.Delete(Path.Combine(staged, "update.json")); File.Copy(Environment.ProcessPath!, Path.Combine(incoming, "tka-AudioSwitcher.exe"), true);
+                string exeVersion = System.Version.Parse(System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath!).FileVersion!).ToString();
+                Assert(Updates.PackageVersion(staged) == exeVersion && !Refused(exeVersion) && Refused("9.9.9.9"), "EXE version of a Portable package not checked");
                 Directory.Delete(root, true);
             });
             Test("Portable settings and duplicate IDs across flows", () =>
@@ -1041,8 +1055,12 @@ public static class Verification
                 Assert(ReferenceEquals(VisualTreeHelper.GetParent(reset), VisualTreeHelper.GetParent(manualButton)) && ((Panel)VisualTreeHelper.GetParent(reset)).Children.IndexOf(manualButton) == ((Panel)VisualTreeHelper.GetParent(reset)).Children.IndexOf(reset) + 1, "Manual button is not next to reset");
                 var toggle = buttons.Single(b => AutomationProperties.GetName(b) == "Letzte automatische Aktionen");
                 Assert(AutomationProperties.GetItemStatus(toggle) == "Eingeklappt", "Recent actions not collapsed by default");
-                toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert(AutomationProperties.GetItemStatus(toggle) == "Ausgeklappt", "Recent actions do not expand");
-                toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert(AutomationProperties.GetItemStatus(toggle) == "Eingeklappt", "Recent actions do not collapse");
+                var box = Descendants(S()).OfType<Border>().Single(b => AutomationProperties.GetName(b) == "Letzte automatische Aktionen");
+                int VisibleLines() => ((StackPanel)box.Child).Children.OfType<TextBlock>().Count(t => t.Visibility == Visibility.Visible && !t.Text.StartsWith("Protokoll: ", StringComparison.Ordinal));
+                int all = ((StackPanel)box.Child).Children.OfType<TextBlock>().Count(t => !t.Text.StartsWith("Protokoll: ", StringComparison.Ordinal));
+                Assert(box.Visibility == Visibility.Visible && VisibleLines() == Math.Min(all, MainWindow.RecentVisibleLines), "Recent actions box does not show up to four lines while collapsed");
+                toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert(AutomationProperties.GetItemStatus(toggle) == "Ausgeklappt" && VisibleLines() == all, "Recent actions do not expand to all entries");
+                toggle.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); Assert(AutomationProperties.GetItemStatus(toggle) == "Eingeklappt" && VisibleLines() == Math.Min(all, MainWindow.RecentVisibleLines), "Recent actions do not collapse");
                 Assert(Math.Abs(toggle.ActualHeight - 30) < 2, "Group header is not 30 high");
             });
             Test("Settings window: beside the popup, Apply is the primary action and closes, options stay live", () =>

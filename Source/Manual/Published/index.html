@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.16.0|2026-12-13 09:10 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introduction &amp; Manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+<html lang="en"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.17.0|2026-12-13 15:40 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introduction &amp; Manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
 :root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
 @media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 @media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}
 </style></head><body><div class="page">
 <header id="start">
-<p class="eyebrow">Introduction &amp; Manual · v0.3.16.0 2026-12-13 09:10 CET</p>
+<p class="eyebrow">Introduction &amp; Manual · v0.3.17.0 2026-12-13 15:40 CET</p>
 <h1>tka-AudioSwitcher</h1>
 <p class="lead">Switch speakers and microphone with one click from the Windows notification area – with favorites, order and optional automation, portable and offline.</p>
 <div class="cards">
@@ -76,7 +76,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Status line</td><td>State · next step, notes after a switch and error messages.</td></tr>
 <tr><td>Build identity bottom right</td><td>Version and build date; click opens the changelog.</td></tr>
 <tr><td>Check for updates</td><td>Left of the build identity: asks GitHub for a newer version. If there is one, the button shows "Update to v…"; a click downloads it, checks its SHA-256 checksum, installs it and restarts the AudioSwitcher.</td></tr>
-<tr><td>Notification area (tray)</td><td>Left click opens or closes the popup; right click offers open, settings, manual and exit.</td></tr>
+<tr><td>Notification area (tray)</td><td>Left click opens or closes the popup; right click offers open, settings, manual, check for updates and exit.</td></tr>
 <tr><td>Window position and exit</td><td>The popup appears bottom right on the monitor of the mouse pointer. Clicking outside or Escape hides it (unless pinned); the app keeps running in the notification area. Only “Exit app completely” ends it.</td></tr>
 </table>
 </section>
@@ -143,7 +143,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Interface</td><td>Color scheme (A · Orange / Blue is the default, B · Petrol / Amber available; a previously saved choice is kept), appearance (Windows setting, light, dark), spacing (Normal or Compact – compact only reduces spacing), language (German, English, Spanish, French, Portuguese, Chinese, Japanese – also for the manual and changelog), text size up to 200 % in addition to Windows text scaling. Windows high contrast takes precedence over scheme colors.</td></tr>
 <tr><td>Switching</td><td>Switch communications device too (on), move running apps too (on).</td></tr>
 <tr><td>Automation</td><td>Use favorites automatically by order (off), undo microphone mute by other apps (off).</td></tr>
-<tr><td>Recent automatic actions</td><td>Collapsed group; clicking the row shows the last 20 automatic switches and mute-guard actions with time and reason, and below them the path of the log.</td></tr>
+<tr><td>Recent automatic actions</td><td>Box with the latest automatic switches and mute-guard actions with time and reason, at most four lines; clicking the heading expands all up to 20 entries and below them the path of the log.</td></tr>
 <tr><td>Startup and data</td><td>Start with Windows (off): creates its own shortcut in the personal startup folder; the app then starts in the notification area only, without a popup. Turning it off removes only this shortcut. Check for updates automatically (on): asks GitHub for a newer version at most once a day when the popup opens; an update is installed only on click.</td></tr>
 <tr><td>Device lists and help</td><td>Reset device order, open manual. The version number at the bottom right opens the changelog.</td></tr>
 </table>
@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Grip</td><td>The ⋮⋮ symbol for reordering and the device menu.</td></tr>
 <tr><td>Pin</td><td>Header button: the popup stays open.</td></tr>
 <tr><td>Level</td><td>Live display of the measured signal, not the volume.</td></tr>
-<tr><td>Build identity</td><td>Version, build date and time zone bottom right, e.g. <code>v0.3.16.0 2026-12-13 09:10 CET</code>.</td></tr>
+<tr><td>Build identity</td><td>Version, build date and time zone bottom right, e.g. <code>v0.3.17.0 2026-12-13 15:40 CET</code>.</td></tr>
 <tr><td>Changelog</td><td>List of all changes per version (click the build identity).</td></tr>
 <tr><td>Log</td><td>File <code>tka-AudioSwitcher.log</code> with switches, events and errors.</td></tr>
 </table>
@@ -213,9 +213,9 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 </ul>
 </section>
 <section id="changes"><h2>Changes in this release</h2>
-<ul><li>Installation: Installer for Windows x64 – per user, no administrator rights, with a Start menu entry; settings are kept when reinstalling, updating and uninstalling</li><li>Installation: If the AudioSwitcher is running, Setup asks you to exit it – it is never closed by force</li><li>Updates: After an update, Windows shows the new version under Installed apps</li><li>Manual: The English and other foreign-language pictures show English sample devices</li></ul>
+<ul><li>Download: The GitHub release now offers just two files – installer and portable ZIP – with short names and download links at the top</li><li>Updates: The in-app update downloads the portable ZIP of the new version; the checksum comes directly from GitHub</li><li>Tray menu: Right-clicking the icon offers &quot;Check for updates&quot;; the popup opens and shows the result beside the version</li><li>Settings: &quot;Recent automatic actions&quot; is always shown in a box with at most four lines and expands to all entries</li><li>Manual: Version and build date only at the top, no longer repeated in the footer</li></ul>
 <p>Click the build identity bottom right in the popup for the complete history.</p>
 </section>
 </main>
-<footer><p>v0.3.16.0 2026-12-13 09:10 CET · time zone Europe/Berlin · tka-AudioSwitcher · offline document without external fonts or links</p></footer>
+<footer><p>tka-AudioSwitcher · offline document without external fonts or links · time zone Europe/Berlin</p></footer>
 </div></body></html>

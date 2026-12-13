@@ -1,3 +1,12 @@
+v0.3.17.0 2026-12-13 15:40 CET
+
+- Download: Die Veröffentlichung auf GitHub bietet nur noch zwei Dateien an – Installer und Portable-ZIP – mit kurzen Namen und Download-Links ganz oben
+- Updates: Das Update in der App lädt die Portable-ZIP der neuen Version; die Prüfsumme kommt direkt von GitHub
+- Tray-Menü: Rechtsklick auf das Symbol bietet „Nach Updates suchen“; das Popup öffnet sich und zeigt das Ergebnis neben der Version
+- Einstellungen: „Letzte automatische Aktionen“ steht immer in einem Kasten mit höchstens vier Zeilen und lässt sich auf alle Einträge aufklappen
+- Handbuch: Versionsnummer und Builddatum nur noch oben, nicht mehr zusätzlich in der Fußzeile
+
+
 v0.3.16.0 2026-12-13 09:10 CET
 
 - Installation: Installer für Windows x64 – pro Benutzer, ohne Administratorrechte, mit Startmenü-Eintrag; Einstellungen bleiben bei Neuinstallation, Update und Deinstallation erhalten

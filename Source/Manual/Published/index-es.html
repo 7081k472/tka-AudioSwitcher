@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.16.0|2026-12-13 09:10 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introducción y manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+<html lang="es"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.17.0|2026-12-13 15:40 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introducción y manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
 :root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
 @media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 @media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}
 </style></head><body><div class="page">
 <header id="start">
-<p class="eyebrow">Introducción y manual · v0.3.16.0 2026-12-13 09:10 CET</p>
+<p class="eyebrow">Introducción y manual · v0.3.17.0 2026-12-13 15:40 CET</p>
 <h1>tka-AudioSwitcher</h1>
 <p class="lead">Cambia altavoces y micrófono con un clic desde el área de notificación de Windows, con favoritos, orden y automatización opcional; portátil y sin conexión.</p>
 <div class="cards">
@@ -76,7 +76,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Línea de estado</td><td>Estado · siguiente paso, avisos tras un cambio y mensajes de error.</td></tr>
 <tr><td>Identificador de compilación abajo a la derecha</td><td>Versión y fecha de compilación; un clic abre el historial de versiones.</td></tr>
 <tr><td>Buscar actualizaciones</td><td>A la izquierda del identificador de compilación: pregunta a GitHub si hay una versión más reciente. Si la hay, el botón muestra «Actualizar a v…»; un clic la descarga, comprueba su suma SHA-256, la instala y reinicia AudioSwitcher.</td></tr>
-<tr><td>Área de notificación (bandeja)</td><td>Clic izquierdo abre o cierra la ventana emergente; clic derecho ofrece abrir, configuración, manual y salir.</td></tr>
+<tr><td>Área de notificación (bandeja)</td><td>Clic izquierdo abre o cierra la ventana emergente; clic derecho ofrece abrir, configuración, manual, buscar actualizaciones y salir.</td></tr>
 <tr><td>Posición de la ventana y salida</td><td>La ventana emergente aparece abajo a la derecha en el monitor del puntero. Un clic fuera o Escape la ocultan (salvo si está fijada); la app sigue en el área de notificación. Solo «Salir completamente de la app» la cierra.</td></tr>
 </table>
 </section>
@@ -143,7 +143,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Interfaz</td><td>Esquema de color (A · Naranja / Azul es el predeterminado, B · Petrol / Amber disponible; una elección guardada antes se conserva), apariencia (Como Windows, claro, oscuro), espaciado (Normal o Compacto; Compacto solo reduce los espacios), idioma (alemán, inglés, español, francés, portugués, chino, japonés; también para el manual y el historial de versiones), tamaño del texto hasta el 200 % además del escalado de texto de Windows. El contraste alto de Windows tiene prioridad sobre los colores del esquema.</td></tr>
 <tr><td>Cambio de dispositivo</td><td>Cambiar también el dispositivo de comunicaciones (activado), mover también las apps en ejecución (activado).</td></tr>
 <tr><td>Automatización</td><td>Usar favoritos automáticamente por orden (desactivado), deshacer el silencio del micrófono hecho por otras apps (desactivado).</td></tr>
-<tr><td>Últimas acciones automáticas</td><td>Grupo plegado; un clic en la fila muestra los últimos 20 cambios automáticos y acciones de la protección de silencio con hora y motivo y, debajo, la ruta del registro.</td></tr>
+<tr><td>Últimas acciones automáticas</td><td>Recuadro con los últimos cambios automáticos y acciones de la protección de silencio con hora y motivo, como máximo cuatro líneas; un clic en el título despliega las hasta 20 entradas y, debajo, la ruta del registro.</td></tr>
 <tr><td>Inicio y datos</td><td>Iniciar con Windows (desactivado): crea su propio acceso directo en la carpeta de inicio personal; la app se inicia entonces solo en el área de notificación, sin ventana emergente. Al desactivarlo solo se elimina ese acceso directo. Buscar actualizaciones automáticamente (activado): pregunta a GitHub como máximo una vez al día, al abrir la ventana emergente, si hay una versión más reciente; solo se instala al hacer clic.</td></tr>
 <tr><td>Listas de dispositivos y ayuda</td><td>Restablecer orden de dispositivos, abrir manual. El número de versión abajo a la derecha abre el historial de versiones.</td></tr>
 </table>
@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Asa</td><td>El símbolo ⋮⋮ para reordenar y para el menú del dispositivo.</td></tr>
 <tr><td>Chincheta</td><td>Botón del encabezado: la ventana emergente se queda abierta.</td></tr>
 <tr><td>Nivel</td><td>Indicación en directo de la señal medida, no del volumen.</td></tr>
-<tr><td>Identificador de compilación</td><td>Versión, fecha de compilación y zona horaria abajo a la derecha, p. ej. <code>v0.3.16.0 2026-12-13 09:10 CET</code>.</td></tr>
+<tr><td>Identificador de compilación</td><td>Versión, fecha de compilación y zona horaria abajo a la derecha, p. ej. <code>v0.3.17.0 2026-12-13 15:40 CET</code>.</td></tr>
 <tr><td>Historial de versiones</td><td>Lista de todos los cambios por versión (clic en el identificador de compilación).</td></tr>
 <tr><td>Registro</td><td>Archivo <code>tka-AudioSwitcher.log</code> con cambios, eventos y errores.</td></tr>
 </table>
@@ -213,9 +213,9 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 </ul>
 </section>
 <section id="changes"><h2>Cambios en esta versión</h2>
-<ul><li>Instalaci&#243;n: instalador para Windows x64 – por usuario, sin derechos de administrador, con entrada en el men&#250; Inicio; la configuraci&#243;n se conserva al reinstalar, actualizar y desinstalar</li><li>Instalaci&#243;n: si AudioSwitcher est&#225; en ejecuci&#243;n, el programa de instalaci&#243;n le pide que lo cierre – nunca se cierra a la fuerza</li><li>Actualizaciones: tras una actualizaci&#243;n, Windows muestra la nueva versi&#243;n en Aplicaciones instaladas</li><li>Manual: las im&#225;genes en ingl&#233;s y en otros idiomas muestran dispositivos de ejemplo en ingl&#233;s</li></ul>
+<ul><li>Descarga: la publicaci&#243;n en GitHub ofrece solo dos archivos – instalador y ZIP port&#225;til – con nombres cortos y enlaces de descarga arriba del todo</li><li>Actualizaciones: la actualizaci&#243;n desde la aplicaci&#243;n descarga el ZIP port&#225;til de la nueva versi&#243;n; la suma de comprobaci&#243;n viene directamente de GitHub</li><li>Men&#250; de la bandeja: el clic derecho en el icono ofrece &#171;Buscar actualizaciones&#187;; la ventana emergente se abre y muestra el resultado junto a la versi&#243;n</li><li>Configuraci&#243;n: &#171;&#218;ltimas acciones autom&#225;ticas&#187; se muestra siempre en un recuadro de como m&#225;ximo cuatro l&#237;neas y se despliega a todas las entradas</li><li>Manual: versi&#243;n y fecha de compilaci&#243;n solo arriba, ya no repetidas en el pie de p&#225;gina</li></ul>
 <p>Haz clic en el identificador de compilación abajo a la derecha de la ventana emergente para ver el historial completo.</p>
 </section>
 </main>
-<footer><p>v0.3.16.0 2026-12-13 09:10 CET · zona horaria Europe/Berlin · tka-AudioSwitcher · documento sin conexión, sin fuentes ni enlaces externos</p></footer>
+<footer><p>tka-AudioSwitcher · documento sin conexión, sin fuentes ni enlaces externos · zona horaria Europe/Berlin</p></footer>
 </div></body></html>

@@ -18,7 +18,8 @@ public sealed record UpdateInfo(string Version, string Tag, string PageUrl, stri
 /// <summary>
 /// Updates from GitHub Releases (user request 2026-12-12, same procedure as tka-Scribe):
 ///  1. ask the GitHub API for the latest stable release of <see cref="Repository"/> (only this request leaves the PC);
-///  2. on the user's click download the asset &lt;stem&gt;-Update.zip (the Portable program files and update.json, never settings or log)
+///  2. on the user's click download the asset tka-AudioSwitcher-&lt;version&gt;-Portable-x64.zip (older releases: &lt;stem&gt;-Update.zip;
+///     both hold the Portable program files, never settings or log)
 ///     and check it against the SHA-256 that GitHub publishes for the asset (or a &lt;asset&gt;.sha256 file);
 ///  3. extract it to %TEMP%\tka-AudioSwitcher-update\&lt;version&gt; and start the NEW program from there with --apply-update;
 ///     the running app then ends normally (nothing is killed);
@@ -30,6 +31,9 @@ public sealed record UpdateInfo(string Version, string Tag, string PageUrl, stri
 public static class Updates
 {
     public const string Repository = "7081k472/tka-AudioSwitcher";
+    /// <summary>Since 0.3.17 the update is the normal portable download tka-AudioSwitcher-&lt;version&gt;-Portable-x64.zip (user request 2026-12-13:
+    /// the release lists only Setup and Portable). Releases up to 0.3.17 also carried &lt;stem&gt;-Update.zip, still accepted as a fallback.</summary>
+    public const string PortableSuffix = "-Portable-x64.zip";
     public const string AssetSuffix = "-Update.zip";
     public const string PreviousFolder = ".update-previous";
     internal static string ApiBase = "https://api.github.com";
@@ -68,12 +72,14 @@ public static class Updates
         string tag = root.GetProperty("tag_name").GetString() ?? ""; string version = tag.TrimStart('v', 'V');
         if (!System.Version.TryParse(version, out _)) return null;
         string page = root.TryGetProperty("html_url", out var html) ? html.GetString() ?? "" : "";
-        JsonElement? asset = null; string? shaUrl = null;
+        JsonElement? asset = null, legacy = null; string? shaUrl = null;
         foreach (var a in root.GetProperty("assets").EnumerateArray())
         {
             string name = a.GetProperty("name").GetString() ?? "";
-            if (name.EndsWith(AssetSuffix, StringComparison.OrdinalIgnoreCase) && name.Contains("v" + version + "-", StringComparison.OrdinalIgnoreCase)) asset = a;
+            if (name.Equals($"tka-AudioSwitcher-{version}{PortableSuffix}", StringComparison.OrdinalIgnoreCase)) asset = a;
+            else if (name.EndsWith(AssetSuffix, StringComparison.OrdinalIgnoreCase) && name.Contains("v" + version + "-", StringComparison.OrdinalIgnoreCase)) legacy = a;
         }
+        asset ??= legacy;
         if (asset is not { } chosen) return null;
         string assetName = chosen.GetProperty("name").GetString()!;
         foreach (var a in root.GetProperty("assets").EnumerateArray())
@@ -118,14 +124,20 @@ public static class Updates
     /// <summary>The package holds this version's program and no personal file.</summary>
     public static void Check(string folder, string version)
     {
-        string manifest = Path.Combine(folder, "update.json");
-        if (!File.Exists(manifest)) throw new InvalidDataException(Loc.T("Das Update-Paket hat keine update.json.", "The update package has no update.json."));
-        using (var document = JsonDocument.Parse(File.ReadAllText(manifest)))
-            if (document.RootElement.GetProperty("version").GetString() != version) throw new InvalidDataException(Loc.T("Das Update-Paket enthält eine andere Version als die Veröffentlichung.", "The update package holds another version than the release."));
         string program = Path.Combine(folder, "Portable");
         if (!File.Exists(Path.Combine(program, "tka-AudioSwitcher.exe"))) throw new InvalidDataException(Loc.T("Das Update-Paket ist unvollständig.", "The update package is incomplete."));
+        if (PackageVersion(folder) != version) throw new InvalidDataException(Loc.T("Das Update-Paket enthält eine andere Version als die Veröffentlichung.", "The update package holds another version than the release."));
         if (Directory.EnumerateFiles(program, "*", SearchOption.AllDirectories).Any(f => PersonalFiles.Contains(Path.GetFileName(f), StringComparer.OrdinalIgnoreCase)))
             throw new InvalidDataException(Loc.T("Das Update-Paket enthält persönliche Dateien und wird nicht installiert.", "The update package contains personal files and is not installed."));
+    }
+
+    /// <summary>Version of the package: update.json of the old -Update.zip, otherwise the file version of the packaged EXE (Portable ZIP).</summary>
+    public static string? PackageVersion(string folder)
+    {
+        string manifest = Path.Combine(folder, "update.json");
+        if (File.Exists(manifest)) { using var document = JsonDocument.Parse(File.ReadAllText(manifest)); return document.RootElement.GetProperty("version").GetString(); }
+        string exe = Path.Combine(folder, "Portable", "tka-AudioSwitcher.exe");
+        return File.Exists(exe) && System.Version.TryParse(FileVersionInfo.GetVersionInfo(exe).FileVersion, out var v) ? v.ToString() : null;
     }
 
     /// <summary>Starts the new program as the installer; the caller then ends normally. The helper waits until this process has ended.</summary>
@@ -149,7 +161,7 @@ public static class Updates
             try { using var old = Process.GetProcessById(int.Parse(args[at + 1])); if (!old.WaitForExit(TimeSpan.FromMinutes(2))) throw new TimeoutException(Loc.T("Der AudioSwitcher wurde nicht innerhalb von zwei Minuten beendet.", "The AudioSwitcher did not end within two minutes.")); }
             catch (ArgumentException) { } // already ended
             ApplyFiles(Path.Combine(staged, "Portable"), portable); Log("installed");
-            try { if (UpdateInstalledVersion(portable, JsonDocument.Parse(File.ReadAllText(Path.Combine(staged, "update.json"))).RootElement.GetProperty("version").GetString())) Log("installer entry updated"); }
+            try { if (UpdateInstalledVersion(portable, PackageVersion(staged))) Log("installer entry updated"); }
             catch (Exception fault) { Log("installer entry not updated: " + fault.Message); }
             if (Environment.GetEnvironmentVariable("TKA_AUDIOSWITCHER_UPDATE_NO_RESTART") != "1")
                 Process.Start(new ProcessStartInfo(Path.Combine(portable, "tka-AudioSwitcher.exe")) { UseShellExecute = false, WorkingDirectory = portable })?.Dispose();

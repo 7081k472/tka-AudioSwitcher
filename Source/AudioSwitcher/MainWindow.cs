@@ -48,6 +48,7 @@ public sealed partial class MainWindow : Window
     private readonly List<(Slider Slider, Button Mute, TextBlock Percent, string Id, Flow Flow)> levels = new();
     private string signature = "";
     private bool updating, stopped, positionOnSize, recentExpanded;
+    internal const int RecentVisibleLines = 4;
     // Settings open in their own window beside the popup (user decision 2026-12-08); changes apply live.
     private Window? settingsWindow;
     // Fresh elements for every settings window (a WPF element can only belong to one window).
@@ -601,7 +602,8 @@ public sealed partial class MainWindow : Window
         Switch(T("Fremde Mikrofon-Stummschaltung aufheben", "Undo microphone mute by other apps"), Config.GuardMicMute, on => { Config.GuardMicMute = on; Save(); UpdateGuard(); });
         Explain(T("Schaltet z. B. Teams beim Stummschalten über das Headset das Mikrofon für alle Apps stumm, hebt der AudioSwitcher das sofort wieder auf und stellt die Lautstärke zurück. Teams selbst bleibt stumm. Gilt auch für Stummschaltungen über Windows; nur Stummschalten im AudioSwitcher bleibt bestehen. Die Mute-Anzeige am Headset kann dann abweichen (Standard: aus).",
                   "If e.g. Teams mutes the microphone for all apps via the headset, the AudioSwitcher immediately undoes it and restores the volume. Teams itself stays muted. Also applies to mutes made in Windows; only muting in the AudioSwitcher is kept. The headset's mute indicator may then differ (default: off)."));
-        // Recent automatic actions as a collapsible group (collapsed by default, kept while the app runs).
+        // Recent automatic actions in an always visible box: at most four one-line entries, the toggle
+        // shows all of them wrapped plus the log path (user request 2026-12-13; state kept while the app runs).
         var entries = AppLog.Recent().Take(AppLog.RecentCount).ToList();
         string recentTitle = T("Letzte automatische Aktionen", "Recent automatic actions");
         var recentHead = new Grid(); recentHead.ColumnDefinitions.Add(new ColumnDefinition()); recentHead.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto }); recentHead.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -609,24 +611,36 @@ public sealed partial class MainWindow : Window
         var recentCount = Text(entries.Count.ToString(), 12, "text-muted"); recentCount.Margin = new Thickness(8, 0, 10, 0); Grid.SetColumn(recentCount, 1); recentHead.Children.Add(recentCount);
         var chevron = new System.Windows.Shapes.Path { Data = Geometry.Parse("M 0 0 L 4 4 L 8 0"), StrokeThickness = 1.75, StrokeStartLineCap = PenLineCap.Round, StrokeEndLineCap = PenLineCap.Round, Width = 8, Height = 4, VerticalAlignment = VerticalAlignment.Center, RenderTransformOrigin = new Point(.5, .5), RenderTransform = new RotateTransform(recentExpanded ? 180 : 0) };
         chevron.SetResourceReference(System.Windows.Shapes.Shape.StrokeProperty, "text-muted"); Grid.SetColumn(chevron, 2); recentHead.Children.Add(chevron);
-        var recentBody = new StackPanel { Visibility = recentExpanded ? Visibility.Visible : Visibility.Collapsed, Margin = new Thickness(0, 4, 0, 0) };
+        var recentBody = new StackPanel();
+        var recentLines = new List<TextBlock>(); TextBlock? recentLog = null;
         var recentToggle = Button(recentHead, recentTitle, () => { }, "GhostButton");
         recentToggle.HorizontalContentAlignment = HorizontalAlignment.Stretch; recentToggle.Padding = new Thickness(0, 4, 6, 4); recentToggle.Margin = new Thickness(0, gap - 4, 0, 0); recentToggle.MinHeight = 30;
         void ShowRecentState()
         {
             AutomationProperties.SetItemStatus(recentToggle, recentExpanded ? T("Ausgeklappt", "Expanded") : T("Eingeklappt", "Collapsed"));
-            recentToggle.ToolTip = recentExpanded ? F("{0} · einklappen", "{0} · collapse", recentTitle) : F("{0} · anzeigen\n{1} Einträge aus dem Protokoll neben der EXE.", "{0} · show\n{1} entries from the log beside the EXE.", recentTitle, entries.Count);
+            recentToggle.ToolTip = recentExpanded ? F("{0} · einklappen", "{0} · collapse", recentTitle) : F("{0} · alle anzeigen\n{1} Einträge aus dem Protokoll neben der EXE.", "{0} · show all\n{1} entries from the log beside the EXE.", recentTitle, entries.Count);
+            for (int i = 0; i < recentLines.Count; i++)
+            {
+                recentLines[i].Visibility = recentExpanded || i < RecentVisibleLines ? Visibility.Visible : Visibility.Collapsed;
+                recentLines[i].TextWrapping = recentExpanded ? TextWrapping.Wrap : TextWrapping.NoWrap;
+                recentLines[i].TextTrimming = recentExpanded ? TextTrimming.None : TextTrimming.CharacterEllipsis;
+            }
+            if (recentLog is not null) recentLog.Visibility = recentExpanded ? Visibility.Visible : Visibility.Collapsed;
         }
-        recentToggle.Click += (_, _) => { recentExpanded = !recentExpanded; recentBody.Visibility = recentExpanded ? Visibility.Visible : Visibility.Collapsed; ((RotateTransform)chevron.RenderTransform).Angle = recentExpanded ? 180 : 0; ShowRecentState(); };
-        ShowRecentState(); panel.Children.Add(recentToggle);
+        recentToggle.Click += (_, _) => { recentExpanded = !recentExpanded; ((RotateTransform)chevron.RenderTransform).Angle = recentExpanded ? 180 : 0; ShowRecentState(); };
+        panel.Children.Add(recentToggle);
         if (entries.Count == 0) recentBody.Children.Add(Text(T("Noch keine.", "None yet."), 12, "text-muted"));
         foreach (var entry in entries)
         {
             var line = Text($"{entry.Time.ToLocalTime():dd.MM. HH:mm} · {entry.Message}", 12, "text-muted");
-            line.TextWrapping = TextWrapping.Wrap; line.Margin = new Thickness(0, 1, 0, 1); recentBody.Children.Add(line);
+            line.Margin = new Thickness(0, 1, 0, 1); line.ToolTip = line.Text; recentLines.Add(line); recentBody.Children.Add(line);
         }
-        if (AppLog.FilePath is string logPath) { var log = Text(T("Protokoll: ", "Log: ") + logPath, 12, "text-muted"); log.Margin = new Thickness(0, 2, 0, Compact ? 4 : 8); recentBody.Children.Add(log); }
-        panel.Children.Add(recentBody);
+        if (AppLog.FilePath is string logPath) { recentLog = Text(T("Protokoll: ", "Log: ") + logPath, 12, "text-muted"); recentLog.TextWrapping = TextWrapping.Wrap; recentLog.Margin = new Thickness(0, 4, 0, 0); recentBody.Children.Add(recentLog); }
+        ShowRecentState();
+        var recentBox = new Border { Child = recentBody, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Padding = new Thickness(10, 6, 10, 6), Margin = new Thickness(0, 2, 0, Compact ? 4 : 8) };
+        recentBox.SetResourceReference(Border.BorderBrushProperty, "border-default"); recentBox.SetResourceReference(Border.BackgroundProperty, "bg-surface");
+        AutomationProperties.SetName(recentBox, recentTitle);
+        panel.Children.Add(recentBox);
         Heading(T("Start und Daten", "Startup and data"));
         StartupOptions(panel, Switch, Explain);
         Explain(T("Einstellungen werden neben der EXE gespeichert. Keine Installation, kein Autostart ohne eigene Einrichtung.", "Settings are stored beside the EXE. No installation; startup is enabled only if you set it up yourself."));
@@ -703,6 +717,13 @@ public sealed partial class MainWindow : Window
         updateButton.ToolTip = tip; AutomationProperties.SetName(updateButton, updateText.Text);
         updateButton.IsEnabled = updateState is not ("checking" or "downloading");
         versionButton.ToolTip = T("Versionsverlauf anzeigen", "View changelog"); AutomationProperties.SetName(versionButton, T("Version und Builddatum – Versionsverlauf anzeigen", "Version and build date – view changelog"));
+    }
+    /// <summary>Tray menu "Check for updates": opens the popup so the result shows beside the version and checks now.
+    /// Installing still needs a click on the update button.</summary>
+    public void CheckForUpdatesFromTray()
+    {
+        OpenAtTray();
+        if (updateState is not ("checking" or "downloading" or "available")) _ = CheckForUpdate(automatic: false);
     }
     private async Task UpdateClicked()
     {

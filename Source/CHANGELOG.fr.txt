@@ -1,3 +1,12 @@
+v0.3.17.0 2026-12-13 15:40 CET
+
+- Téléchargement : la publication sur GitHub ne propose plus que deux fichiers – programme d'installation et ZIP portable – avec des noms courts et des liens de téléchargement tout en haut
+- Mises à jour : la mise à jour intégrée télécharge le ZIP portable de la nouvelle version ; la somme de contrôle vient directement de GitHub
+- Menu de la zone de notification : le clic droit sur l'icône propose « Rechercher des mises à jour » ; la fenêtre contextuelle s'ouvre et affiche le résultat à côté de la version
+- Paramètres : « Dernières actions automatiques » s'affiche toujours dans un cadre de quatre lignes au plus et se déplie sur toutes les entrées
+- Manuel : version et date de build uniquement en haut, plus répétées dans le pied de page
+
+
 v0.3.16.0 2026-12-13 09:10 CET
 
 - Installation : programme d'installation pour Windows x64 – par utilisateur, sans droits d'administrateur, avec une entrée dans le menu Démarrer ; les paramètres sont conservés lors de la réinstallation, de la mise à jour et de la désinstallation

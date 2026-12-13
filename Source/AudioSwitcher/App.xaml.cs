@@ -112,6 +112,7 @@ public partial class App : Application
         menu.Items.Add(L("AudioSwitcher öffnen", "Open AudioSwitcher"), null, (_, _) => Dispatcher.BeginInvoke(() => popup?.OpenAtTray()));
         menu.Items.Add(L("Einstellungen", "Settings"), null, (_, _) => Dispatcher.BeginInvoke(() => { popup?.OpenAtTray(); popup?.ShowSettings(); }));
         menu.Items.Add(L("Handbuch", "Manual"), null, (_, _) => Dispatcher.BeginInvoke(() => popup?.OpenManual()));
+        menu.Items.Add(L("Nach Updates suchen", "Check for updates"), null, (_, _) => Dispatcher.BeginInvoke(() => popup?.CheckForUpdatesFromTray()));
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add(L("App beenden", "Exit app"), null, (_, _) => Dispatcher.BeginInvoke(() => Shutdown()));
         var oldMenu = tray.ContextMenuStrip; tray.ContextMenuStrip = menu; oldMenu?.Dispose();

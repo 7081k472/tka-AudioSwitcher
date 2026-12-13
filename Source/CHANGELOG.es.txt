@@ -1,3 +1,12 @@
+v0.3.17.0 2026-12-13 15:40 CET
+
+- Descarga: la publicación en GitHub ofrece solo dos archivos – instalador y ZIP portátil – con nombres cortos y enlaces de descarga arriba del todo
+- Actualizaciones: la actualización desde la aplicación descarga el ZIP portátil de la nueva versión; la suma de comprobación viene directamente de GitHub
+- Menú de la bandeja: el clic derecho en el icono ofrece «Buscar actualizaciones»; la ventana emergente se abre y muestra el resultado junto a la versión
+- Configuración: «Últimas acciones automáticas» se muestra siempre en un recuadro de como máximo cuatro líneas y se despliega a todas las entradas
+- Manual: versión y fecha de compilación solo arriba, ya no repetidas en el pie de página
+
+
 v0.3.16.0 2026-12-13 09:10 CET
 
 - Instalación: instalador para Windows x64 – por usuario, sin derechos de administrador, con entrada en el menú Inicio; la configuración se conserva al reinstalar, actualizar y desinstalar

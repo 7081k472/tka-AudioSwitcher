@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hans"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.16.0|2026-12-13 09:10 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>简介与手册 · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+<html lang="zh-Hans"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.17.0|2026-12-13 15:40 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>简介与手册 · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
 :root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
 @media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 @media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}
 </style></head><body><div class="page">
 <header id="start">
-<p class="eyebrow">简介与手册 · v0.3.16.0 2026-12-13 09:10 CET</p>
+<p class="eyebrow">简介与手册 · v0.3.17.0 2026-12-13 15:40 CET</p>
 <h1>tka-AudioSwitcher</h1>
 <p class="lead">在 Windows 通知区域一键切换扬声器和麦克风——支持收藏、排序和可选的自动化，便携且离线。</p>
 <div class="cards">
@@ -76,7 +76,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>状态行</td><td>状态 · 下一步、切换后的提示和错误消息。</td></tr>
 <tr><td>右下角的构建标识</td><td>版本和构建日期；单击打开版本历史。</td></tr>
 <tr><td>检查更新</td><td>位于构建标识左侧：向 GitHub 查询是否有更新的版本。如有，按钮显示“更新到 v…”；单击即可下载、校验 SHA-256、安装并重新启动 AudioSwitcher。</td></tr>
-<tr><td>通知区域（托盘）</td><td>左键单击打开或关闭弹出窗口；右键单击提供打开、设置、手册和退出。</td></tr>
+<tr><td>通知区域（托盘）</td><td>左键单击打开或关闭弹出窗口；右键单击提供打开、设置、手册、检查更新和退出。</td></tr>
 <tr><td>窗口位置与退出</td><td>弹出窗口显示在鼠标指针所在显示器的右下角。单击窗口外部或按 Escape 会隐藏它（已固定时除外）；应用继续在通知区域运行。只有“完全退出应用”才会结束它。</td></tr>
 </table>
 </section>
@@ -143,7 +143,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>界面</td><td>配色方案（默认 A · 橙色 / 蓝色，可选 B · Petrol / Amber；之前保存的选择会保留）、外观（跟随 Windows、浅色、深色）、间距（正常或紧凑——紧凑只缩小间距）、语言（德语、英语、西班牙语、法语、葡萄牙语、中文、日语——也适用于手册和版本历史）、文字大小（在 Windows 文字缩放基础上最高 200 %）。Windows 高对比度优先于方案颜色。</td></tr>
 <tr><td>设备切换</td><td>同时切换通信设备（开）、同时移动正在运行的应用（开）。</td></tr>
 <tr><td>自动化</td><td>按顺序自动使用收藏（关）、撤销其他应用对麦克风的静音（关）。</td></tr>
-<tr><td>最近的自动操作</td><td>折叠的分组；单击该行显示最近 20 次自动切换和静音保护操作及其时间和原因，下方显示日志路径。</td></tr>
+<tr><td>最近的自动操作</td><td>框中最多显示四行最新的自动切换和静音保护操作及其时间和原因；单击标题可展开全部最多 20 条记录，下方显示日志路径。</td></tr>
 <tr><td>启动与数据</td><td>随 Windows 启动（关）：在个人启动文件夹中创建自己的快捷方式；应用随后仅在通知区域启动，不显示弹出窗口。关闭时只删除该快捷方式。 自动检查更新（开）：每天最多一次在打开弹出窗口时向 GitHub 查询是否有更新的版本；只有单击后才会安装。</td></tr>
 <tr><td>设备列表与帮助</td><td>重置设备顺序、打开手册。右下角的版本号会打开版本历史。</td></tr>
 </table>
@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>拖动手柄</td><td>用于排序和打开设备菜单的 ⋮⋮ 符号。</td></tr>
 <tr><td>图钉</td><td>标题栏按钮：弹出窗口保持打开。</td></tr>
 <tr><td>电平</td><td>实测信号的实时显示，而非音量。</td></tr>
-<tr><td>构建标识</td><td>右下角的版本、构建日期和时区，例如 <code>v0.3.16.0 2026-12-13 09:10 CET</code>。</td></tr>
+<tr><td>构建标识</td><td>右下角的版本、构建日期和时区，例如 <code>v0.3.17.0 2026-12-13 15:40 CET</code>。</td></tr>
 <tr><td>版本历史</td><td>按版本列出的所有更改（单击构建标识）。</td></tr>
 <tr><td>日志</td><td>记录切换、事件和错误的文件 <code>tka-AudioSwitcher.log</code>。</td></tr>
 </table>
@@ -213,9 +213,9 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 </ul>
 </section>
 <section id="changes"><h2>本版本的更改</h2>
-<ul><li>安装：适用于 Windows x64 的安装程序——按用户安装，无需管理员权限，带开始菜单项；重新安装、更新和卸载时保留设置</li><li>安装：如果 AudioSwitcher 正在运行，安装程序会请你先退出它——绝不会被强制关闭</li><li>更新：更新后，Windows 在“已安装的应用”中显示新版本</li><li>手册：英文及其他外语图片显示英文示例设备</li></ul>
+<ul><li>下载：GitHub 发布页现在只提供两个文件——安装程序和便携版 ZIP——名称简短，下载链接位于最上方</li><li>更新：应用内更新会下载新版本的便携版 ZIP；校验和直接来自 GitHub</li><li>托盘菜单：右键单击图标可选择“检查更新”；弹出窗口打开并在版本旁显示结果</li><li>设置：“最近的自动操作”始终显示在最多四行的框中，可展开显示全部记录</li><li>手册：版本号和构建日期只显示在顶部，页脚不再重复</li></ul>
 <p>单击弹出窗口右下角的构建标识可查看完整历史。</p>
 </section>
 </main>
-<footer><p>v0.3.16.0 2026-12-13 09:10 CET · 时区 Europe/Berlin · tka-AudioSwitcher · 离线文档，无外部字体或链接</p></footer>
+<footer><p>tka-AudioSwitcher · 离线文档，无外部字体或链接 · 时区 Europe/Berlin</p></footer>
 </div></body></html>
