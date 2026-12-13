@@ -1,0 +1,4 @@
+# GitHub language statistics: the app is C#/WPF; the generated manual pages and design references are documentation.
+Source/Manual/** linguist-documentation
+Source/Design/** linguist-documentation
+*.html linguist-documentation

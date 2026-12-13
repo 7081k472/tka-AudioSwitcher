@@ -376,6 +376,19 @@ public static class Verification
                 Assert(Updates.Parse(Release("nightly", "\"digest\":null")) is null, "Non-version tag accepted");
                 Assert(Updates.Repository == "7081k472/tka-AudioSwitcher" && Updates.IsRepository(Updates.Repository), "Update repository not set");
             });
+            Test("Updates: an installer entry gets the new version only for its own install folder", () =>
+            {
+                var key = @"Software\tka-AudioSwitcher-verify-" + Guid.NewGuid().ToString("N"); var installed = Path.Combine(folder, "Installed app");
+                try
+                {
+                    using (var entry = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(key)) { entry.SetValue("InstallLocation", installed + "\\"); entry.SetValue("DisplayVersion", "0.3.15.0"); }
+                    Assert(!Updates.UpdateInstalledVersion(Path.Combine(folder, "Other copy"), "9.9.9.9", key), "Foreign folder changed the installer entry");
+                    Assert(Updates.UpdateInstalledVersion(installed, "0.3.16.0", key), "Installer entry not updated");
+                    using var check = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(key)!; Assert((string?)check.GetValue("DisplayVersion") == "0.3.16.0", "Wrong version");
+                    Assert(!Updates.UpdateInstalledVersion(installed, "1.0.0.0", key + "-missing"), "Missing entry reported as updated");
+                }
+                finally { Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(key, false); }
+            });
             Test("Updates: install replaces only program files, keeps personal files and rolls back on failure", () =>
             {
                 string root = Path.Combine(folder, "update-test " + Guid.NewGuid().ToString("N")), portable = Path.Combine(root, "Portable"), incoming = Path.Combine(root, "staged", "Portable");
@@ -1119,6 +1132,14 @@ public static class Verification
             config.Value.Variant = "quiet"; config.Value.Theme = "dark"; Theme.Apply(config.Value);
             config.Value.TextScale = 2; window.ShowSettings();
             await Capture(S(), Path.Combine(folder, "settings-200.png"));
+            // English and foreign-language captures (README, manuals) use English sample device names (user request 2026-12-13).
+            var englishNames = new Dictionary<string, string> { ["Kopfhörer · USB Audio"] = "Headphones · USB Audio", ["Lautsprecher · Monitor"] = "Speakers · Monitor", ["Mikrofon · USB Audio"] = "Microphone · USB Audio", ["Bluetooth-Headset"] = "Bluetooth headset" };
+            void RenameSamples(Func<string, string> rename)
+            {
+                for (int i = 0; i < demo.Devices.Count; i++) demo.Devices[i] = demo.Devices[i] with { Name = rename(demo.Devices[i].Name) };
+                config.Value.Favorites = config.Value.Favorites.Select(f => f with { Name = rename(f.Name) }).ToList();
+            }
+            RenameSamples(n => englishNames.GetValueOrDefault(n, n));
             config.Value.TextScale = 1; config.Value.Language = "en"; config.Value.Variant = "classic"; config.Value.Theme = "light"; Theme.Apply(config.Value); window.CloseSettings(); window.ShowDevices(); // manual image: scheme A
             await Capture(window, Path.Combine(folder, "devices-english.png"));
             window.ShowSettings(); await Capture(S(), Path.Combine(folder, "settings-english.png")); window.CloseSettings();
@@ -1132,6 +1153,7 @@ public static class Verification
                 if (language is not ("de" or "en")) await Capture(S(), Path.Combine(folder, $"settings-{language}.png"));
                 window.CloseSettings();
             }
+            var germanNames = englishNames.ToDictionary(p => p.Value, p => p.Key); RenameSamples(n => germanNames.GetValueOrDefault(n, n));
             config.Value.Language = "en"; Loc.Current = "en"; window.ShowDevices();
             Test("Languages: popup and settings have no untranslated text in any of the 7 languages", () =>
                 Assert(Loc.Missing.Count == 0, "Missing translations: " + string.Join(" | ", Loc.Missing.Take(12))));

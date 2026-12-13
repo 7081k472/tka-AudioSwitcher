@@ -14,7 +14,7 @@ namespace Tka.AudioSwitcher;
 
 public partial class App : Application
 {
-    private Mutex? mutex;
+    private Mutex? mutex, installerMarker;
     private EventWaitHandle? activation;
     private CancellationTokenSource? cancel;
     private Task? activationTask;
@@ -57,6 +57,8 @@ public partial class App : Application
         if (lifecycleFolder is not null) identity += ".test." + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(lifecycleFolder)))[..16];
         mutex = new Mutex(true, identity, out bool first);
         Trace("Mutex first=" + first);
+        // Fixed name without the user SID so the x64 installer (Inno Setup AppMutex) can ask the user to close the app; it never kills it.
+        if (first && lifecycleFolder is null) installerMarker = new Mutex(false, "Local\\tka.AudioSwitcher.Running");
         if (!first)
         {
             if (!e.Args.Contains("--autostart"))
@@ -122,7 +124,7 @@ public partial class App : Application
         popup?.Stop();
         if (tray is not null) { tray.Visible = false; tray.ContextMenuStrip?.Dispose(); tray.Dispose(); }
         icon?.Dispose(); audio?.Dispose();
-        activation?.Dispose(); mutex?.Dispose();
+        activation?.Dispose(); mutex?.Dispose(); installerMarker?.Dispose();
         base.OnExit(e);
     }
 }

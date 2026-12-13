@@ -1,6 +1,6 @@
 # tka-AudioSwitcher
 
-A portable tray app for Windows 11 x64 that switches the default speaker and microphone with one click. It also handles favorites, a priority order, custom device names, level meters and volume.
+A tray app for Windows 11 x64 that switches the default speaker and microphone with one click. It also handles favorites, a priority order, custom device names, level meters and volume.
 
 **[Download the latest Windows x64 release](https://github.com/7081k472/tka-AudioSwitcher/releases/latest)**
 
@@ -26,11 +26,16 @@ The screenshots show sample devices.
 - Two color schemes in light, dark or the Windows setting. Normal or compact spacing.
 - Seven languages: German, English, Spanish, French, Portuguese, Chinese and Japanese. The offline manual and the changelog are in each language.
 
-## Run
+## Install or run portable
 
-Extract the ZIP to a writable folder and run `Portable/tka-AudioSwitcher.exe`. Nothing is installed and no administrator rights are needed. The app bundles the .NET runtime. Your settings are saved in `tka-AudioSwitcher.json` next to the EXE.
+The release page has two downloads. Both bundle the .NET runtime and need no administrator rights.
 
-The executable is not code-signed. Windows SmartScreen may ask once before it runs. Compare the `.sha256` file of the release if in doubt.
+- **Installer** (`…-Setup-x64.exe`): installs for the current user to `%LOCALAPPDATA%\Programs\tka-AudioSwitcher` and adds a Start menu entry (optionally a desktop icon). Uninstall it in Windows Settings › Apps. If the app is running, Setup asks you to exit it first.
+- **Portable** (`…-win-x64.zip`): extract it to a writable folder and run `Portable/tka-AudioSwitcher.exe`. Nothing is installed.
+
+Your settings are saved in `tka-AudioSwitcher.json` next to the EXE. Reinstalling, updating and uninstalling keep this file.
+
+Installer and executable are not code-signed. Windows SmartScreen may ask once before they run. Compare the `.sha256` files of the release if in doubt.
 
 ## Updates
 
@@ -49,6 +54,8 @@ The app checks automatically at most once a day, when the popup opens. You can t
 ## Build from source
 
 On Windows x64, open PowerShell 7 and run `pwsh -NoProfile -File ./Build.ps1`. If the pinned .NET SDK is missing, the build downloads it and checks its SHA-512 first. The build then publishes a self-contained executable to `artifacts/Portable`.
+
+The installer is built from that Portable folder with [Inno Setup 7](https://jrsoftware.org/isinfo.php): `ISCC.exe /DAppVersion=<version> /DPortableDir=<Portable folder> Source/Installer/tka-AudioSwitcher.iss`.
 
 `--verify <folder>` runs the built-in self-test with synthetic devices. It writes `verification.json` and screenshots to that folder.
 

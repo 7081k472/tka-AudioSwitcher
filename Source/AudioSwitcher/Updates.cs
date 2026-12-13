@@ -149,6 +149,8 @@ public static class Updates
             try { using var old = Process.GetProcessById(int.Parse(args[at + 1])); if (!old.WaitForExit(TimeSpan.FromMinutes(2))) throw new TimeoutException(Loc.T("Der AudioSwitcher wurde nicht innerhalb von zwei Minuten beendet.", "The AudioSwitcher did not end within two minutes.")); }
             catch (ArgumentException) { } // already ended
             ApplyFiles(Path.Combine(staged, "Portable"), portable); Log("installed");
+            try { if (UpdateInstalledVersion(portable, JsonDocument.Parse(File.ReadAllText(Path.Combine(staged, "update.json"))).RootElement.GetProperty("version").GetString())) Log("installer entry updated"); }
+            catch (Exception fault) { Log("installer entry not updated: " + fault.Message); }
             if (Environment.GetEnvironmentVariable("TKA_AUDIOSWITCHER_UPDATE_NO_RESTART") != "1")
                 Process.Start(new ProcessStartInfo(Path.Combine(portable, "tka-AudioSwitcher.exe")) { UseShellExecute = false, WorkingDirectory = portable })?.Dispose();
             return 0;
@@ -161,6 +163,19 @@ public static class Updates
             try { Process.Start(new ProcessStartInfo(Path.Combine(portable, "tka-AudioSwitcher.exe")) { UseShellExecute = false, WorkingDirectory = portable })?.Dispose(); } catch (Exception) { }
             return 1;
         }
+    }
+
+    /// <summary>Uninstall entry of the x64 installer (Installer/tka-AudioSwitcher.iss, per user, AppId below).</summary>
+    public const string InstallerKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\tka-AudioSwitcher_is1";
+
+    /// <summary>If this folder was installed with the x64 installer, "Installed apps" shows the new version after an in-app update.</summary>
+    public static bool UpdateInstalledVersion(string portable, string? version, string key = InstallerKey)
+    {
+        if (string.IsNullOrEmpty(version)) return false;
+        using var entry = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(key, writable: true);
+        if (entry?.GetValue("InstallLocation") is not string location) return false;
+        if (!string.Equals(Path.GetFullPath(location).TrimEnd('\\'), Path.GetFullPath(portable).TrimEnd('\\'), StringComparison.OrdinalIgnoreCase)) return false;
+        entry.SetValue("DisplayVersion", version); return true;
     }
 
     private static string LanguageOf(string portable)

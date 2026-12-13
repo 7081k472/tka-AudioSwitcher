@@ -1,3 +1,11 @@
+v0.3.16.0 2026-12-13 09:10 CET
+
+- Installation: Installer für Windows x64 – pro Benutzer, ohne Administratorrechte, mit Startmenü-Eintrag; Einstellungen bleiben bei Neuinstallation, Update und Deinstallation erhalten
+- Installation: Läuft der AudioSwitcher, bittet das Setup darum, ihn zu beenden – er wird nie zwangsweise geschlossen
+- Updates: Nach einem Update zeigt Windows unter Installierte Apps die neue Version
+- Handbuch: Die englischen und fremdsprachigen Bilder zeigen englische Beispielgeräte
+
+
 v0.3.15.0 2026-12-12 17:09 CET
 
 - Updates: „Nach Updates suchen“ neben der Versionsnummer fragt GitHub nach einer neueren Version
