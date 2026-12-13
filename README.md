@@ -31,17 +31,17 @@ The screenshots show sample devices.
 The release page has two downloads. Both bundle the .NET runtime and need no administrator rights.
 
 - **Installer** (`…-Setup-x64.exe`): installs for the current user to `%LOCALAPPDATA%\Programs\tka-AudioSwitcher` and adds a Start menu entry (optionally a desktop icon). Uninstall it in Windows Settings › Apps. If the app is running, Setup asks you to exit it first.
-- **Portable** (`…-win-x64.zip`): extract it to a writable folder and run `Portable/tka-AudioSwitcher.exe`. Nothing is installed.
+- **Portable** (`…-Portable-x64.zip`): extract it to a writable folder and run `Portable/tka-AudioSwitcher.exe`. Nothing is installed.
 
 Your settings are saved in `tka-AudioSwitcher.json` next to the EXE. Reinstalling, updating and uninstalling keep this file.
 
-Installer and executable are not code-signed. Windows SmartScreen may ask once before they run. Compare the `.sha256` files of the release if in doubt.
+Installer and executable are not code-signed. Windows SmartScreen may ask once before they run. If in doubt, compare the file with the SHA-256 that GitHub shows next to each download.
 
 ## Updates
 
 **Check for updates** sits next to the version number at the bottom right of the popup. When a newer release exists, the button shows **Update to v…**. One click then:
 
-1. downloads the `-Update.zip` asset;
+1. downloads the `-Portable-x64.zip` of the new release;
 2. checks it against the SHA-256 digest that GitHub publishes;
 3. lets the app exit normally;
 4. replaces only the program files;
