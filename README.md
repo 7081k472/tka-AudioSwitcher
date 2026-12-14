@@ -59,6 +59,20 @@ The installer is built from that Portable folder with [Inno Setup 7](https://jrs
 
 `--verify <folder>` runs the built-in self-test with synthetic devices. It writes `verification.json` and screenshots to that folder.
 
+## Privacy
+
+The app works offline. Its only network connection is the update check, which asks GitHub for the latest release, at most once a day or when you click **Check for updates**. No account, telemetry, advertising or personal data is sent anywhere, and settings stay on your PC.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+Code signing for tka-AudioSwitcher has been applied for with SignPath Foundation; until it is approved, the downloads are not code-signed. Once it is, only the installer and the program files built from this repository by GitHub Actions are signed, and every release signing is approved manually.
+
+- **Committers and reviewers:** [7081k472](https://github.com/7081k472)
+- **Approvers:** [7081k472](https://github.com/7081k472) (owner)
+- **Privacy:** tka-AudioSwitcher transfers no information to other networked systems except as described under [Privacy](#privacy).
+
 ## License
 
 The app is under the MIT license, see [LICENSE](LICENSE). [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) covers the bundled .NET runtime. This is an independent implementation and contains no code or images from other audio switcher products.
