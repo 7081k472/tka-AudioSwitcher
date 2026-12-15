@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.17.0|2026-12-13 15:40 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introducción y manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
+<html lang="es"><head><meta charset="utf-8"/><meta name="app-build" content="0.3.18.0|2026-12-13 17:46 CET"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>Introducción y manual · tka-AudioSwitcher</title><style>/* tka App-Designspezifikation 1.6.21 · Handbuch: eine Systemschrift in 12/14/20, keine Versalien, keine zweite Schrift, keine externen Schriften, keine Schatten. CJK über Windows-Systemschriften. */
 :root{color-scheme:light dark;--bg-base:#F5F5F5;--bg-surface:#FFFFFF;--bg-elevated:#EBEBEB;--border:#D4D4D4;--text:#141414;--secondary:#424242;--muted:#595959;--accent:#386768;--accent-muted:#E2EEEE;--accent-text:#2D5859;--attention-muted:#F4EBDD;--attention-text:#754B19}
 @media(prefers-color-scheme:dark){:root{--bg-base:#121212;--bg-surface:#1A1A1A;--bg-elevated:#242424;--border:#333333;--text:#F0F0F0;--secondary:#B0B0B0;--muted:#A0A0A0;--accent:#82B8B8;--accent-muted:#1C3030;--accent-text:#A3D0D0;--attention-muted:#332A1D;--attention-text:#E4C28E}}
 *{box-sizing:border-box}
@@ -36,7 +36,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 @media(forced-colors:active){:root{--bg-base:Canvas;--bg-surface:Canvas;--text:CanvasText;--muted:CanvasText;--secondary:CanvasText;--accent-text:LinkText;--border:CanvasText}.note,.flow>span{border:1px solid CanvasText}}
 </style></head><body><div class="page">
 <header id="start">
-<p class="eyebrow">Introducción y manual · v0.3.17.0 2026-12-13 15:40 CET</p>
+<p class="eyebrow">Introducción y manual · v0.3.18.0 2026-12-13 17:46 CET</p>
 <h1>tka-AudioSwitcher</h1>
 <p class="lead">Cambia altavoces y micrófono con un clic desde el área de notificación de Windows, con favoritos, orden y automatización opcional; portátil y sin conexión.</p>
 <div class="cards">
@@ -55,7 +55,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 </section>
 <section id="quickstart"><h2>Empezar en 5 minutos</h2>
 <ol>
-<li>Extrae la carpeta <code>Portable</code> completa en una carpeta con permiso de escritura e inicia <code>tka-AudioSwitcher.exe</code>. El entorno de ejecución .NET va incluido; los archivos DLL suministrados forman parte de la app y se quedan junto al EXE.</li>
+<li>Extrae la carpeta <code>Portable</code> completa en una carpeta con permiso de escritura e inicia <code>tka-AudioSwitcher.exe</code>. El entorno de ejecución .NET va incluido; los archivos DLL suministrados forman parte de la app y se quedan junto al EXE. Como alternativa, ejecuta el instalador <code>tka-AudioSwitcher-v…-Setup-x64.exe</code>: instala en <code>C:\Program Files\tka-AudioSwitcher</code> y la configuración se guarda en <code>%LOCALAPPDATA%\tka-AudioSwitcher</code>.</li>
 <li>La ventana emergente se abre en el primer inicio. Después, la app está disponible desde el icono del altavoz en el área de notificación (quizá detrás de la flecha de iconos ocultos).</li>
 <li>En <strong>Altavoces</strong> y <strong>Micrófono</strong>, haz clic en el dispositivo que quieras.</li>
 <li>Marca como favoritos los dispositivos que usas a menudo con la estrella y arrástralos al orden deseado con el asa ⋮⋮.</li>
@@ -153,15 +153,15 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <section id="files"><h2>¿Dónde están mis archivos?</h2>
 <table>
 <tr><th>Archivo</th><th>Contenido</th></tr>
-<tr><td><code>tka-AudioSwitcher.json</code> junto al EXE</td><td>Configuración personal: apariencia, fijación de la ventana, vínculo de comunicaciones, favoritos, nombres propios, órdenes y posiciones de las ventanas del manual y del historial de versiones. Solo se crea al guardar un cambio.</td></tr>
+<tr><td><code>tka-AudioSwitcher.json</code> junto al EXE (portátil) o en <code>%LOCALAPPDATA%\tka-AudioSwitcher</code> (instalado)</td><td>Configuración personal: apariencia, fijación de la ventana, vínculo de comunicaciones, favoritos, nombres propios, órdenes y posiciones de las ventanas del manual y del historial de versiones. Solo se crea al guardar un cambio.</td></tr>
 <tr><td><code>tka-AudioSwitcher.default.json</code></td><td>Archivo de ejemplo suministrado; no se lee automáticamente.</td></tr>
-<tr><td><code>tka-AudioSwitcher.log</code> (y <code>.log.1</code>)</td><td>Registro: inicio, cambios manuales y automáticos con motivo, acciones de la protección de silencio, eventos de dispositivos y errores, cada uno con hora y versión, solo nombres e ID de dispositivos, sin contenido de audio. Al llegar a 1 MB el archivo pasa a <code>.log.1</code> y empieza de nuevo.</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code> (y <code>.log.1</code>), en el mismo lugar que el JSON</td><td>Registro: inicio, cambios manuales y automáticos con motivo, acciones de la protección de silencio, eventos de dispositivos y errores, cada uno con hora y versión, solo nombres e ID de dispositivos, sin contenido de audio. Al llegar a 1 MB el archivo pasa a <code>.log.1</code> y empieza de nuevo.</td></tr>
 <tr><td>Acceso directo de inicio</td><td>Solo con «Iniciar con Windows» activado: un acceso directo en el perfil de usuario de Windows (excepción deliberada a la carpeta del programa).</td></tr>
-<tr><td><code>Description und Manual</code></td><td>Este manual en siete idiomas (<code>index-es.html</code> español, <code>index.html</code> inglés, <code>index-de.html</code> …) y el historial de versiones por idioma como <code>CHANGELOG.&lt;idioma&gt;.txt</code>.</td></tr>
+<tr><td><code>Manual</code> junto al EXE</td><td>Este manual en siete idiomas (<code>index-es.html</code> español, <code>index.html</code> inglés, <code>index-de.html</code> …) con sus imágenes y el historial de versiones por idioma como <code>CHANGELOG.&lt;idioma&gt;.txt</code>; se sustituye con cada actualización.</td></tr>
 </table>
 <h3>Mover y actualizar</h3>
 <p>Mueve la carpeta Portable completa. La carpeta de referencia es siempre la del EXE, no el directorio de trabajo de un acceso directo. Tras moverla, inicia la app en el nuevo lugar; un acceso directo de inicio desactualizado se puede apuntar a la nueva ruta en la configuración con <strong>Actualizar acceso directo de inicio</strong>.</p>
-<p>Actualizaciones con un clic: si hay una versión más reciente publicada en GitHub, la ventana emergente muestra «Actualizar a v…» abajo a la derecha. Tras confirmar, se descarga el paquete de actualización y se comprueba con la suma SHA-256 publicada por GitHub. AudioSwitcher se cierra con normalidad, sustituye solo sus archivos de programa y se vuelve a iniciar. <code>tka-AudioSwitcher.json</code>, el registro y el acceso directo de inicio no cambian; los archivos sustituidos se guardan dos minutos en <code>.update-previous</code> y se restauran si algo falla.</p>
+<p>Actualizaciones con un clic: si hay una versión más reciente publicada en GitHub, la ventana emergente (abajo a la derecha) y «Buscar actualizaciones» en el menú de la bandeja muestran «Actualizar a v…». Antes de instalar, la aplicación muestra las novedades. La versión portátil descarga el ZIP portátil y la versión instalada el instalador; ambos se comprueban con la suma SHA-256 publicada por GitHub. AudioSwitcher se cierra con normalidad, sustituye solo sus archivos de programa y el manual (la versión instalada mediante el instalador; Windows pide derechos de administrador) y se vuelve a iniciar, directamente desde cualquier versión anterior a la más reciente. <code>tka-AudioSwitcher.json</code>, el registro y el acceso directo de inicio no cambian; en la versión portátil, los archivos de programa sustituidos o ya innecesarios se guardan dos minutos en <code>.update-previous</code> y se restauran si algo falla.</p>
 <p>Para actualizar, sal completamente de la app, haz una copia del JSON personal y extrae el archivo principal en la misma carpeta superior; los archivos de programa existentes pueden reemplazarse. El JSON personal se conserva, porque el ZIP solo contiene el archivo de ejemplo. También puedes extraer en una carpeta nueva y copiar el JSON personal guardado en su carpeta Portable. Las versiones nuevas leen archivos de configuración antiguos y añaden los campos nuevos al guardar.</p>
 </section>
 <section id="faq"><h2>Preguntas frecuentes</h2>
@@ -181,10 +181,10 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <li>Teclado: <kbd>Tab</kbd>/<kbd>Mayús+Tab</kbd> pasan de un control a otro, <kbd>Intro</kbd> o <kbd>Espacio</kbd> activan botones, las flechas y <kbd>Re Pág/Av Pág</kbd> cambian el volumen, <kbd>F5</kbd> vuelve a leer los dispositivos, <kbd>F1</kbd> abre el manual, <kbd>Escape</kbd> cierra.</li>
 <li>El manual y el historial de versiones se abren primero junto a la ventana emergente y luego recuerdan posición y tamaño; tras cambiar de monitor, las posiciones se limitan a zonas de trabajo accesibles. La rueda del ratón sigue el ajuste de Windows de líneas por paso.</li>
 <li>Este manual y sus imágenes también están integrados en el EXE. La versión externa solo se usa si el identificador de compilación coincide.</li>
-<li>Publicaciones: exactamente dos ZIP: el archivo principal con Portable, Source y Description und Manual, y un <code>-Development-History.zip</code> aparte con el historial visible de desarrollo (sin contexto interno).</li>
+<li>Publicaciones: localmente un ZIP de versión con Portable (incluido el manual) y Source, un ZIP Build-Tools para recompilar sin conexión y un <code>-Development-History.zip</code> aparte; en GitHub solo el instalador (<code>-Setup-x64.exe</code>, en <code>C:\Program Files</code>) y el ZIP portátil (<code>-Portable-x64.zip</code>).</li>
 <li>Licencias: código fuente de la app MIT (<code>Source/LICENSE.txt</code>); entorno de ejecución Microsoft .NET MIT con avisos de terceros (<code>Portable/Licenses</code>). No se incluyen ensamblados ni imágenes de producto de SMT.</li>
 </ul>
-<img width="554" height="571" src="images/changelog.png" alt="Historial de versiones con encabezados de versión y viñetas"/>
+<img width="586" height="603" src="images/changelog.png" alt="Historial de versiones con encabezados de versión y viñetas"/>
 </section>
 <section id="terms"><h2>Términos</h2>
 <table>
@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 <tr><td>Asa</td><td>El símbolo ⋮⋮ para reordenar y para el menú del dispositivo.</td></tr>
 <tr><td>Chincheta</td><td>Botón del encabezado: la ventana emergente se queda abierta.</td></tr>
 <tr><td>Nivel</td><td>Indicación en directo de la señal medida, no del volumen.</td></tr>
-<tr><td>Identificador de compilación</td><td>Versión, fecha de compilación y zona horaria abajo a la derecha, p. ej. <code>v0.3.17.0 2026-12-13 15:40 CET</code>.</td></tr>
+<tr><td>Identificador de compilación</td><td>Versión, fecha de compilación y zona horaria abajo a la derecha, p. ej. <code>v0.3.18.0 2026-12-13 17:46 CET</code>.</td></tr>
 <tr><td>Historial de versiones</td><td>Lista de todos los cambios por versión (clic en el identificador de compilación).</td></tr>
 <tr><td>Registro</td><td>Archivo <code>tka-AudioSwitcher.log</code> con cambios, eventos y errores.</td></tr>
 </table>
@@ -213,7 +213,7 @@ footer{color:var(--muted);font-size:12px;margin-top:28px;padding-top:10px;border
 </ul>
 </section>
 <section id="changes"><h2>Cambios en esta versión</h2>
-<ul><li>Descarga: la publicaci&#243;n en GitHub ofrece solo dos archivos – instalador y ZIP port&#225;til – con nombres cortos y enlaces de descarga arriba del todo</li><li>Actualizaciones: la actualizaci&#243;n desde la aplicaci&#243;n descarga el ZIP port&#225;til de la nueva versi&#243;n; la suma de comprobaci&#243;n viene directamente de GitHub</li><li>Men&#250; de la bandeja: el clic derecho en el icono ofrece &#171;Buscar actualizaciones&#187;; la ventana emergente se abre y muestra el resultado junto a la versi&#243;n</li><li>Configuraci&#243;n: &#171;&#218;ltimas acciones autom&#225;ticas&#187; se muestra siempre en un recuadro de como m&#225;ximo cuatro l&#237;neas y se despliega a todas las entradas</li><li>Manual: versi&#243;n y fecha de compilaci&#243;n solo arriba, ya no repetidas en el pie de p&#225;gina</li></ul>
+<ul><li>Instalador: ahora instala para todos los usuarios en C:\Program Files\tka-AudioSwitcher (Windows pide una vez derechos de administrador) y ofrece los siete idiomas; la configuraci&#243;n y el registro se guardan en %LOCALAPPDATA%\tka-AudioSwitcher</li><li>Instalador: se sustituye una instalaci&#243;n anterior en %LOCALAPPDATA%\Programs y se conserva su configuraci&#243;n</li><li>Actualizaciones: la versi&#243;n instalada se actualiza con el instalador y la port&#225;til con el ZIP port&#225;til; antes de instalar, la aplicaci&#243;n muestra las novedades</li><li>Actualizaciones: los archivos de programa que ya no se necesitan se eliminan al actualizar; los archivos personales no cambian</li><li>Manual: ahora es la carpeta Manual junto al EXE (Portable\Manual) y se sustituye con cada actualizaci&#243;n</li><li>Descarga: los nombres de archivo en GitHub llevan una &#171;v&#187; delante de la versi&#243;n, p. ej. tka-AudioSwitcher-v0.3.18.0-Setup-x64.exe</li><li>Manual: m&#225;s im&#225;genes en ingl&#233;s para el manual y la p&#225;gina de GitHub (tema oscuro, vista compacta, historial de versiones, manual)</li></ul>
 <p>Haz clic en el identificador de compilación abajo a la derecha de la ventana emergente para ver el historial completo.</p>
 </section>
 </main>

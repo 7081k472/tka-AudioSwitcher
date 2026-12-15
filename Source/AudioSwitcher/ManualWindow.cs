@@ -30,7 +30,7 @@ public sealed class ManualWindow : Window
         Width = Math.Min(960, SystemParameters.WorkArea.Width * .95); Height = SystemParameters.WorkArea.Height * .9; MinWidth = 420; MinHeight = 320;
         Theme.Prepare(this);
         var name = Loc.ManualFile(language);
-        var root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "Description und Manual"));
+        var root = AppPaths.ManualRoot; // Portable\Manual (tka Build & Release Spec 4)
         XDocument html;
         try
         {

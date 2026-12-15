@@ -1,3 +1,14 @@
+v0.3.18.0 2026-12-13 17:46 CET
+
+- Instalador: ahora instala para todos los usuarios en C:\Program Files\tka-AudioSwitcher (Windows pide una vez derechos de administrador) y ofrece los siete idiomas; la configuración y el registro se guardan en %LOCALAPPDATA%\tka-AudioSwitcher
+- Instalador: se sustituye una instalación anterior en %LOCALAPPDATA%\Programs y se conserva su configuración
+- Actualizaciones: la versión instalada se actualiza con el instalador y la portátil con el ZIP portátil; antes de instalar, la aplicación muestra las novedades
+- Actualizaciones: los archivos de programa que ya no se necesitan se eliminan al actualizar; los archivos personales no cambian
+- Manual: ahora es la carpeta Manual junto al EXE (Portable\Manual) y se sustituye con cada actualización
+- Descarga: los nombres de archivo en GitHub llevan una «v» delante de la versión, p. ej. tka-AudioSwitcher-v0.3.18.0-Setup-x64.exe
+- Manual: más imágenes en inglés para el manual y la página de GitHub (tema oscuro, vista compacta, historial de versiones, manual)
+
+
 v0.3.17.0 2026-12-13 15:40 CET
 
 - Descarga: la publicación en GitHub ofrece solo dos archivos – instalador y ZIP portátil – con nombres cortos y enlaces de descarga arriba del todo

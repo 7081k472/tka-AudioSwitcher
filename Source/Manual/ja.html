@@ -20,7 +20,7 @@
 </section>
 <section id="quickstart"><h2>5 分で開始</h2>
 <ol>
-<li><code>Portable</code> フォルダーを書き込み可能なフォルダーにまるごと展開し、<code>tka-AudioSwitcher.exe</code> を起動します。.NET ランタイムは同梱済みです。付属の DLL ファイルはアプリの一部なので EXE と同じ場所に置いたままにします。</li>
+<li><code>Portable</code> フォルダーを書き込み可能なフォルダーにまるごと展開し、<code>tka-AudioSwitcher.exe</code> を起動します。.NET ランタイムは同梱済みです。付属の DLL ファイルはアプリの一部なので EXE と同じ場所に置いたままにします。 インストーラー <code>tka-AudioSwitcher-v…-Setup-x64.exe</code> を実行することもできます。<code>C:\Program Files\tka-AudioSwitcher</code> にインストールされ、設定は <code>%LOCALAPPDATA%\tka-AudioSwitcher</code> に保存されます。</li>
 <li>初回起動時にポップアップが開きます。以降は通知領域のスピーカーアイコンから使えます（隠れているアイコンの矢印の中にある場合もあります）。</li>
 <li><strong>スピーカー</strong>と<strong>マイク</strong>で、使いたいデバイスをクリックします。</li>
 <li>よく使うデバイスを星でお気に入りにし、ハンドル ⋮⋮ で好きな順序にドラッグします。</li>
@@ -118,15 +118,15 @@
 <section id="files"><h2>ファイルの場所</h2>
 <table>
 <tr><th>ファイル</th><th>内容</th></tr>
-<tr><td>EXE と同じ場所の <code>tka-AudioSwitcher.json</code></td><td>個人設定: 外観、ウィンドウの固定、通信の連動、お気に入り、独自の名前、順序、マニュアルとバージョン履歴のウィンドウ位置。変更を保存したときにだけ作成されます。</td></tr>
+<tr><td>EXE と同じ場所（ポータブル版）または <code>%LOCALAPPDATA%\tka-AudioSwitcher</code>（インストール版）の <code>tka-AudioSwitcher.json</code></td><td>個人設定: 外観、ウィンドウの固定、通信の連動、お気に入り、独自の名前、順序、マニュアルとバージョン履歴のウィンドウ位置。変更を保存したときにだけ作成されます。</td></tr>
 <tr><td><code>tka-AudioSwitcher.default.json</code></td><td>付属のサンプルファイル。自動では読み込まれません。</td></tr>
-<tr><td><code>tka-AudioSwitcher.log</code>（および <code>.log.1</code>）</td><td>ログ: 起動、手動および自動の切り替えと理由、ミュート保護の操作、デバイスのイベントとエラー。いずれも時刻とバージョン付きで、デバイス名と ID のみを含み、音声の内容は含みません。1 MB に達すると <code>.log.1</code> になり、新しく始まります。</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code>（および <code>.log.1</code>）、JSON と同じ場所</td><td>ログ: 起動、手動および自動の切り替えと理由、ミュート保護の操作、デバイスのイベントとエラー。いずれも時刻とバージョン付きで、デバイス名と ID のみを含み、音声の内容は含みません。1 MB に達すると <code>.log.1</code> になり、新しく始まります。</td></tr>
 <tr><td>スタートアップのショートカット</td><td>「Windows と一緒に起動」がオンの場合のみ: Windows のユーザープロファイル内のショートカット（プログラムフォルダー外の意図的な例外）。</td></tr>
-<tr><td><code>Description und Manual</code></td><td>このマニュアルの 7 言語版（<code>index-ja.html</code> 日本語、<code>index.html</code> 英語、<code>index-de.html</code> …）と、言語ごとのバージョン履歴 <code>CHANGELOG.&lt;言語&gt;.txt</code>。</td></tr>
+<tr><td>EXE と同じ場所の <code>Manual</code></td><td>このマニュアルの 7 言語版（<code>index-ja.html</code> 日本語、<code>index.html</code> 英語、<code>index-de.html</code> …）と画像、言語ごとのバージョン履歴 <code>CHANGELOG.&lt;言語&gt;.txt</code>。更新のたびに置き換えられます。</td></tr>
 </table>
 <h3>移動と更新</h3>
 <p>Portable フォルダーをまるごと移動してください。基準フォルダーは常に EXE のあるフォルダーで、ショートカットの作業フォルダーではありません。移動後は新しい場所でアプリを起動します。古くなったスタートアップのショートカットは、設定の<strong>スタートアップのショートカットを更新</strong>で新しいパスに向け直せます。</p>
-<p>ワンクリック更新: GitHub に新しいバージョンが公開されていると、ポップアップの右下に「v… に更新」と表示されます。確認すると更新パッケージをダウンロードし、GitHub が公開している SHA-256 チェックサムで確認します。AudioSwitcher は通常どおり終了し、プログラムファイルだけを置き換えて再起動します。<code>tka-AudioSwitcher.json</code>、ログ、スタートアップのショートカットは変更されません。置き換えたファイルは 2 分間 <code>.update-previous</code> に保持され、失敗した場合は元に戻されます。</p>
+<p>ワンクリック更新: GitHub に新しいバージョンが公開されていると、ポップアップの右下とトレイメニューの「更新を確認」に「v… に更新」と表示されます。インストールの前に新機能が表示されます。ポータブル版はポータブル ZIP を、インストール版はインストーラーをダウンロードし、どちらも GitHub が公開している SHA-256 チェックサムで確認します。AudioSwitcher は通常どおり終了し、プログラムファイルとマニュアルだけを置き換えて（インストール版はセットアップ経由で、Windows が管理者権限を求めます）再起動します。どの旧バージョンからでも最新版へ直接更新されます。<code>tka-AudioSwitcher.json</code>、ログ、スタートアップのショートカットは変更されません。ポータブル版では、置き換えたファイルや不要になったプログラムファイルが 2 分間 <code>.update-previous</code> に保持され、失敗した場合は元に戻されます。</p>
 <p>更新するには、アプリを完全に終了し、個人用 JSON をバックアップしてから、メインのアーカイブを同じ親フォルダーに展開します。既存のプログラムファイルは置き換えてかまいません。ZIP にはサンプルファイルしか含まれないため、個人用 JSON は保持されます。新しいフォルダーに展開し、バックアップした個人用 JSON をその Portable フォルダーにコピーする方法もあります。新しいバージョンは古い設定ファイルを読み込み、保存時に新しい項目を追加します。</p>
 </section>
 <section id="faq"><h2>よくある質問</h2>
@@ -146,7 +146,7 @@
 <li>キーボード: <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> でコントロール間を移動、<kbd>Enter</kbd> または <kbd>Space</kbd> でボタンを実行、矢印キーと <kbd>Page Up/Down</kbd> で音量を変更、<kbd>F5</kbd> でデバイスを再読み込み、<kbd>F1</kbd> でマニュアル、<kbd>Escape</kbd> で閉じます。</li>
 <li>マニュアルとバージョン履歴は最初はポップアップの横に開き、その後は位置とサイズを記憶します。モニターの変更後は、到達可能な作業領域内に位置を制限します。マウスホイールは Windows の 1 ノッチあたりの行数設定に従います。</li>
 <li>このマニュアルと画像は EXE にも埋め込まれています。外部版はビルド識別が一致する場合にのみ使われます。</li>
-<li>リリース: ZIP はちょうど 2 つです。Portable、Source、Description und Manual を含むメインアーカイブと、表示可能な開発履歴（内部コンテキストなし）を含む別の <code>-Development-History.zip</code> です。</li>
+<li>リリース: ローカルには Portable（マニュアルを含む）と Source の入ったリリース ZIP、オフライン再ビルド用の Build-Tools ZIP、別の <code>-Development-History.zip</code>。GitHub にはインストーラー（<code>-Setup-x64.exe</code>、<code>C:\Program Files</code> へ）とポータブル ZIP（<code>-Portable-x64.zip</code>）だけを公開します。</li>
 <li>ライセンス: アプリのソースコードは MIT（<code>Source/LICENSE.txt</code>）。Microsoft .NET ランタイムは MIT で、サードパーティの通知付き（<code>Portable/Licenses</code>）。SMT のアセンブリや製品画像は含まれていません。</li>
 </ul>
 <img src="images/changelog.png" alt="バージョン見出しと箇条書きのあるバージョン履歴"/>

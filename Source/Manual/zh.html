@@ -20,7 +20,7 @@
 </section>
 <section id="quickstart"><h2>5 分钟上手</h2>
 <ol>
-<li>将 <code>Portable</code> 文件夹完整解压到可写入的文件夹，然后启动 <code>tka-AudioSwitcher.exe</code>。已包含 .NET 运行时；随附的 DLL 文件属于应用本身，应与 EXE 放在一起。</li>
+<li>将 <code>Portable</code> 文件夹完整解压到可写入的文件夹，然后启动 <code>tka-AudioSwitcher.exe</code>。已包含 .NET 运行时；随附的 DLL 文件属于应用本身，应与 EXE 放在一起。 也可以运行安装程序 <code>tka-AudioSwitcher-v…-Setup-x64.exe</code>：它会安装到 <code>C:\Program Files\tka-AudioSwitcher</code>，设置随后保存在 <code>%LOCALAPPDATA%\tka-AudioSwitcher</code> 中。</li>
 <li>首次启动时会打开弹出窗口。之后可通过通知区域中的扬声器图标使用本应用（可能位于隐藏图标的箭头后面）。</li>
 <li>在<strong>扬声器</strong>和<strong>麦克风</strong>下单击所需设备。</li>
 <li>用星标将常用设备设为收藏，并用拖动手柄 ⋮⋮ 拖到所需顺序。</li>
@@ -118,15 +118,15 @@
 <section id="files"><h2>我的文件在哪里？</h2>
 <table>
 <tr><th>文件</th><th>内容</th></tr>
-<tr><td>EXE 旁的 <code>tka-AudioSwitcher.json</code></td><td>个人设置：外观、窗口固定、通信关联、收藏、自定义名称、顺序以及手册和版本历史窗口的位置。只有在保存更改时才会创建。</td></tr>
+<tr><td>EXE 旁（便携版）或 <code>%LOCALAPPDATA%\tka-AudioSwitcher</code> 中（安装版）的 <code>tka-AudioSwitcher.json</code></td><td>个人设置：外观、窗口固定、通信关联、收藏、自定义名称、顺序以及手册和版本历史窗口的位置。只有在保存更改时才会创建。</td></tr>
 <tr><td><code>tka-AudioSwitcher.default.json</code></td><td>随附的示例文件；不会被自动读取。</td></tr>
-<tr><td><code>tka-AudioSwitcher.log</code>（以及 <code>.log.1</code>）</td><td>日志：启动、手动和自动切换及原因、静音保护操作、设备事件和错误——均带时间和版本，只含设备名称和 ID，不含音频内容。文件达到 1 MB 时改名为 <code>.log.1</code> 并重新开始。</td></tr>
+<tr><td><code>tka-AudioSwitcher.log</code>（以及 <code>.log.1</code>），与 JSON 位于同一位置</td><td>日志：启动、手动和自动切换及原因、静音保护操作、设备事件和错误——均带时间和版本，只含设备名称和 ID，不含音频内容。文件达到 1 MB 时改名为 <code>.log.1</code> 并重新开始。</td></tr>
 <tr><td>启动快捷方式</td><td>仅在开启“随 Windows 启动”时存在：位于 Windows 用户配置文件中的快捷方式（程序文件夹之外的有意例外）。</td></tr>
-<tr><td><code>Description und Manual</code></td><td>本手册的七种语言版本（<code>index-zh.html</code> 中文、<code>index.html</code> 英语、<code>index-de.html</code> …）以及各语言的版本历史 <code>CHANGELOG.&lt;语言&gt;.txt</code>。</td></tr>
+<tr><td>EXE 旁的 <code>Manual</code></td><td>本手册的七种语言版本（<code>index-zh.html</code> 中文、<code>index.html</code> 英语、<code>index-de.html</code> …）及其图片，以及各语言的版本历史 <code>CHANGELOG.&lt;语言&gt;.txt</code>；每次更新时一并替换。</td></tr>
 </table>
 <h3>移动和更新</h3>
 <p>请移动整个 Portable 文件夹。参考文件夹始终是 EXE 所在的文件夹，而不是快捷方式的工作目录。移动后在新位置启动应用；过时的启动快捷方式可在设置中通过<strong>更新启动快捷方式</strong>指向新路径。</p>
-<p>一键更新：如果 GitHub 上发布了更新的版本，弹出窗口右下角会显示“更新到 v…”。确认后，将下载更新包并用 GitHub 公布的 SHA-256 校验和进行检查。AudioSwitcher 正常退出，只替换其程序文件，然后重新启动。<code>tka-AudioSwitcher.json</code>、日志和启动快捷方式保持不变；被替换的文件会在 <code>.update-previous</code> 中保留两分钟，出错时会恢复。</p>
+<p>一键更新：如果 GitHub 上发布了更新的版本，弹出窗口右下角和托盘菜单中的“检查更新”会显示“更新到 v…”。安装前，应用会显示新增内容。便携版下载便携版 ZIP，安装版下载安装程序；两者都会用 GitHub 公布的 SHA-256 校验和进行检查。AudioSwitcher 正常退出，只替换程序文件和手册（安装版通过安装程序进行，Windows 会请求管理员权限），然后重新启动——可从任何旧版本直接更新到最新版本。<code>tka-AudioSwitcher.json</code>、日志和启动快捷方式保持不变；便携版中被替换或不再需要的程序文件会在 <code>.update-previous</code> 中保留两分钟，出错时会恢复。</p>
 <p>更新时，请完全退出应用，备份个人 JSON，然后将主压缩包解压到同一个上级文件夹；现有的程序文件可以被替换。个人 JSON 会保留，因为 ZIP 只包含示例文件。也可以解压到新文件夹，再把备份的个人 JSON 复制到其 Portable 文件夹中。新版本可读取旧的设置文件，并在保存时添加新字段。</p>
 </section>
 <section id="faq"><h2>常见问题</h2>
@@ -146,7 +146,7 @@
 <li>键盘：<kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> 在控件间移动，<kbd>Enter</kbd> 或<kbd>空格</kbd>激活按钮，方向键和 <kbd>Page Up/Down</kbd> 调节音量，<kbd>F5</kbd> 重新读取设备，<kbd>F1</kbd> 打开手册，<kbd>Escape</kbd> 关闭。</li>
 <li>手册和版本历史首次在弹出窗口旁打开，之后会记住位置和大小；更换显示器后，位置会限制在可到达的工作区内。鼠标滚轮遵循 Windows 每格滚动行数的设置。</li>
 <li>本手册及其图片也嵌入在 EXE 中。只有构建标识一致时才会使用外部版本。</li>
-<li>发布：恰好两个 ZIP——包含 Portable、Source 和 Description und Manual 的主压缩包，以及单独的 <code>-Development-History.zip</code>，其中是可见的开发历史（不含内部上下文）。</li>
+<li>发布：本地为包含 Portable（含手册）和 Source 的发布 ZIP、用于离线重新构建的 Build-Tools ZIP，以及单独的 <code>-Development-History.zip</code>；GitHub 上只有安装程序（<code>-Setup-x64.exe</code>，安装到 <code>C:\Program Files</code>）和便携版 ZIP（<code>-Portable-x64.zip</code>）。</li>
 <li>许可证：应用源代码采用 MIT（<code>Source/LICENSE.txt</code>）；Microsoft .NET 运行时采用 MIT，并附第三方声明（<code>Portable/Licenses</code>）。不包含 SMT 程序集或 SMT 产品图片。</li>
 </ul>
 <img src="images/changelog.png" alt="带版本标题和项目符号的版本历史"/>

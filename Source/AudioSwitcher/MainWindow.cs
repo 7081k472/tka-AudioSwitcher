@@ -618,7 +618,7 @@ public sealed partial class MainWindow : Window
         void ShowRecentState()
         {
             AutomationProperties.SetItemStatus(recentToggle, recentExpanded ? T("Ausgeklappt", "Expanded") : T("Eingeklappt", "Collapsed"));
-            recentToggle.ToolTip = recentExpanded ? F("{0} · einklappen", "{0} · collapse", recentTitle) : F("{0} · alle anzeigen\n{1} Einträge aus dem Protokoll neben der EXE.", "{0} · show all\n{1} entries from the log beside the EXE.", recentTitle, entries.Count);
+            recentToggle.ToolTip = recentExpanded ? F("{0} · einklappen", "{0} · collapse", recentTitle) : F("{0} · alle anzeigen\n{1} Einträge aus dem Protokoll.", "{0} · show all\n{1} entries from the log.", recentTitle, entries.Count);
             for (int i = 0; i < recentLines.Count; i++)
             {
                 recentLines[i].Visibility = recentExpanded || i < RecentVisibleLines ? Visibility.Visible : Visibility.Collapsed;
@@ -643,7 +643,10 @@ public sealed partial class MainWindow : Window
         panel.Children.Add(recentBox);
         Heading(T("Start und Daten", "Startup and data"));
         StartupOptions(panel, Switch, Explain);
-        Explain(T("Einstellungen werden neben der EXE gespeichert. Keine Installation, kein Autostart ohne eigene Einrichtung.", "Settings are stored beside the EXE. No installation; startup is enabled only if you set it up yourself."));
+        if (AppPaths.Installed && !VerificationMode)
+            Explain(F("Installierte Version: Einstellungen und Protokoll liegen in {0}. Kein Autostart ohne eigene Einrichtung.", "Installed version: settings and log are stored in {0}. Startup is enabled only if you set it up yourself.", AppPaths.DataRoot));
+        else
+            Explain(T("Einstellungen werden neben der EXE gespeichert. Keine Installation, kein Autostart ohne eigene Einrichtung.", "Settings are stored beside the EXE. No installation; startup is enabled only if you set it up yourself."));
         Switch(T("Automatisch nach Updates suchen", "Check for updates automatically"), Config.CheckUpdates, on => { Config.CheckUpdates = on; Save(); });
         Explain(T("Fragt höchstens einmal am Tag beim Öffnen GitHub nach einer neueren Version; es werden keine persönlichen Daten gesendet. Installiert wird nur auf Klick neben der Versionsnummer; Einstellungen bleiben erhalten (Standard: an).",
                   "Asks GitHub for a newer version at most once a day when the popup opens; no personal data is sent. An update is installed only when you click it beside the version number; settings are kept (default: on)."));
@@ -750,8 +753,14 @@ public sealed partial class MainWindow : Window
     }
     private async Task InstallUpdate(UpdateInfo info)
     {
-        var answer = MessageBox.Show(this, F("tka-AudioSwitcher v{0} von GitHub laden und installieren?\n\nDie Datei wird mit ihrer SHA-256-Prüfsumme geprüft. Danach beendet sich der AudioSwitcher, die Programmdateien werden ersetzt und er startet neu. Einstellungen, Favoriten, Namen und Protokoll bleiben erhalten.",
-            "Download and install tka-AudioSwitcher v{0} from GitHub?\n\nThe file is checked against its SHA-256 checksum. Then the AudioSwitcher exits, its program files are replaced and it starts again. Settings, favorites, names and log are kept.", info.Version),
+        // Before installing, show what is new (spec 5.5): the changelog block of the release (English, from the GitHub release text).
+        string changes = info.Changes.Count == 0 ? "" : "\n\n" + T("Neu in dieser Version:", "What's new:") + "\n" + string.Join("\n", info.Changes.Take(12).Select(c => "• " + c)) + (info.Changes.Count > 12 ? "\n• …" : "");
+        string how = info.IsSetup
+            ? T("Die Datei wird mit ihrer SHA-256-Prüfsumme geprüft. Danach beendet sich der AudioSwitcher, Setup aktualisiert die Installation (Windows fragt nach Administratorrechten) und er startet neu. Einstellungen, Favoriten, Namen und Protokoll bleiben erhalten.",
+                "The file is checked against its SHA-256 checksum. Then the AudioSwitcher exits, Setup updates the installation (Windows asks for administrator rights) and it starts again. Settings, favorites, names and log are kept.")
+            : T("Die Datei wird mit ihrer SHA-256-Prüfsumme geprüft. Danach beendet sich der AudioSwitcher, die Programmdateien werden ersetzt und er startet neu. Einstellungen, Favoriten, Namen und Protokoll bleiben erhalten.",
+                "The file is checked against its SHA-256 checksum. Then the AudioSwitcher exits, its program files are replaced and it starts again. Settings, favorites, names and log are kept.");
+        var answer = MessageBox.Show(this, F("tka-AudioSwitcher v{0} von GitHub laden und installieren?", "Download and install tka-AudioSwitcher v{0} from GitHub?", info.Version) + "\n\n" + how + changes,
             T("Update installieren", "Install update"), MessageBoxButton.OKCancel, MessageBoxImage.Question);
         if (answer != MessageBoxResult.OK) return;
         updateState = "downloading"; updateDetail = T("Lade Update …", "Downloading update …"); ShowUpdateState();

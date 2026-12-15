@@ -1,11 +1,12 @@
-/artifacts/
-/Source/Tools/
+/Source/.tools/
+/Source/.release-stage/
+/Source/out/
 **/bin/
 **/obj/
 *.user
 *.log
 *.log.1
 *.zip
-*.zip.sha256
 tka-AudioSwitcher.json
+tka-AudioSwitcher.installed
 .update-previous/

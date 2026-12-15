@@ -4,6 +4,6 @@
   "Target": "win-x64",
   "SdkMetadataUrl": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/10.0/releases.json",
   "NuGetSource": "https://api.nuget.org/v3/index.json",
-  "RestorePolicy": "Use installed exact SDK or obtain the exact SDK from official release metadata and verify its SHA-512 before extracting locally. No system installation. NuGet runtime packages restored to Source/Tools/nuget-packages.",
+  "RestorePolicy": "Use installed exact SDK or obtain the exact SDK from official release metadata and verify its SHA-512 before extracting locally. No system installation. NuGet runtime packages restored to Source/.tools/nuget-packages.",
   "ThirdPartyAppPackages": []
 }

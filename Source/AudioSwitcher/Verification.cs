@@ -363,72 +363,71 @@ public static class Verification
             Test("Readback mismatch is detected", () => { using var fake = new FakeAudio { IgnoreRole = Role.Multimedia }; try { DeviceSwitch.Apply(fake, fake.Devices[1], true); throw new Exception("Expected failure"); } catch (SwitchFailure e) { Assert(e.Restored, "Unconfirmed switch was not restored"); } });
             Test("Rollback failure remains explicit", () => { using var fake = new FakeAudio { FailRole = Role.Multimedia, FailRestore = true }; try { DeviceSwitch.Apply(fake, fake.Devices[1], true); throw new Exception("Expected failure"); } catch (SwitchFailure e) { Assert(!e.Restored, "Rollback falsely reported success"); } });
             Test("Disconnected endpoint rejected without writes", () => { using var fake = new FakeAudio(); try { DeviceSwitch.Apply(fake, new("missing", "Missing", Flow.Output), true); throw new Exception("Expected failure"); } catch (InvalidOperationException) { Assert(fake.Writes == 0, "Wrote to missing endpoint"); } });
-            Test("Updates: version compare and GitHub release parsing (asset, SHA-256 digest, checksum file)", () =>
+            Test("Updates: version compare and GitHub release parsing (v-named Portable/Setup, SHA-256 digest, changes)", () =>
             {
                 Assert(Updates.Newer("v0.3.16.0", "0.3.15.0") && !Updates.Newer("v0.3.15.0", "0.3.15.0") && !Updates.Newer("v0.3.9.0", "0.3.15.0") && !Updates.Newer("latest", "0.1.0.0"), "Version comparison wrong");
-                string Release(string tag, string digest) => "{\"tag_name\":\"" + tag + "\",\"html_url\":\"https://github.com/x/y/releases/tag/" + tag + "\",\"assets\":[" +
-                    "{\"name\":\"tka-AudioSwitcher-" + tag + "-20261212-1200-CET-win-x64.zip\",\"browser_download_url\":\"https://example.invalid/app.zip\",\"size\":10,\"digest\":\"sha256:" + new string('b', 64) + "\"}," +
-                    "{\"name\":\"tka-AudioSwitcher-" + tag + "-20261212-1200-CET-Update.zip\",\"browser_download_url\":\"https://example.invalid/update.zip\",\"size\":5," + digest + "}," +
-                    "{\"name\":\"tka-AudioSwitcher-" + tag + "-20261212-1200-CET-Update.zip.sha256\",\"browser_download_url\":\"https://example.invalid/update.zip.sha256\",\"size\":90}]}";
-                var info = Updates.Parse(Release("v0.4.0.0", "\"digest\":\"sha256:" + new string('A', 64) + "\"")) ?? throw new Exception("Release not parsed");
-                Assert(info.Version == "0.4.0.0" && info.AssetUrl.EndsWith("update.zip", StringComparison.Ordinal) && info.Sha256 == new string('a', 64) && info.ShaUrl!.EndsWith(".sha256", StringComparison.Ordinal), "Update asset or digest wrong");
+                string Release(string tag, string digest, bool vNames = true) { string v = tag.TrimStart('v'); string n = vNames ? "v" + v : v; return "{\"tag_name\":\"" + tag + "\",\"html_url\":\"https://github.com/x/y/releases/tag/" + tag + "\"," +
+                    "\"body\":\"## Download\\n\\n- not a change\\n\\n## Changes\\n\\n- Tray menu: check for updates\\n- Manual: version only at the top\\n\",\"assets\":[" +
+                    "{\"name\":\"tka-AudioSwitcher-" + n + "-Setup-x64.exe\",\"browser_download_url\":\"https://example.invalid/setup.exe\",\"size\":20,\"digest\":\"sha256:" + new string('C', 64) + "\"}," +
+                    "{\"name\":\"tka-AudioSwitcher-" + n + "-Portable-x64.zip\",\"browser_download_url\":\"https://example.invalid/portable.zip\",\"size\":10," + digest + "}]}"; }
+                var portable = Updates.Parse(Release("v0.4.0.0", "\"digest\":\"sha256:" + new string('A', 64) + "\"")) ?? throw new Exception("Release not parsed");
+                Assert(portable.Version == "0.4.0.0" && !portable.IsSetup && portable.AssetName == Updates.PortableAsset("0.4.0.0") && portable.AssetUrl.EndsWith("portable.zip", StringComparison.Ordinal) && portable.Sha256 == new string('a', 64), "Portable asset or digest wrong");
+                Assert(portable.Changes.Count == 2 && portable.Changes[0] == "Tray menu: check for updates", "Changes of the release not read");
+                var setup = Updates.Parse(Release("v0.4.0.0", "\"digest\":null"), installed: true) ?? throw new Exception("Setup not parsed");
+                Assert(setup.IsSetup && setup.AssetName == "tka-AudioSwitcher-v0.4.0.0-Setup-x64.exe" && setup.Sha256 == new string('c', 64), "Installed copy does not update from the Setup");
                 Assert(Updates.Parse(Release("v0.4.0.0", "\"digest\":null"))!.Sha256 is null, "Missing digest not detected");
                 Assert(Updates.Parse(Release("nightly", "\"digest\":null")) is null, "Non-version tag accepted");
-                // Since 0.3.17 the Portable download is the update; it wins over a legacy -Update.zip in the same release.
-                string Current(bool legacy) => "{\"tag_name\":\"v0.5.0.0\",\"assets\":[" +
-                    "{\"name\":\"tka-AudioSwitcher-0.5.0.0-Setup-x64.exe\",\"browser_download_url\":\"https://example.invalid/setup.exe\",\"size\":20,\"digest\":\"sha256:" + new string('c', 64) + "\"}," +
-                    (legacy ? "{\"name\":\"tka-AudioSwitcher-v0.5.0.0-20261213-1200-CET-Update.zip\",\"browser_download_url\":\"https://example.invalid/update.zip\",\"size\":5,\"digest\":\"sha256:" + new string('e', 64) + "\"}," : "") +
-                    "{\"name\":\"tka-AudioSwitcher-0.5.0.0-Portable-x64.zip\",\"browser_download_url\":\"https://example.invalid/portable.zip\",\"size\":10,\"digest\":\"sha256:" + new string('d', 64) + "\"}]}";
-                foreach (bool legacy in new[] { false, true })
-                {
-                    var portable = Updates.Parse(Current(legacy)) ?? throw new Exception("Portable release not parsed");
-                    Assert(portable.AssetUrl.EndsWith("portable.zip", StringComparison.Ordinal) && portable.Sha256 == new string('d', 64) && portable.ShaUrl is null, "Portable asset not chosen");
-                }
+                Assert(Updates.Parse(Release("v0.4.0.0", "\"digest\":null", vNames: false)) is null, "File names without v accepted (spec 7: tka-AudioSwitcher-v<version>-...)");
                 Assert(Updates.Repository == "7081k472/tka-AudioSwitcher" && Updates.IsRepository(Updates.Repository), "Update repository not set");
             });
-            Test("Updates: an installer entry gets the new version only for its own install folder", () =>
+            Test("Installed layout: marker, data folder, settings of the former per-user installation, silent Setup arguments", () =>
             {
-                var key = @"Software\tka-AudioSwitcher-verify-" + Guid.NewGuid().ToString("N"); var installed = Path.Combine(folder, "Installed app");
-                try
-                {
-                    using (var entry = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(key)) { entry.SetValue("InstallLocation", installed + "\\"); entry.SetValue("DisplayVersion", "0.3.15.0"); }
-                    Assert(!Updates.UpdateInstalledVersion(Path.Combine(folder, "Other copy"), "9.9.9.9", key), "Foreign folder changed the installer entry");
-                    Assert(Updates.UpdateInstalledVersion(installed, "0.3.16.0", key), "Installer entry not updated");
-                    using var check = Microsoft.Win32.Registry.CurrentUser.OpenSubKey(key)!; Assert((string?)check.GetValue("DisplayVersion") == "0.3.16.0", "Wrong version");
-                    Assert(!Updates.UpdateInstalledVersion(installed, "1.0.0.0", key + "-missing"), "Missing entry reported as updated");
-                }
-                finally { Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(key, false); }
+                string root = Path.Combine(folder, "installed-test " + Guid.NewGuid().ToString("N")), program = Path.Combine(root, "Program Files", "tka-AudioSwitcher"), data = Path.Combine(root, "LocalAppData", "tka-AudioSwitcher"), former = Path.Combine(root, "LocalAppData", "Programs", "tka-AudioSwitcher");
+                Directory.CreateDirectory(program); Directory.CreateDirectory(former);
+                Assert(!AppPaths.IsInstalled(program), "Folder without marker counted as installed");
+                File.WriteAllText(Path.Combine(program, AppPaths.InstalledMarker), "Installed by Setup"); Assert(AppPaths.IsInstalled(program), "Marker not detected");
+                File.WriteAllText(Path.Combine(former, AppPaths.SettingsFile), "{\"former\":true}");
+                Assert(AppPaths.PrepareInstalledData(data, former, program) && File.ReadAllText(Path.Combine(data, AppPaths.SettingsFile)) == "{\"former\":true}" && File.Exists(Path.Combine(former, AppPaths.SettingsFile)), "Former settings not copied (or moved)");
+                File.WriteAllText(Path.Combine(data, AppPaths.SettingsFile), "{\"current\":true}");
+                Assert(!AppPaths.PrepareInstalledData(data, former, program) && File.ReadAllText(Path.Combine(data, AppPaths.SettingsFile)) == "{\"current\":true}", "Existing settings replaced");
+                string programFiles = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "tka-AudioSwitcher");
+                Assert(Updates.SetupArguments(programFiles).Contains("/ALLUSERS") && Updates.SetupArguments(programFiles).Contains("/SILENT") && Updates.SetupArguments(programFiles).Contains("/DIR=\"" + programFiles + "\""), "Setup arguments for Program Files wrong");
+                Assert(Updates.SetupArguments(program).Contains("/CURRENTUSER"), "Setup arguments for a per-user folder wrong");
+                Assert(Updates.PersonalFiles.Contains(AppPaths.InstalledMarker), "A portable package could carry the installer marker");
+                Directory.Delete(root, true);
             });
-            Test("Updates: install replaces only program files, keeps personal files and rolls back on failure", () =>
+            Test("Updates: install replaces only program files, removes stale ones, keeps personal files and rolls back on failure", () =>
             {
                 string root = Path.Combine(folder, "update-test " + Guid.NewGuid().ToString("N")), portable = Path.Combine(root, "Portable"), incoming = Path.Combine(root, "staged", "Portable");
-                Directory.CreateDirectory(portable); Directory.CreateDirectory(Path.Combine(incoming, "Licenses"));
+                Directory.CreateDirectory(Path.Combine(portable, "Manual", "images")); Directory.CreateDirectory(Path.Combine(incoming, "Licenses")); Directory.CreateDirectory(Path.Combine(incoming, "Manual"));
                 File.WriteAllText(Path.Combine(portable, "tka-AudioSwitcher.exe"), "old"); File.WriteAllText(Path.Combine(portable, "tka-AudioSwitcher.json"), "{\"personal\":true}"); File.WriteAllText(Path.Combine(portable, "tka-AudioSwitcher.log"), "log");
-                File.WriteAllText(Path.Combine(incoming, "tka-AudioSwitcher.exe"), "new"); File.WriteAllText(Path.Combine(incoming, "new.dll"), "dll"); File.WriteAllText(Path.Combine(incoming, "Licenses", "NET-LICENSE.txt"), "mit");
+                File.WriteAllText(Path.Combine(portable, "gone.dll"), "stale"); File.WriteAllText(Path.Combine(portable, "Manual", "images", "old.png"), "stale"); File.WriteAllText(Path.Combine(portable, "my notes.txt"), "user");
+                File.WriteAllText(Path.Combine(incoming, "tka-AudioSwitcher.exe"), "new"); File.WriteAllText(Path.Combine(incoming, "new.dll"), "dll"); File.WriteAllText(Path.Combine(incoming, "Licenses", "NET-LICENSE.txt"), "mit"); File.WriteAllText(Path.Combine(incoming, "Manual", "index.html"), "manual");
                 Updates.ApplyFiles(incoming, portable);
-                Assert(File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.exe")) == "new" && File.Exists(Path.Combine(portable, "new.dll")) && File.Exists(Path.Combine(portable, "Licenses", "NET-LICENSE.txt")), "New files not installed");
-                Assert(File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}" && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.log")) == "log", "Personal files changed");
+                Assert(File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.exe")) == "new" && File.Exists(Path.Combine(portable, "new.dll")) && File.Exists(Path.Combine(portable, "Licenses", "NET-LICENSE.txt")) && File.Exists(Path.Combine(portable, "Manual", "index.html")), "New files not installed");
+                Assert(File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}" && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.log")) == "log" && File.ReadAllText(Path.Combine(portable, "my notes.txt")) == "user", "Personal files changed");
+                Assert(!File.Exists(Path.Combine(portable, "gone.dll")) && !File.Exists(Path.Combine(portable, "Manual", "images", "old.png")) && File.Exists(Path.Combine(portable, Updates.PreviousFolder, "gone.dll")), "Stale program files not removed (or not kept as fallback)");
                 Assert(File.ReadAllText(Path.Combine(portable, Updates.PreviousFolder, "tka-AudioSwitcher.exe")) == "old", "Previous program not kept");
                 // Failure halfway (a file where the package needs a folder): everything is put back.
                 File.WriteAllText(Path.Combine(incoming, "tka-AudioSwitcher.exe"), "newer"); Directory.CreateDirectory(Path.Combine(incoming, "blocked")); File.WriteAllText(Path.Combine(incoming, "blocked", "x.dll"), "x");
                 File.WriteAllText(Path.Combine(portable, "blocked"), "a file, not a folder");
                 bool failed = false; try { Updates.ApplyFiles(incoming, portable); } catch (IOException) { failed = true; }
-                Assert(failed && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.exe")) == "new" && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}", "Failed update not rolled back");
-                // A package must hold this version and no personal file.
-                string staged = Path.Combine(root, "staged"); File.Delete(Path.Combine(portable, "blocked"));
-                File.WriteAllText(Path.Combine(staged, "update.json"), "{\"version\":\"9.9.9.9\"}");
+                Assert(failed && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.exe")) == "new" && File.Exists(Path.Combine(portable, "new.dll")) && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}", "Failed update not rolled back");
+                // A package must hold this version (file version of the packaged EXE) and no personal file.
+                string staged = Path.Combine(root, "staged"); File.Delete(Path.Combine(portable, "blocked")); Directory.Delete(Path.Combine(incoming, "blocked"), true);
+                File.Copy(Environment.ProcessPath!, Path.Combine(incoming, "tka-AudioSwitcher.exe"), true);
+                string exeVersion = System.Version.Parse(System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath!).FileVersion!).ToString();
                 bool Refused(string version) { try { Updates.Check(staged, version); return false; } catch (InvalidDataException) { return true; } }
-                Assert(Refused("9.9.9.8"), "Wrong version accepted");
+                Assert(Updates.PackageVersion(staged) == exeVersion && !Refused(exeVersion) && Refused("9.9.9.9"), "EXE version of a Portable package not checked");
                 File.WriteAllText(Path.Combine(incoming, "tka-AudioSwitcher.json"), "{}");
-                Assert(Refused("9.9.9.9"), "Package with personal settings accepted");
+                Assert(Refused(exeVersion), "Package with personal settings accepted");
                 bool personalRefused = false; try { Updates.ApplyFiles(incoming, portable); } catch (InvalidDataException) { personalRefused = true; }
                 Assert(personalRefused && File.ReadAllText(Path.Combine(portable, "tka-AudioSwitcher.json")) == "{\"personal\":true}", "Personal settings would be overwritten");
-                File.Delete(Path.Combine(incoming, "tka-AudioSwitcher.json"));
-                Assert(!Refused("9.9.9.9"), "Valid package refused");
-                // Portable ZIP without update.json: the packaged EXE's file version decides.
-                File.Delete(Path.Combine(staged, "update.json")); File.Copy(Environment.ProcessPath!, Path.Combine(incoming, "tka-AudioSwitcher.exe"), true);
-                string exeVersion = System.Version.Parse(System.Diagnostics.FileVersionInfo.GetVersionInfo(Environment.ProcessPath!).FileVersion!).ToString();
-                Assert(Updates.PackageVersion(staged) == exeVersion && !Refused(exeVersion) && Refused("9.9.9.9"), "EXE version of a Portable package not checked");
+                File.Delete(Path.Combine(incoming, "tka-AudioSwitcher.json")); File.WriteAllText(Path.Combine(incoming, AppPaths.InstalledMarker), "x");
+                Assert(Refused(exeVersion), "Package with the installer marker accepted");
+                bool setupRefused = false; try { Updates.CheckSetup(Environment.ProcessPath!, "9.9.9.9"); } catch (InvalidDataException) { setupRefused = true; }
+                Updates.CheckSetup(Environment.ProcessPath!, exeVersion);
+                Assert(setupRefused, "Setup of another version accepted");
                 Directory.Delete(root, true);
             });
             Test("Portable settings and duplicate IDs across flows", () =>
@@ -1161,6 +1160,19 @@ public static class Verification
             config.Value.TextScale = 1; config.Value.Language = "en"; config.Value.Variant = "classic"; config.Value.Theme = "light"; Theme.Apply(config.Value); window.CloseSettings(); window.ShowDevices(); // manual image: scheme A
             await Capture(window, Path.Combine(folder, "devices-english.png"));
             window.ShowSettings(); await Capture(S(), Path.Combine(folder, "settings-english.png")); window.CloseSettings();
+            // Further English pictures for the GitHub page and the English manual (tka Build & Release Spec 5.4): dark theme, compact
+            // spacing, changelog and manual - all scheme A with sample devices.
+            config.Value.Theme = "dark"; Theme.Apply(config.Value); window.ShowDevices();
+            await Capture(window, Path.Combine(folder, "devices-english-dark.png"));
+            window.ShowSettings(); await Capture(S(), Path.Combine(folder, "settings-english-dark.png")); window.CloseSettings();
+            config.Value.Theme = "light"; Theme.Apply(config.Value); config.Value.Density = "compact"; window.ShowDevices();
+            await Capture(window, Path.Combine(folder, "devices-english-compact.png"));
+            config.Value.Density = "standard"; window.ShowDevices();
+            window.OpenChangelog(); var englishChangelog = Application.Current.Windows.OfType<ChangelogWindow>().Single();
+            await Capture(englishChangelog, Path.Combine(folder, "changelog-english.png")); englishChangelog.Close();
+            window.OpenManual(); var englishManual = Application.Current.Windows.OfType<ManualWindow>().Single();
+            await Capture(englishManual, Path.Combine(folder, "manual-english.png")); englishManual.Close();
+            await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             // 7 UI languages (user decision 2026-12-12): every text of popup and settings is translated; captures for the manuals.
             Loc.Missing.Clear();
             foreach (var language in Loc.Codes)
@@ -1219,7 +1231,7 @@ public static class Verification
             });
             Test("Manual pictures show only the primary scheme A (blue/orange)", () =>
             {
-                var allowed = new[] { "devices-classic-light.png", "devices-classic-dark.png", "devices-priority-light.png", "devices-english.png", "settings-classic-light.png", "settings-english.png", "changelog.png" }.Concat(Loc.Codes.Where(c => c is not ("de" or "en")).SelectMany(c => new[] { $"devices-{c}.png", $"settings-{c}.png" })).ToArray();
+                var allowed = new[] { "devices-classic-light.png", "devices-classic-dark.png", "devices-priority-light.png", "devices-english.png", "settings-classic-light.png", "settings-english.png", "changelog.png", "devices-english-dark.png", "settings-english-dark.png", "devices-english-compact.png", "changelog-english.png", "manual-english.png" }.Concat(Loc.Codes.Where(c => c is not ("de" or "en")).SelectMany(c => new[] { $"devices-{c}.png", $"settings-{c}.png" })).ToArray();
                 foreach (var name in Loc.Codes.Select(Loc.ManualFile))
                 {
                     using var stream = Theme.Resource("Manual/" + name);
@@ -1287,9 +1299,18 @@ public static class Verification
         window.UpdateLayout();
         // Windows with a system frame (settings): capture the client content only, without the empty frame margin.
         Visual target = window.WindowStyle != WindowStyle.None && window.Content is FrameworkElement client ? client : window;
-        var size = target is FrameworkElement element ? new Size(element.ActualWidth, element.ActualHeight) : new Size(window.ActualWidth, window.ActualHeight);
+        // RenderTargetBitmap draws the content at its margin offset; the picture includes that margin, otherwise the right and
+        // bottom edge (changelog/manual close button) were cut off.
+        var size = target is FrameworkElement element ? new Size(element.ActualWidth + element.Margin.Left + element.Margin.Right, element.ActualHeight + element.Margin.Top + element.Margin.Bottom) : new Size(window.ActualWidth, window.ActualHeight);
         // Captures are rendered at 2x (192 DPI): the manual shows them at their DIP size and only ever scales down, so they stay sharp up to 200 % display scaling.
-        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * CaptureScale), (int)Math.Ceiling(size.Height * CaptureScale), 96 * CaptureScale, 96 * CaptureScale, PixelFormats.Pbgra32); bitmap.Render(target);
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * CaptureScale), (int)Math.Ceiling(size.Height * CaptureScale), 96 * CaptureScale, 96 * CaptureScale, PixelFormats.Pbgra32);
+        if (target != window && window.Background is { } background)
+        {
+            // The margin belongs to the window background, not to the content: paint it first so the picture has no transparent rim.
+            var fill = new DrawingVisual(); using (var context = fill.RenderOpen()) context.DrawRectangle(background, null, new Rect(size));
+            bitmap.Render(fill);
+        }
+        bitmap.Render(target);
         var png = new PngBitmapEncoder(); png.Frames.Add(BitmapFrame.Create(bitmap)); using var file = File.Create(path); png.Save(file);
     }
     private static async Task VerifyWheel(Window window)

@@ -25,7 +25,7 @@ public partial class App : Application
     public SettingsStore Store { get; private set; } = null!;
     protected override void OnStartup(StartupEventArgs e)
     {
-        void Trace(string step) { if (File.Exists(Path.Combine(AppContext.BaseDirectory, ".diagnostics"))) File.AppendAllText(Path.Combine(AppContext.BaseDirectory, "startup-checkpoints.log"), DateTimeOffset.Now.ToString("o") + " " + step + Environment.NewLine); }
+        void Trace(string step) { try { if (File.Exists(Path.Combine(AppPaths.DataRoot, ".diagnostics"))) File.AppendAllText(Path.Combine(AppPaths.DataRoot, "startup-checkpoints.log"), DateTimeOffset.Now.ToString("o") + " " + step + Environment.NewLine); } catch (Exception error) when (error is IOException or UnauthorizedAccessException) { } }
         Trace("Startup entered");
         base.OnStartup(e);
         DispatcherUnhandledException += (_, error) =>
@@ -41,6 +41,7 @@ public partial class App : Application
         }
         // Update helper started by the previous version from the downloaded copy (see Updates): no tray, no mutex, no window.
         if (e.Args.Contains("--apply-update")) { Shutdown(Updates.Apply(e.Args)); return; }
+        if (e.Args.Contains("--apply-setup")) { Shutdown(Updates.ApplySetup(e.Args)); return; }
         int previewIndex = Array.IndexOf(e.Args, "--preview");
         if (previewIndex >= 0)
         {
@@ -65,8 +66,15 @@ public partial class App : Application
                 try { using var existing = EventWaitHandle.OpenExisting(identity + ".activate"); existing.Set(); } catch (WaitHandleCannotBeOpenedException) { }
             Shutdown(); return;
         }
-        // Local diagnostic log beside the EXE (rotating, see AppLog). Not used by --verify/--preview.
-        AppLog.Initialize(Path.Combine(lifecycleFolder ?? AppContext.BaseDirectory, "tka-AudioSwitcher.log"), Theme.Version);
+        // Local diagnostic log in the data folder: beside the EXE (portable) or %LOCALAPPDATA%\tka-AudioSwitcher (installed, see AppPaths).
+        bool tookOver = false; string? dataProblem = null;
+        if (lifecycleFolder is null && AppPaths.Installed)
+            try { tookOver = AppPaths.PrepareInstalledData(AppPaths.DataRoot, AppPaths.FormerPerUserInstall, AppPaths.ProgramRoot); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { dataProblem = error.Message; }
+        string dataRoot = lifecycleFolder ?? AppPaths.DataRoot;
+        AppLog.Initialize(Path.Combine(dataRoot, AppPaths.LogFile), Theme.Version);
+        if (tookOver) AppLog.Write("Start", "Einstellungen der früheren Installation übernommen: " + AppPaths.FormerPerUserInstall);
+        if (dataProblem is not null) AppLog.Write("Fehler", "Datenordner: " + dataProblem);
         AppLog.Write("Start", $"Windows {Environment.OSVersion.Version}, {System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture}");
         AppDomain.CurrentDomain.UnhandledException += (_, args) => { if (args.ExceptionObject is Exception error) AppLog.Error(error); };
         TaskScheduler.UnobservedTaskException += (_, args) => { AppLog.Error(args.Exception); args.SetObserved(); };
@@ -78,7 +86,7 @@ public partial class App : Application
             while (!cancel.IsCancellationRequested)
                 if (activation.WaitOne(500)) Dispatcher.BeginInvoke(() => popup?.OpenAtTray());
         });
-        Store = new SettingsStore(Path.Combine(lifecycleFolder ?? AppContext.BaseDirectory, "tka-AudioSwitcher.json"));
+        Store = new SettingsStore(Path.Combine(dataRoot, AppPaths.SettingsFile));
         if (lifecycleFolder is not null) Store.Value.KeepOpen = true;
         Trace("Settings loaded");
         Theme.Apply(Store.Value); Loc.Current = Store.Value.Language;
